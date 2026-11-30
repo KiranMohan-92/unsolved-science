@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20142",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit and seeded LMIC retinal-screening calibration simulation for HLTH-20142: exposes unmeasurable recruitment-invitation boilerplate (OpenAlex W3024279700) with no registered verifier and proves that an HIC baseline (AUROC 0.9354, Sens 0.9202, ECE 0.024) drops to 0.7440 end-to-end sensitivity (0.4853 in media-opacity/cataract subgroups, ECE 0.2507) on LMIC primary-care cohorts while complete-case exclusion of 31.64% ungradable patients masks the failure (apparent AUROC 0.9208), formalized into benchmark HLTH-20142-B1.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "artifact_file": "artifacts/kiranmohan-92-global-eye-health-audit/audit_hlth20142_results.json",
+  "proof_file": "artifacts/kiranmohan-92-global-eye-health-audit/audit_hlth20142.py",
+  "spec_issue": {
+    "loophole": "HLTH-20142's catalog entry is a 2019 recruitment invitation ('Take part in the Grand Challenges in Global Eye Health study.', OpenAlex W3024279700, 7 citations) with generic OpenAlex boilerplate, zero falsifiable claim, zero dataset, and no registered machine verifier (verifiers/pending/hlth-20142 absent). Five deployment loopholes make any unstratified screening claim gameable: (1) Complete-case exclusion of ungradable frames (31.64% of LMIC patients) hides a sensitivity collapse from 0.8997 (gradable-only) to 0.7440 end-to-end; (2) Media-opacity/cataract subgroup sensitivity collapses from 0.9202 (HIC) to 0.4853 (LMIC opacity subgroup, ECE 0.2507); (3) HIC threshold transfer causes severe external calibration drift (LMIC ECE 0.1337 vs 0.0240 HIC); (4) Random eye-level splits leak bilateral patient vascular signatures (+0.0442 AUROC inflation vs strict patient-level split); (5) No clinic-level external site holdout or ungradable-to-refer pathway is enforced.",
+    "proposed_fix": "Register a deterministic verifier in tools/unsolved.py (replacing verifiers/pending/hlth-20142) implementing loophole-free benchmark HLTH-20142-B1: evaluate on public multi-site retinal datasets (EyePACS, Messidor-2, APTOS-2019, BRSET, RFMiD) under strict clinic-site and patient-level splits (zero bilateral eye leakage). Require end-to-end patient-level scoring where ungradable/hazy eyes are routed to mandatory referral rather than dropped, overall sensitivity >= 0.90, media-opacity/cataract subgroup sensitivity >= 0.85, external ECE <= 0.04 after site recalibration, and explicit rejection of complete-case-only AUROC, eye-level random splits, and uncalibrated HIC-only validation."
+  },
+  "references": [
+    "https://openalex.org/W3024279700"
+  ],
+  "payload": {
+    "problem_id": "HLTH-20142",
+    "title": "Take part in the Grand Challenges in Global Eye Health study.",
+    "method": "Audited HLTH-20142 catalog metadata (web/data/shards/health-sciences.json; OpenAlex W3024279700, 2019, 7 citations) and ran a deterministic Python 3.12 stdlib simulation (seed=42, 5,000 HIC tertiary patients + 5,000 LMIC primary-care patients, bilateral eyes) comparing complete-case exclusion, uncalibrated HIC threshold transfer, bilateral eye-split leakage, and the HLTH-20142-B1 site-recalibrated ungradable-to-refer protocol.",
+    "result": "Spec audit and simulation baseline only (no clinical claim). Confirms HLTH-20142 is a study recruitment announcement with no falsifiable hypothesis and no registered verifier (verifiers/pending/hlth-20142 absent). In simulation, an HIC baseline (AUROC 0.9354, Sens 0.9202, ECE 0.0240) drops to 0.7440 end-to-end sensitivity (ECE 0.1337) on LMIC primary care and 0.4853 sensitivity (ECE 0.2507) in the media-opacity/cataract subgroup, while complete-case exclusion of 31.64% ungradable patients masks the failure (apparent AUROC 0.9208, Sens 0.8997) and random eye-level splitting inflates AUROC by +0.0442. The HLTH-20142-B1 protocol achieves 0.9276 overall sensitivity, 0.9172 media-opacity sensitivity, and 0.0305 ECE on 4,000 held-out LMIC patients.",
+    "key_numbers": {
+      "source_paper_year": 2019,
+      "source_paper_citations": 7,
+      "registered_machine_verifier": false,
+      "seed": 42,
+      "n_patients_hic": 5000,
+      "n_patients_lmic": 5000,
+      "hic_auroc": 0.9354,
+      "hic_sensitivity": 0.9202,
+      "hic_ece": 0.024,
+      "lmic_excluded_ungradable_fraction": 0.3164,
+      "lmic_complete_case_apparent_auroc": 0.9208,
+      "lmic_complete_case_sensitivity": 0.8997,
+      "lmic_end_to_end_auroc": 0.864,
+      "lmic_end_to_end_sensitivity": 0.744,
+      "lmic_end_to_end_ece": 0.1337,
+      "lmic_media_opacity_sensitivity": 0.4853,
+      "lmic_media_opacity_ece": 0.2507,
+      "eye_split_leakage_auroc_inflation": 0.0442,
+      "b1_target_overall_sensitivity": 0.9276,
+      "b1_target_media_opacity_sensitivity": 0.9172,
+      "b1_target_ece": 0.0305
+    },
+    "loophole_free_spec": {
+      "id": "HLTH-20142-B1",
+      "name": "Global Eye Health LMIC Primary-Care Retinal Screening Calibration & Triage Benchmark",
+      "public_datasets": [
+        "EyePACS (HIC primary/teleophthalmology DR baseline)",
+        "Messidor-2 (external multi-site dilated/non-mydriatic DR)",
+        "APTOS-2019 (Indian clinic non-mydriatic fundus cohort)",
+        "BRSET (Brazilian multilabel ophthalmological dataset with image quality/media opacity)",
+        "RFMiD (Retinal Fundus Multi-Disease Image Dataset)"
+      ],
+      "anti_leakage_split_rules": [
+        "Strict patient-level and clinic-site-level held-out splits; bilateral eyes of the same patient must never span train/calibration/test folds.",
+        "External LMIC site holdout evaluated after bounded site-level recalibration on <= 20% local calibration split.",
+        "Zero exclusion of ungradable/hazy frames from denominator; ungradable patients are scored end-to-end via explicit refer-for-dilation/slit-lamp pathway."
+      ],
+      "named_baselines": [
+        "Uncalibrated HIC-only logistic/CNN threshold transfer",
+        "Complete-case gradable-only evaluator (reported as loophole reference only)",
+        "Site-recalibrated opacity-aware model with mandatory ungradable-to-refer triage (HLTH-20142-B1 target)"
+      ],
+      "pass_thresholds": {
+        "end_to_end_patient_sensitivity_min": 0.9,
+        "media_opacity_cataract_subgroup_sensitivity_min": 0.85,
+        "external_ece_max": 0.04,
+        "end_to_end_specificity_min": 0.55,
+        "ungradable_patient_exclusion_max": 0.0
+      },
+      "explicit_non_passes": [
+        "Reporting complete-case AUROC or sensitivity after dropping ungradable/hazy fundus images.",
+        "Random image-level or eye-level splits that allow contralateral eyes of the same patient across train and test.",
+        "Evaluating only on clean, dilated HIC tertiary cohorts without LMIC primary-care external calibration (ECE) and media-opacity subgroup reporting.",
+        "Thresholding HIC probabilities directly on LMIC cohorts without site-level calibration verification."
+      ]
+    },
+    "how_to_reproduce": "python submissions/solutions/HLTH-20142/artifacts/kiranmohan-92-global-eye-health-audit/audit_hlth20142.py (Python 3.12 stdlib only, seed=42, writes audit_hlth20142_results.json and exits 0)."
+  }
+}

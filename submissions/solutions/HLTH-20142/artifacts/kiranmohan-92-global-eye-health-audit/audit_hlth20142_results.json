@@ -1,0 +1,104 @@
+{
+  "problem_id": "HLTH-20142",
+  "seed": 42,
+  "n_patients_hic": 5000,
+  "n_patients_lmic": 5000,
+  "catalog_audit": {
+    "catalog_card_found": true,
+    "card_metadata": {
+      "id": "HLTH-20142",
+      "title": "Take part in the Grand Challenges in Global Eye Health study.",
+      "publication_year": 2019,
+      "cited_by_count": 7,
+      "spec_audit": "community_audit_needed",
+      "tier": "tier2_simulation",
+      "adapter": "docker_benchmark",
+      "verifier_repo": "verifiers/pending/hlth-20142",
+      "source_url": "https://openalex.org/W3024279700"
+    },
+    "registered_machine_verifier": false,
+    "is_recruitment_invitation_without_falsifiable_claim": true,
+    "audit_findings": [
+      "Title 'Take part in the Grand Challenges in Global Eye Health study.' is a 2019 study recruitment/participation call (OpenAlex W3024279700, 7 citations), not a testable scientific hypothesis or benchmark.",
+      "Catalog statement is generic OpenAlex boilerplate with zero dataset, zero quantitative endpoint, zero cohort specification, and no registered machine verifier (verifiers/pending/hlth-20142 absent)."
+    ]
+  },
+  "simulation_metrics": {
+    "hic_internal_baseline": {
+      "auroc": 0.9354,
+      "ece": 0.024,
+      "brier": 0.0527,
+      "threshold_tau_hic": 0.0505,
+      "sensitivity": 0.9202,
+      "specificity": 0.6848,
+      "ppv": 0.3181,
+      "tp": 634,
+      "fn": 55,
+      "tn": 2952,
+      "fp": 1359
+    },
+    "lmic_complete_case_loophole": {
+      "excluded_ungradable_patient_fraction": 0.3164,
+      "apparent_auroc_gradable_only": 0.9208,
+      "sensitivity": 0.8997,
+      "specificity": 0.7735,
+      "ppv": 0.5048,
+      "tp": 628,
+      "fn": 70,
+      "tn": 2104,
+      "fp": 616
+    },
+    "lmic_honest_end_to_end": {
+      "auroc": 0.864,
+      "ece": 0.1337,
+      "brier": 0.1368,
+      "sensitivity": 0.744,
+      "specificity": 0.816,
+      "ppv": 0.5509,
+      "tp": 866,
+      "fn": 298,
+      "tn": 3130,
+      "fp": 706
+    },
+    "lmic_media_opacity_subgroup": {
+      "n_patients": 1278,
+      "ece": 0.2507,
+      "sensitivity": 0.4853,
+      "specificity": 0.9724,
+      "ppv": 0.8786,
+      "tp": 181,
+      "fn": 192,
+      "tn": 880,
+      "fp": 25
+    },
+    "split_leakage_comparison": {
+      "random_eye_split_leaked_auroc": 0.8991,
+      "strict_patient_split_auroc": 0.8549,
+      "auroc_inflation_delta": 0.0442
+    },
+    "hlth20142_b1_calibrated_target": {
+      "n_heldout_patients": 4000,
+      "auroc": 0.8828,
+      "ece": 0.0305,
+      "brier": 0.1035,
+      "overall": {
+        "sensitivity": 0.9276,
+        "specificity": 0.5685,
+        "ppv": 0.3927,
+        "tp": 858,
+        "fn": 67,
+        "tn": 1748,
+        "fp": 1327
+      },
+      "media_opacity_subgroup": {
+        "sensitivity": 0.9172,
+        "specificity": 0.3569,
+        "ppv": 0.3595,
+        "tp": 266,
+        "fn": 24,
+        "tn": 263,
+        "fp": 474
+      }
+    }
+  }
+}
