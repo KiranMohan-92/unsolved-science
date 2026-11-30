@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20096",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit of HLTH-20096 (Pancreatic Cancer UK Grand Challenge on PDAC CAR-T) identifying missing verifier/dataset and quantifying three evaluation loopholes (stroma exclusion, on-target/off-tumor toxicity blindness, antigen-escape relapse), paired with loophole-free benchmark spec HLTH-20096-B1.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-pdac-cart-loophole-audit/audit_hlth20096.py",
+  "spec_issue": {
+    "loophole": "HLTH-20096 lacks a verifier (verifiers/pending/hlth-20096 missing), dataset, and quantitative thresholds; naive PDAC CAR-T benchmarks allow (1) non-desmoplastic subcutaneous xenograft shrinkage (78.54% mean vs 30.99% desmoplastic eradication, 79.5% false-pass rate), (2) xenograft safety blindness to on-target/off-tumor pancreatic/biliary/islet toxicity (100% xenograft pass vs 24.5% Grade>=3 toxicity), and (3) Day-28 tumor reduction masking Day-90 antigen-escape relapse (76.5% relapse rate).",
+    "proposed_fix": "Adopt benchmark spec HLTH-20096-B1 requiring KPC/orthotopic desmoplastic stroma models (>=55% viable tumor eradication, >=30d median survival gain), humanized/syngeneic target-expressing normal-tissue safety gates (<5% Grade>=3 biliary/pancreatic/islet toxicity, CRS cap), and >=90-day durable PFS (>=70%) with multi-antigen/logic-gated relapse control."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.pan.2020.02.006"
+  ],
+  "payload": {
+    "results_file": "artifacts/kiranmohan-92-pdac-cart-loophole-audit/audit_hlth20096_results.json",
+    "catalog_audit": {
+      "verifier_repo": "verifiers/pending/hlth-20096",
+      "verifier_exists_in_repo": false,
+      "spec_audit_status": "community_audit_needed",
+      "has_falsifiable_dataset": false,
+      "has_quantitative_threshold": false
+    },
+    "simulation_findings": {
+      "seed": 42,
+      "n_cohorts": 200,
+      "loophole_1_stroma_exclusion": {
+        "mean_sc_xenograft_shrinkage_pct": 78.54,
+        "mean_desmoplastic_eradication_pct": 30.99,
+        "mean_desmoplastic_survival_gain_days": 13.17,
+        "false_pass_rate_pct": 79.5
+      },
+      "loophole_2_xenograft_toxicity_blindness": {
+        "xenograft_apparent_safety_pass_pct": 100.0,
+        "humanized_grade3plus_toxicity_rate_pct": 24.5,
+        "mean_normal_tissue_injury_index": 0.1499
+      },
+      "loophole_3_antigen_escape_relapse": {
+        "mean_day28_tumor_reduction_pct": 56.74,
+        "mean_day90_pfs_score_pct": 8.51,
+        "day28_responder_day90_relapse_rate_pct": 76.5
+      },
+      "armored_dual_target_comparator": {
+        "mean_desmoplastic_eradication_pct": 60.4,
+        "mean_day90_pfs_score_pct": 81.91,
+        "grade3plus_toxicity_rate_pct": 0.0
+      }
+    },
+    "benchmark_spec": {
+      "spec_id": "HLTH-20096-B1",
+      "models_and_datasets": [
+        "KPC (Kras^G12D/+; Trp53^R172H/+; Pdx1-Cre) autochthonous/syngeneic desmoplastic PDAC cohorts",
+        "Orthotopic patient-derived xenograft (PDX) co-engrafted with human CAFs and desmoplastic ECM",
+        "Humanized/syngeneic target-knock-in normal tissue safety panel (pancreatic ductal, biliary epithelium, pancreatic islets, GI mucosa)"
+      ],
+      "anti_leakage_split_rules": [
+        "Patient/donor-level and cohort-level holdout splits (zero shared PDX/CAF donor lines across train and evaluation)",
+        "Blind target-antigen heterogeneity and stromal ECM density parameters during CAR construct selection"
+      ],
+      "named_baselines": [
+        "Unarmored single-antigen CAR-T (e.g., anti-mesothelin or anti-CEA scFv)",
+        "Armored dual-antigen / logic-gated + stroma-remodeling (TGFb-DN / ECM-degrading) CAR-T comparator"
+      ],
+      "pass_thresholds": {
+        "desmoplastic_viable_tumor_eradication_pct_min": 55.0,
+        "median_survival_gain_days_min": 30.0,
+        "day90_durable_pfs_pct_min": 70.0,
+        "grade3plus_on_target_off_tumor_toxicity_pct_max": 5.0,
+        "severe_crs_rate_pct_max": 10.0
+      },
+      "explicit_non_passes": [
+        "Subcutaneous cell-line xenograft volume shrinkage alone without desmoplastic orthotopic/KPC validation",
+        "Xenograft safety claims where human target antigen is absent on host normal pancreatic/biliary/islet tissues",
+        "Short-horizon (<= Day 28) tumor-volume endpoints without >= Day 90 relapse/MRD durability tracking"
+      ]
+    }
+  }
+}

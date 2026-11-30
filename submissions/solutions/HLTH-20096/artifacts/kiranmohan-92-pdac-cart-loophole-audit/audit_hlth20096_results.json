@@ -1,0 +1,51 @@
+{
+  "problem_id": "HLTH-20096",
+  "source_doi": "https://doi.org/10.1016/j.pan.2020.02.006",
+  "catalog_audit": {
+    "problem_id": "HLTH-20096",
+    "title": "Pancreatic Cancer UK Grand Challenge: Developments and challenges for effective CAR T cell therapy for pancreatic ductal adenocarcinoma",
+    "subfield": "Oncology",
+    "tier": "tier2_simulation",
+    "adapter": "docker_benchmark",
+    "spec_audit_status": "community_audit_needed",
+    "source_type": "openalex_literature",
+    "publication_year": 2020,
+    "cited_by_count": 22,
+    "sources": [
+      {
+        "label": "OpenAlex / DOI (2020, 22 citations)",
+        "url": "https://doi.org/10.1016/j.pan.2020.02.006"
+      }
+    ],
+    "verifier_repo": "verifiers/pending/hlth-20096",
+    "verifier_exists_in_repo": false,
+    "has_falsifiable_dataset": false,
+    "has_quantitative_threshold": false,
+    "audit_finding": "Catalog card is an open-literature challenge/review stub without a machine-verifiable dataset, anti-leakage split rule, or quantitative pass/fail thresholds."
+  },
+  "simulation_results": {
+    "seed": 42,
+    "n_cohorts": 200,
+    "loophole_1_stroma_exclusion": {
+      "mean_sc_xenograft_shrinkage_pct": 78.54,
+      "mean_desmoplastic_eradication_pct": 30.99,
+      "mean_desmoplastic_survival_gain_days": 13.17,
+      "false_pass_rate_pct": 79.5
+    },
+    "loophole_2_xenograft_toxicity_blindness": {
+      "xenograft_apparent_safety_pass_pct": 100.0,
+      "humanized_grade3plus_toxicity_rate_pct": 24.5,
+      "mean_normal_tissue_injury_index": 0.1499
+    },
+    "loophole_3_antigen_escape_relapse": {
+      "mean_day28_tumor_reduction_pct": 56.74,
+      "mean_day90_pfs_score_pct": 8.51,
+      "day28_responder_day90_relapse_rate_pct": 76.5
+    },
+    "armored_dual_target_comparator": {
+      "mean_desmoplastic_eradication_pct": 60.4,
+      "mean_day90_pfs_score_pct": 81.91,
+      "grade3plus_toxicity_rate_pct": 0.0
+    }
+  }
+}
