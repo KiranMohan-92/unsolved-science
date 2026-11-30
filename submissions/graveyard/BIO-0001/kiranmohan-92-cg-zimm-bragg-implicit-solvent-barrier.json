@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0001",
+  "contribution_type": "dead_end",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "approach": "Zero-shot sequence-only implicit-solvent coarse-grained physics + cooperative local secondary-structure backbone Monte Carlo (SeqPhys-Coop, N=1000 conformers/target, seed=42) combining published CALVADOS 2 Ashbaugh-Hatch hydropathy and Debye-Huckel electrostatics (I=0.15 M, T=298 K) with Engh-Huber peptide-plane geometry, Pace-Scholtz (1998) helix propensities, Marqusee-Baldwin i,i+3/i,i+4 helical-wheel coupling, O_i...N_{i+4} backbone H-bonds, and exact detailed-balance 5-residue Zimm-Bragg window moves. Evaluated with zero leakage against static collapse, sequence-independent statistical coil, and 1-bead CALVADOS 2 MC on 14 non-redundant (<23.64% BLOSUM62 identity) experimental PED ensembles, 11 BMRB chemical-shift entries, and 2 PTM/micelle stress targets (including human IAPP P10997 and Proinsulin P01308).",
+  "reason": "While SeqPhys-Coop cleanly passes stereochemical clash checks (0.0% severe clashes) and beats both static single-conformer collapse (Rg error 230.99%, W1=55.22 A, disp_ratio=0.0) and statistical coil (Rg error 28.73%, W1=5.82 A; 43.6% W1 reduction), it still fails BIO-0001-B1 quantitative thresholds across three coupled biophysical walls: (1) Insufficient Rg and W1 improvement over CALVADOS 2: across the 14 non-redundant primary targets, mean Rg relative error is 15.24% (>10% gate) and W1 improves only 11.59% over 1-bead CALVADOS 2 MC (3.284 A vs 3.715 A, <25% gate; 9/14 wins, exact Wilcoxon p=0.1189). Even excluding disulfide/compact targets (Pure-11 non-SS IDPs), mean Rg error stays 11.36% (>10% gate, W1=2.854 A vs 3.246 A, 12.10% reduction, p=0.2402). (2) Systematic NMR secondary chemical shift failure: despite cooperative 5-residue Zimm-Bragg nucleation moves raising C-alpha secondary-shift correlation r_CA from 0.067 (coil) to 0.234 (vs 0.576 on the ground-truth PED PDBs under the same frozen torsion shift model), SeqPhys-Coop yields mean centered C-alpha RMSE = 1.043 ppm (>0.45 ppm gate) and C-beta RMSE = 0.614 ppm (>0.50 ppm gate; 0.997 / 0.409 ppm on Pure-11) because 1D sequence-local Zimm-Bragg energetics lack tertiary helix stabilization, PPII hydration structure, and solvent/micelle shifts (e.g. CBP-NCBD PED00228 r_CA=0.261 vs 0.889 exp; ACTR PED00230 r_CA=0.274 vs 0.531 exp). (3) Disulfide-core, molten-globule, and PTM blindness: sequence-only implicit-solvent MC over-expands disulfide-locked Proinsulin (PED00304 P01308: 23.69 vs 15.96 A, 48.4% error, dist_JSD=0.2072 >0.15, dCB_RMSE=2.565 ppm), compact retinal PDE6-gamma (PED00511 P04972: 21.96 vs 16.50 A, 33.0% error), CBP-NCBD (PED00228: 32.2% error), and human IAPP (PED07323 P10997: 14.22 vs 13.29 A, 7.0% error). Adding native S-S harmonic restraints cuts Proinsulin Rg error to 28.4% (20.49 A) but collapses MC acceptance to 7.1% and degrades contact JSD (0.2250) and r_CA (-0.029) without explicit B/A-chain tertiary folding, while AA20 encoding misses pSic1 (PED00001) 6x phosphorylation (+12e charge offset). Distinct from DEAD-0004 (static pLDDT minimization), this establishes that zero-shot 1D Zimm-Bragg + implicit-solvent CALVADOS 2 CG sampling cannot achieve chemical-shift accuracy or handle disulfide/molten-globule/PTM IDRs without all-atom explicit-solvent generative priors or tertiary/PTM conditioning.",
+  "category": "model_mismatch",
+  "summary": "Zero-shot implicit-solvent CALVADOS 2 + cooperative 1D Zimm-Bragg backbone MC (N=1000/target, 0% clashes) beats statistical coil by 43.6% in Rg W1 across 14 non-redundant (<23.64% BLOSUM62 identity) PED targets, yet fails BIO-0001-B1 on Rg accuracy (15.24% >10%), W1 gain over CALVADOS 2 (11.59% <25%, Wilcoxon p=0.1189), NMR C-alpha/C-beta shifts (1.043 / 0.614 ppm vs 0.45 / 0.50 ppm gates), and disulfide/molten/PTM targets (Proinsulin P01308 48.4% error, PDE6-gamma 33.0%, CBP-NCBD 32.2%, pSic1 +12e charge error).",
+  "date": "2026-11-30",
+  "reference_url": "https://proteinensemble.org/",
+  "references": [
+    "https://proteinensemble.org/",
+    "https://doi.org/10.12688/openreseurope.15582.1",
+    "https://pubmed.ncbi.nlm.nih.gov/9685499/",
+    "https://bmrb.io/",
+    "https://deposition.proteinensemble.org/v1/entries/PED07323",
+    "https://deposition.proteinensemble.org/v1/entries/PED00304"
+  ]
+}

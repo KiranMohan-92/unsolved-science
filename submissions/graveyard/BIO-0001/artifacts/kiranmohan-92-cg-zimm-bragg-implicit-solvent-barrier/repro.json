@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0001",
+  "title": "Dead-end evaluation of zero-shot CALVADOS 2 + cooperative Zimm-Bragg backbone MC on PED + BMRB",
+  "entrypoint": {
+    "script": "reproduce_bio0001_dead_end.py",
+    "command": "python reproduce_bio0001_dead_end.py",
+    "expected_runtime_minutes": 3.5
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "16-core x86_64 CPU (8 workers, no GPU required)"
+  },
+  "random_seed": 42,
+  "deterministic_notes": "All Monte Carlo trajectories use numpy.random.default_rng with deterministic per-target integer seeds derived from seed 42.",
+  "datasets": [
+    {
+      "name": "PED PED00013 (PaaA2 antitoxin, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00013/ensembles/e001/ensemble-pdb",
+      "sha256": "d2314ecf35c3e7b773e10289bd1008c1f5f84967d4c58f33c55f434c22ef3261",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 18841 chemical shifts (PaaA2 antitoxin)",
+      "url": "https://api.bmrb.io/v2/entry/18841",
+      "sha256": "5483ad7bfb09d945adf90bffdc052ac8a77f8c40bf34e0ebb88638433a216508",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00016 (p15PAF (2-111), e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00016/ensembles/e001/ensemble-pdb",
+      "sha256": "a871d0523d1c3bbb728d9426e19a8b640b014aa5686a0131bc8db6e7882ca05a",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 19332 chemical shifts (p15PAF (2-111))",
+      "url": "https://api.bmrb.io/v2/entry/19332",
+      "sha256": "28fb98eb7e74658597150049307a19de1824244716a450e28b9a8d05f3869dff",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00024 (Alpha-synuclein, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00024/ensembles/e001/ensemble-pdb",
+      "sha256": "7d8d4cde7ecd4814924a85900690fed4d0359cdd369865dd97c3b3d7df74d814",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "PED PED00142 (KISS-1 (19-138), e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00142/ensembles/e001/ensemble-pdb",
+      "sha256": "0500139bb21b84a234012873172c72833c0fec20138d228278e0c90d871f1ffa",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 26935 chemical shifts (KISS-1 (19-138))",
+      "url": "https://api.bmrb.io/v2/entry/26935",
+      "sha256": "7d02d464e94ce0c03cf0aa38e02c2eef590cb8b36ebf7d0ad5cdb4729bfe63b7",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00159 (Sic1 unphosphorylated, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00159/ensembles/e001/ensemble-pdb",
+      "sha256": "0c3ac4c6961ba1c9824e59901803ff190bf4a7e82ba08e8ce6ba53b63961c69c",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 16657 chemical shifts (Sic1 unphosphorylated)",
+      "url": "https://api.bmrb.io/v2/entry/16657",
+      "sha256": "13bf6e92c3e6f1242124d3111e85ffe4022739964069ccd0c5835031d08aa7cb",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00184 (Tif2 NRID, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00184/ensembles/e001/ensemble-pdb",
+      "sha256": "917a50a5b3816e452ba48da1ad7440e88251e4848a7cd84fe06723c0dabf7d6a",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 50477 chemical shifts (Tif2 NRID)",
+      "url": "https://api.bmrb.io/v2/entry/50477",
+      "sha256": "791ba0742a8a9e68d040e912513c1049e41610efdf936eab7af4cd29c948e591",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00228 (CBP-NCBD, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00228/ensembles/e001/ensemble-pdb",
+      "sha256": "081c33e81872fc004777ecb257e816b208c6d40bb6e1a32124ce705c0215767e",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 16363 chemical shifts (CBP-NCBD)",
+      "url": "https://api.bmrb.io/v2/entry/16363",
+      "sha256": "2518f8578060bdaa6584fa1c6e90db4d21969ecb538d883ada1df66575a43b69",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00229 (p53-TAD1, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00229/ensembles/e001/ensemble-pdb",
+      "sha256": "06339d01db6715a89c1e7a500fb1bb3ac7baa6ac150cdd2e373055e31fff1d6a",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 17760 chemical shifts (p53-TAD1)",
+      "url": "https://api.bmrb.io/v2/entry/17760",
+      "sha256": "7141b46b6c8d59f389b31e0565cfbb24f7cf21cff683e79111631f7f1262f1dc",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00230 (ACTR-AD1, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00230/ensembles/e001/ensemble-pdb",
+      "sha256": "c62a967bedafd1beb8906a63cf443f6e84f3badd5bf25644c16fece8889f2f3f",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 15397 chemical shifts (ACTR-AD1)",
+      "url": "https://api.bmrb.io/v2/entry/15397",
+      "sha256": "17f9ad43f6b51c42f1f756c4cff7d2daadca801d4782b14bac1c1fe2b6440c25",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00243 (HSP-12, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00243/ensembles/e001/ensemble-pdb",
+      "sha256": "cb2f9869aa2a1be9061157eeef73e138e0947feb2ff2438d0d1974d483e4e380",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 18523 chemical shifts (HSP-12)",
+      "url": "https://api.bmrb.io/v2/entry/18523",
+      "sha256": "d7269805eab3f4b77abafd9336b60862a25457b27e79d30a271d80d33426b847",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00511 (Retinal PDE6-gamma, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00511/ensembles/e001/ensemble-pdb",
+      "sha256": "006b4b550c3e716851bf85e76754abb1cc10294e64b4968af332f1ac376bac12",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 15430 chemical shifts (Retinal PDE6-gamma)",
+      "url": "https://api.bmrb.io/v2/entry/15430",
+      "sha256": "c5f5355a43acbdf4d4628d4881f0d8d7564caa32e5bed57ff98b1cae0d02d5b7",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00533 (Amyloid-beta 40, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00533/ensembles/e001/ensemble-pdb",
+      "sha256": "500cc390ca922abd4ef9270f953f43aafef259405e2f81dfb76a26861b529bb2",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "PED PED07323 (Human IAPP (P10997), e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED07323/ensembles/e001/ensemble-pdb",
+      "sha256": "c5e83284f0729ebb5622c8d7d98a1fcba8e880ff76a2e5478e086d6218c58b2d",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "PED PED00304 (Human Proinsulin (P01308), e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00304/ensembles/e001/ensemble-pdb",
+      "sha256": "f9cef68f389de41d21e9f6b6716490f94e9d7b5fadc36b4a6b82cfa3520692bb",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 16608 chemical shifts (Human Proinsulin (P01308))",
+      "url": "https://api.bmrb.io/v2/entry/16608",
+      "sha256": "170891daf149a5742feb26b9233d811a83c037ec174319b3aaab48a4398e189a",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00001 (pSic1 phosphorylated, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00001/ensembles/e001/ensemble-pdb",
+      "sha256": "68ef79edd3062d51e519f642680dfbf353a5fdb7647a84fdb66b4a64f519ad05",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 16659 chemical shifts (pSic1 phosphorylated)",
+      "url": "https://api.bmrb.io/v2/entry/16659",
+      "sha256": "52e881c6a03f87195fe8ff4c04574ee0d70a0a06a9b050151fffaec5f07c60fb",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "PED PED00293 (Human Pro-IAPP in micelles, e001)",
+      "url": "https://deposition.proteinensemble.org/v1/entries/PED00293/ensembles/e001/ensemble-pdb",
+      "sha256": "d260f3c5f713ce0b44cfc359bd9397053b389bcc91364493b3ff50bf18d79299",
+      "version": "PED-v1",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "BMRB 50007 chemical shifts (Human Pro-IAPP in micelles)",
+      "url": "https://api.bmrb.io/v2/entry/50007",
+      "sha256": "beb0d3d9afa614ad3224d738bc37c4da403b73ecbb888e4ab049270f08fe2b71",
+      "version": "BMRB-v2",
+      "license": "CC0-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "benchmark_sequences.fasta",
+      "sha256": "b613ff6d04ff793aa9972194e887356ebafd74c1a292fcc0154245dcd29713cf"
+    },
+    {
+      "path": "predicted_iapp_p10997_seqphys.pdb",
+      "sha256": "588e6c00993ed00f56b30f2bcf0926cc884017a2a47aa0825828cb1b3fe84b8f"
+    },
+    {
+      "path": "predicted_proinsulin_p01308_seqphys.pdb",
+      "sha256": "af48986100b28ba0df1817330fed5b17e756257db93d28a3469f3829c4c25b56"
+    },
+    {
+      "path": "reproduce_bio0001_dead_end.py",
+      "sha256": "db6fb21db95da17db5883fad4ada2cb808d633a0f8625bf5942f9b193d3b2320"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ecc38b5a8227bf3683c33655a12e6b4cd4342b86748e3ddce8e518578e01ed1c"
+    },
+    {
+      "path": "results.json",
+      "sha256": "1cd7d56f104e7a73147300063b0f33bc1d414730cf3c7f9bc44a8864b7c7f742"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "primary14_seqphys_mean_rg_rel_err",
+      "value": 0.1524,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "primary14_seqphys_mean_w1_A",
+      "value": 3.284,
+      "tolerance": 0.1,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "primary14_w1_reduction_pct_vs_calv2",
+      "value": 11.59,
+      "tolerance": 0.5,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "primary14_seqphys_mean_dist_jsd",
+      "value": 0.1003,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "primary14_seqphys_mean_dca_rmse_c_ppm",
+      "value": 1.043,
+      "tolerance": 0.02,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "primary14_seqphys_mean_dcb_rmse_c_ppm",
+      "value": 0.614,
+      "tolerance": 0.02,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "primary14_seqphys_mean_r_ca",
+      "value": 0.234,
+      "tolerance": 0.02,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "pure11_seqphys_mean_rg_rel_err",
+      "value": 0.1136,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "max_pairwise_blosum62_id_pct",
+      "value": 23.64,
+      "tolerance": 0.01,
+      "output_file": "results.json"
+    }
+  ]
+}
