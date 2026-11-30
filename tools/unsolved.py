@@ -74,6 +74,7 @@ VERIFIER_MAP = {
     "CS-0001": ROOT / "verifiers" / "cs-0001-matmul-rank" / "verify.py",
     "PHYS-0001": ROOT / "verifiers" / "phys-0001-qldpc" / "verify.py",
     "HLTH-0001": ROOT / "verifiers" / "hlth-0001-nowcasting" / "verify.py",
+    "HLTH-20006": ROOT / "verifiers" / "hlth-20006-cgm-hypoglycemia" / "verify.py",
 }
 
 # Problem-independent verifiers, selected by the payload's "verifier" field (any problem id).
