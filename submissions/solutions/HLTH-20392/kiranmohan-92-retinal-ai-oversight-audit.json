@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20392",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit of HLTH-20392 (2026 retinal AI human-oversight narrative review): formalizes loophole-free benchmark HLTH-20392-B1 and reproduces automation bias, alarm fatigue, and uncalibrated abstention failures in seeded cohort simulation.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-retinal-ai-oversight-audit/audit_hlth20392.py",
+  "spec_issue": {
+    "loophole": "HLTH-20392 is an unverified narrative-review stub without a dataset, patient-level split, or oversight non-inferiority floor; seeded simulation (seed=42) shows automation bias can raise Human+AI accuracy (+3.87%) and specificity (+5.86%) while dropping stDR sensitivity by -20.15% below standalone AI (0.7435 vs 0.9450), alarm fatigue drops sensitivity to 0.6897 at 29.05% alert rate, and uncalibrated abstention misses 61 vs 19 non-deferred stDR cases.",
+    "proposed_fix": "Define benchmark HLTH-20392-B1 requiring patient-level site-held-out fundus/OCT cohorts (EyePACS, Messidor-2, APTOS-2019, IDRiD), mandatory standalone-AI and unassisted-clinician baselines, team sensitivity non-inferiority floor (>= standalone AI - 0.02) on stDR, alert-rate/PPV fatigue bounds, and calibrated risk-coverage (ECE <= 0.03) with subgroup parity."
+  },
+  "references": [
+    "https://doi.org/10.1007/s40135-026-00355-y"
+  ],
+  "payload": {
+    "benchmark_id": "HLTH-20392-B1",
+    "verified_baseline_findings": {
+      "catalog_status": {
+        "spec_audit": "community_audit_needed",
+        "source_type": "openalex_literature",
+        "publication_year": 2026,
+        "cited_by_count": 0,
+        "verifier_exists": false
+      },
+      "simulation_seed": 42,
+      "results_artifact": "artifacts/kiranmohan-92-retinal-ai-oversight-audit/audit_hlth20392_results.json",
+      "loophole_1_automation_bias": {
+        "standalone_ai_sensitivity": 0.945,
+        "standalone_ai_specificity": 0.8978,
+        "standalone_ai_accuracy": 0.9014,
+        "human_alone_sensitivity": 0.8364,
+        "team_sensitivity": 0.7435,
+        "team_specificity": 0.9564,
+        "team_accuracy": 0.9401,
+        "sensitivity_delta_team_minus_ai": -0.2015
+      },
+      "loophole_2_alarm_fatigue": {
+        "balanced_alert_rate": 0.1061,
+        "balanced_team_sensitivity": 0.8487,
+        "high_alert_rate": 0.2905,
+        "high_alert_false_positives": 2404,
+        "high_alert_ai_ppv": 0.1725,
+        "high_alert_team_sensitivity": 0.6897
+      },
+      "loophole_3_uncalibrated_abstention": {
+        "defer_fraction": 0.15,
+        "ood_fraction": 0.18,
+        "calibrated_team_sensitivity": 0.953,
+        "calibrated_missed_stdr_non_deferred": 19,
+        "uncalibrated_team_sensitivity": 0.9009,
+        "uncalibrated_missed_stdr_non_deferred": 61,
+        "sensitivity_gap": 0.0521
+      }
+    },
+    "benchmark_spec": {
+      "public_datasets": [
+        "EyePACS (patient-level diabetic retinopathy grading)",
+        "Messidor-2 (external multi-site fundus reference)",
+        "APTOS-2019 (clinical screening distribution shift)",
+        "IDRiD (lesion-grounded DR severity)"
+      ],
+      "anti_leakage_split_rules": [
+        "Strict patient-ID and eye-pair grouping across train/val/test (never image-level random splits).",
+        "At least one completely held-out acquisition site / camera vendor (e.g., Messidor-2 external test).",
+        "Pre-registered reader-study order randomization and washout period between AI-assisted and unassisted reads."
+      ],
+      "mandatory_baselines": [
+        "Standalone AI (locked operating point)",
+        "Unassisted human clinician / grader",
+        "Naive Human+AI oversight (unconstrained override)",
+        "Calibrated selective-abstention + structured override protocol"
+      ],
+      "pass_thresholds": {
+        "team_stdr_sensitivity_non_inferiority": "team_sensitivity >= standalone_ai_sensitivity - 0.02 AND team_sensitivity >= human_alone_sensitivity + 0.03",
+        "team_specificity_floor": "team_specificity >= max(standalone_ai_specificity, 0.90)",
+        "alarm_fatigue_bound": "alert_rate <= 0.15 AND ai_ppv >= 0.35 on primary-care prevalence (5-8%)",
+        "calibration_and_abstention": "ECE <= 0.03 and selective-abstention AURC beats uncalibrated baseline by >= 15% relative risk reduction",
+        "subgroup_parity": "max sensitivity gap across image-quality / OOD / demographic strata <= 0.04"
+      },
+      "explicit_non_passes": [
+        "Overall accuracy or specificity gains that mask >= 0.02 drop in stDR sensitivity (automation bias).",
+        "Unweighted reader-study sensitivity measured at artificially enriched 50% prevalence without alert-burden / PPV accounting.",
+        "Image-level splits where fellow eyes or repeat visits of the same patient appear across train and test.",
+        "Post-hoc abstention thresholds tuned on the held-out test site."
+      ]
+    }
+  }
+}

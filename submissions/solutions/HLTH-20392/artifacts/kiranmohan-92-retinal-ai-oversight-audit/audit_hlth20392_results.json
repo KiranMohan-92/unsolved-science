@@ -1,0 +1,117 @@
+{
+  "problem_id": "HLTH-20392",
+  "seed": 42,
+  "catalog_audit": {
+    "problem_id": "HLTH-20392",
+    "shard_found": true,
+    "title": "Who Watches the Algorithm? The Unsolved Problem of Human Oversight Quality in Retinal Artificial Intelligence: A Narrative Review",
+    "spec_audit": "community_audit_needed",
+    "source_type": "openalex_literature",
+    "publication_year": 2026,
+    "cited_by_count": 0,
+    "verifier_repo": "verifiers/pending/hlth-20392",
+    "verifier_exists": false,
+    "source_url": "https://doi.org/10.1007/s40135-026-00355-y",
+    "identified_gaps": [
+      "Narrative review stub without a falsifiable mathematical claim or dataset.",
+      "Missing machine verifier (verifiers/pending/hlth-20392 does not exist).",
+      "No patient-level anti-leakage split or external validation site specification.",
+      "No quantitative human-oversight non-inferiority floor (team vs standalone AI)."
+    ]
+  },
+  "simulations": {
+    "loophole_1_automation_bias": {
+      "n_patients": 10000,
+      "prevalence": 0.08,
+      "standalone_ai": {
+        "tp": 722,
+        "fp": 944,
+        "tn": 8292,
+        "fn": 42,
+        "sensitivity": 0.945,
+        "specificity": 0.8978,
+        "accuracy": 0.9014,
+        "ppv": 0.4334,
+        "npv": 0.995
+      },
+      "human_alone": {
+        "tp": 639,
+        "fp": 598,
+        "tn": 8638,
+        "fn": 125,
+        "sensitivity": 0.8364,
+        "specificity": 0.9353,
+        "accuracy": 0.9277,
+        "ppv": 0.5166,
+        "npv": 0.9857
+      },
+      "human_plus_ai_team": {
+        "tp": 568,
+        "fp": 403,
+        "tn": 8833,
+        "fn": 196,
+        "sensitivity": 0.7435,
+        "specificity": 0.9564,
+        "accuracy": 0.9401,
+        "ppv": 0.585,
+        "npv": 0.9783
+      },
+      "sensitivity_delta_team_minus_ai": -0.2015,
+      "specificity_delta_team_minus_ai": 0.0586,
+      "accuracy_delta_team_minus_ai": 0.0387,
+      "loophole_demonstrated": true
+    },
+    "loophole_2_alarm_fatigue": {
+      "n_patients": 10000,
+      "prevalence": 0.05,
+      "operating_points": [
+        {
+          "operating_point": "balanced_op",
+          "alert_rate": 0.1061,
+          "total_alerts": 1061,
+          "false_positive_alerts": 594,
+          "ai_ppv": 0.4402,
+          "fatigue_dismissal_prob": 0.0676,
+          "team_sensitivity": 0.8487,
+          "team_ppv": 0.7077
+        },
+        {
+          "operating_point": "high_alert_op",
+          "alert_rate": 0.2905,
+          "total_alerts": 2905,
+          "false_positive_alerts": 2404,
+          "ai_ppv": 0.1725,
+          "fatigue_dismissal_prob": 0.2981,
+          "team_sensitivity": 0.6897,
+          "team_ppv": 0.3258
+        }
+      ],
+      "loophole_demonstrated": true
+    },
+    "loophole_3_uncalibrated_abstention": {
+      "n_patients": 10000,
+      "ood_fraction": 0.18,
+      "defer_fraction": 0.15,
+      "calibrated_abstention": {
+        "defer_fraction": 0.15,
+        "ood_share_in_deferred": 0.5147,
+        "missed_stdr_non_deferred": 19,
+        "missed_stdr_total": 37,
+        "team_sensitivity": 0.953
+      },
+      "uncalibrated_abstention": {
+        "defer_fraction": 0.15,
+        "ood_share_in_deferred": 0.1787,
+        "missed_stdr_non_deferred": 61,
+        "missed_stdr_total": 78,
+        "team_sensitivity": 0.9009
+      },
+      "sensitivity_gap": 0.0521,
+      "loophole_demonstrated": true
+    }
+  },
+  "summary_verdict": {
+    "all_loopholes_reproduced": true,
+    "requires_spec_hlth20392_b1": true
+  }
+}
