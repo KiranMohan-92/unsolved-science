@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20454",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit of HLTH-20454 (1991 pre-COMS uveal melanoma stub): exposes missing verifier, tumor-size/apical-height confounding by indication, competing-risk 1-KM bias, and omission of BAP1/monosomy-3/GEP Class 2 molecular prognostics, and defines benchmark HLTH-20454-B1.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-uveal-melanoma-management-audit/audit_hlth20454.py",
+  "spec_issue": {
+    "loophole": "Catalog card is a 1991 pre-COMS, pre-molecular literature stub without a falsifiable endpoint, stage/comparator definition, or machine verifier (verifiers/pending/hlth-20454 missing). Unadjusted observation-vs-enucleation comparisons flip effect direction via tumor-size confounding (naive RR=1.7224 vs stage-standardized RD=-0.0324), naive 1-KM overestimates 10-yr metastatic CIF by +16.96% in age>=70, and omitting BAP1/monosomy-3/GEP Class 2 drops held-out AUROC by 0.1169 with +0.2678 high-risk underprediction.",
+    "proposed_fix": "Adopt benchmark spec HLTH-20454-B1: stratify by AJCC 8th-ed T1-T4 / COMS size and molecular subtype (monosomy 3, BAP1, GEP Class 1/2), evaluate cause-specific 5-yr and 10-yr metastatic CIF via Fine-Gray competing-risk models alongside all-cause survival, require propensity/target-trial adjustment for observational cohorts, and enforce patient-level anti-leakage splits with pre-registered calibration and AUROC thresholds."
+  },
+  "references": [
+    "https://openalex.org/W2412146849"
+  ],
+  "payload": {
+    "benchmark_id": "HLTH-20454-B1",
+    "catalog_verification": {
+      "source_url": "https://openalex.org/W2412146849",
+      "publication_year": 1991,
+      "cited_by_count": 0,
+      "verifier_repo": "verifiers/pending/hlth-20454",
+      "verifier_exists": false,
+      "card_sha256": "60b5a706ea959c2a730edfb17027c874bd9b94df07dc11d80f2bf0cc54a2af40"
+    },
+    "simulation_evidence": {
+      "script": "artifacts/kiranmohan-92-uveal-melanoma-management-audit/audit_hlth20454.py",
+      "results_file": "artifacts/kiranmohan-92-uveal-melanoma-management-audit/audit_hlth20454_results.json",
+      "seed": 42,
+      "n_patients": 4000,
+      "horizon_years": 10.0,
+      "loophole_1_indication_confounding": {
+        "naive_risk_ratio_enuc_vs_obs": 1.7224,
+        "stage_standardized_risk_difference": -0.0324,
+        "paradox_direction_flipped": true
+      },
+      "loophole_2_competing_risks": {
+        "overall_cif_10yr": 0.4403,
+        "overall_naive_1_minus_km_10yr": 0.4734,
+        "overall_relative_overestimation_pct": 7.53,
+        "age_ge_70_cif_10yr": 0.3812,
+        "age_ge_70_naive_1_minus_km_10yr": 0.4458,
+        "age_ge_70_relative_overestimation_pct": 16.96
+      },
+      "loophole_3_molecular_stratification": {
+        "clinical_only_auroc": 0.735,
+        "clinical_plus_molecular_auroc": 0.8519,
+        "auroc_gain": 0.1169,
+        "clinical_only_brier": 0.2048,
+        "clinical_plus_molecular_brier": 0.1491,
+        "high_risk_mol_underprediction": 0.2678,
+        "low_risk_mol_overprediction": 0.1814
+      }
+    },
+    "benchmark_spec_HLTH_20454_B1": {
+      "public_datasets": [
+        "TCGA-UVM (GDC Genomic Data Commons uveal melanoma cohort: clinical TNM, BAP1/GNAQ/GNA11/SF3B1/EIF1AX, chromosome 3/8q status, survival)",
+        "SEER Incidence & Survival Uveal Melanoma (ICD-O-3 C69.3/C69.4: cause-specific vs other-cause mortality, surgery/radiation vs observation)",
+        "COMS Medium & Large Tumor Trial published summary benchmarks (Collaborative Ocular Melanoma Study 5-yr/10-yr/12-yr mortality)"
+      ],
+      "anti_leakage_split_rules": [
+        "Strict patient-level and center-stratified held-out splits (zero duplicate patient IDs or multi-visit eye leakage across train/test).",
+        "No post-treatment or post-enucleation pathology features (e.g., extrascleral extension from enucleation specimen) allowed in baseline treatment-selection models comparing observation vs primary intervention."
+      ],
+      "named_baselines": [
+        "AJCC 8th-ed TNM Clinical-Only Cox / Fine-Gray baseline",
+        "Inverse-Probability-Weighted (IPW) Target-Trial Emulation baseline for observation vs brachytherapy vs enucleation",
+        "Clinical + Molecular (monosomy 3 / BAP1 / GEP Class 2) Fine-Gray competing-risk model"
+      ],
+      "quantitative_pass_thresholds": {
+        "primary_endpoint": "5-year and 10-year metastasis-specific Cumulative Incidence Function (CIF) via Fine-Gray subdistribution hazard model",
+        "min_heldout_td_auroc": 0.82,
+        "max_brier_score_10yr": 0.16,
+        "max_subgroup_calibration_error": 0.05,
+        "propensity_balance_max_smd": 0.1
+      },
+      "explicit_non_passes": [
+        "Unadjusted observational comparisons of observation vs enucleation without tumor-size/apical-height and TNM propensity adjustment.",
+        "Naive 1-Kaplan-Meier metastasis estimates that censor non-melanoma deaths as independent.",
+        "All-cause mortality only reporting without cause-specific metastatic CIF.",
+        "Prognostic claims omitting molecular risk stratification (monosomy 3, BAP1, or GEP Class 1/2)."
+      ]
+    }
+  }
+}

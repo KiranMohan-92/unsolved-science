@@ -1,0 +1,89 @@
+{
+  "problem_id": "HLTH-20454",
+  "audit_type": "spec_audit",
+  "catalog_audit": {
+    "problem_id": "HLTH-20454",
+    "title": "Observation or enucleation--a still unsolved problem in patients with uveal melanoma",
+    "publication_year": 1991,
+    "cited_by_count": 0,
+    "spec_audit_status": "community_audit_needed",
+    "tier": "tier3_hybrid_lab",
+    "adapter": "protocol_peer_review",
+    "verifier_repo": "verifiers/pending/hlth-20454",
+    "verifier_exists": false,
+    "source_url": "https://openalex.org/W2412146849",
+    "card_sha256": "60b5a706ea959c2a730edfb17027c874bd9b94df07dc11d80f2bf0cc54a2af40",
+    "identified_gaps": [
+      "Pre-COMS (1991) literature stub: predates COMS Medium/Large Tumor Trial mortality results and modern plaque brachytherapy/proton beam standards.",
+      "Pre-molecular era: omits monosomy 3, BAP1 loss, and 15-gene GEP Class 1/2 molecular prognostics.",
+      "Missing falsifiable specification: no defined tumor stage (AJCC T1-T4 / COMS small-medium-large), comparator, follow-up horizon, or endpoint.",
+      "Missing machine verifier: 'verifiers/pending/hlth-20454' does not exist on disk (verifier_exists=False)."
+    ]
+  },
+  "simulation": {
+    "seed": 42,
+    "n_patients": 4000,
+    "horizon_years": 10.0,
+    "loophole_1_indication_confounding": {
+      "naive_10yr_met_death_observed": 0.3231,
+      "naive_10yr_met_death_enucleated": 0.5566,
+      "naive_risk_ratio_enuc_vs_obs": 1.7224,
+      "stage_standardized_risk_difference": -0.0324,
+      "paradox_direction_flipped": true,
+      "by_stage": {
+        "small_T1": {
+          "n": 1230,
+          "enucleation_rate": 0.113,
+          "met_death_observed": 0.1797,
+          "met_death_enucleated": 0.1583,
+          "risk_difference_enuc_minus_obs": -0.0214
+        },
+        "medium_T2_T3": {
+          "n": 1819,
+          "enucleation_rate": 0.5563,
+          "met_death_observed": 0.4585,
+          "met_death_enucleated": 0.4249,
+          "risk_difference_enuc_minus_obs": -0.0336
+        },
+        "large_T4": {
+          "n": 951,
+          "enucleation_rate": 0.9001,
+          "met_death_observed": 0.8211,
+          "met_death_enucleated": 0.7769,
+          "risk_difference_enuc_minus_obs": -0.0442
+        }
+      }
+    },
+    "loophole_2_competing_risks": {
+      "overall_cohort": {
+        "cause_specific_cif_10yr": 0.4403,
+        "naive_1_minus_km_10yr": 0.4734,
+        "relative_overestimation_pct": 7.53,
+        "all_cause_mortality_10yr": 0.57
+      },
+      "older_subgroup_age_ge_70": {
+        "n": 1073,
+        "cause_specific_cif_10yr": 0.3812,
+        "naive_1_minus_km_10yr": 0.4458,
+        "relative_overestimation_pct": 16.96,
+        "all_cause_mortality_10yr": 0.6459
+      }
+    },
+    "loophole_3_molecular_stratification": {
+      "heldout_n": 2000,
+      "clinical_only_auroc": 0.735,
+      "clinical_plus_molecular_auroc": 0.8519,
+      "auroc_gain": 0.1169,
+      "clinical_only_brier": 0.2048,
+      "clinical_plus_molecular_brier": 0.1491,
+      "clinical_only_calibration_drift": {
+        "high_risk_mol_predicted": 0.5177,
+        "high_risk_mol_observed": 0.7855,
+        "high_risk_underprediction": 0.2678,
+        "low_risk_mol_predicted": 0.3805,
+        "low_risk_mol_observed": 0.1991,
+        "low_risk_overprediction": 0.1814
+      }
+    }
+  }
+}
