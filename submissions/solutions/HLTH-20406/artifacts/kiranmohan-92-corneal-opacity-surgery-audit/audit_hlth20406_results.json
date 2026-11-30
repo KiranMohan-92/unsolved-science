@@ -1,0 +1,74 @@
+{
+  "problem_id": "HLTH-20406",
+  "catalog_audit": {
+    "problem_id": "HLTH-20406",
+    "title": "Optical reconstructive surgery of corneal opacities in Far Eastern region of Russia - achievements and unsolved problems",
+    "subfield": "Ophthalmology & Otolaryngology",
+    "publication_year": 2020,
+    "cited_by_count": 0,
+    "source_type": "openalex_literature",
+    "spec_audit_status": "community_audit_needed",
+    "tier": "tier3_hybrid_lab",
+    "adapter": "protocol_peer_review",
+    "verifier_repo": "verifiers/pending/hlth-20406",
+    "verifier_exists_on_disk": false,
+    "source_urls": [
+      "https://doi.org/10.25276/2312-4911-2020-1-34-37"
+    ],
+    "missing_spec_elements": [
+      "falsifiable_mathematical_or_clinical_hypothesis",
+      "standardized_public_dataset_or_registry_schema",
+      "minimum_follow_up_horizon_36m_vs_6m",
+      "corneal_bed_risk_stratification_vascularization_and_diabetic_neurotrophic",
+      "patient_grouped_anti_leakage_split_rule",
+      "machine_verifiable_pass_fail_thresholds"
+    ]
+  },
+  "simulation": {
+    "seed": 42,
+    "cohort": {
+      "n_patients": 1000,
+      "n_eyes": 1197,
+      "bilateral_eye_fraction": 0.197
+    },
+    "loophole_1_horizon_truncation": {
+      "pooled_6m_clarity_rate": 0.8922,
+      "pooled_36m_survival_rate": 0.6984,
+      "pooled_horizon_drop_pp": 19.38,
+      "by_bed_stratum": {
+        "low_risk_avascular": {
+          "n_eyes": 640,
+          "clarity_6m_rate": 0.9469,
+          "survival_36m_rate": 0.8594,
+          "horizon_drop_pp": 8.75
+        },
+        "moderate_risk_partial_nv": {
+          "n_eyes": 344,
+          "clarity_6m_rate": 0.8692,
+          "survival_36m_rate": 0.6366,
+          "horizon_drop_pp": 23.26
+        },
+        "high_risk_vascularized_neurotrophic": {
+          "n_eyes": 213,
+          "clarity_6m_rate": 0.7653,
+          "survival_36m_rate": 0.3146,
+          "horizon_drop_pp": 45.07
+        }
+      }
+    },
+    "loophole_2_unstratified_case_mix_and_calibration": {
+      "tertiary_shifted_6m_clarity": 0.8458,
+      "tertiary_shifted_36m_survival": 0.5585,
+      "naive_pooled_36m_failure_rate": 0.3016,
+      "naive_overall_accuracy": 0.797,
+      "naive_overall_ece": 0.1004,
+      "high_risk_subgroup_false_negative_rate": 0.5822,
+      "high_risk_subgroup_ece": 0.2298
+    },
+    "loophole_3_eye_vs_patient_split_leakage": {
+      "eye_level_5fold_auroc": 0.8282,
+      "patient_grouped_5fold_auroc": 0.8272,
+      "auroc_leakage_inflation": 0.001
+    }
+  }
+}

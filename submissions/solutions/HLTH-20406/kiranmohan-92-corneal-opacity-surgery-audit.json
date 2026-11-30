@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20406",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "HLTH-20406 is an underspecified 2020 regional retrospective corneal-opacity keratoplasty literature stub (0 citations, missing verifier) lacking a falsifiable endpoint, recipient bed-risk stratification, and anti-leakage split rules; we define loophole-free benchmark HLTH-20406-B1.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-corneal-opacity-surgery-audit/audit_hlth20406.py",
+  "spec_issue": {
+    "loophole": "Short-term 6-month graft-clarity endpoints (89.2% pooled, 76.5% high-risk) mask 36-month endothelial rejection and neovascularization failure (69.8% pooled, 31.5% high-risk; -45.07 pp drop), while unstratified pooling hides a 58.2% false-negative rate and 0.230 ECE in vascularized/diabetic-neurotrophic beds and eye-level splits leak bilateral patients.",
+    "proposed_fix": "Require >=36-month time-to-event graft survival evaluation, mandatory recipient bed-risk stratification (avascular vs. partial neovascularization vs. >=3-quadrant vascularized/diabetic-neurotrophic), patient-grouped cross-validation, and subgroup-calibrated AUROC/Brier/ECE thresholds under HLTH-20406-B1."
+  },
+  "references": [
+    "https://doi.org/10.25276/2312-4911-2020-1-34-37"
+  ],
+  "payload": {
+    "catalog_audit": {
+      "problem_id": "HLTH-20406",
+      "source_type": "openalex_literature",
+      "publication_year": 2020,
+      "cited_by_count": 0,
+      "spec_audit": "community_audit_needed",
+      "verifier_exists_on_disk": false
+    },
+    "simulation_findings": {
+      "seed": 42,
+      "cohort_patients": 1000,
+      "cohort_eyes": 1197,
+      "pooled_6m_clarity_rate": 0.8922,
+      "pooled_36m_survival_rate": 0.6984,
+      "high_risk_bed_6m_clarity_rate": 0.7653,
+      "high_risk_bed_36m_survival_rate": 0.3146,
+      "high_risk_horizon_drop_pp": 45.07,
+      "naive_overall_accuracy": 0.797,
+      "high_risk_subgroup_false_negative_rate": 0.5822,
+      "high_risk_subgroup_ece": 0.2298,
+      "eye_level_5fold_auroc": 0.8282,
+      "patient_grouped_5fold_auroc": 0.8272
+    },
+    "benchmark_spec": {
+      "id": "HLTH-20406-B1",
+      "title": "Stratified 36-Month Corneal Graft Survival & Rejection Risk Benchmark",
+      "public_datasets": [
+        "Australian Corneal Graft Registry (ACGR) annual public survival & bed-risk tables",
+        "NEI Cornea Donor Study (CDS) public dataset (NCT00006411)",
+        "UK Transplant Registry corneal graft outcome cohorts"
+      ],
+      "anti_leakage_split_rules": [
+        "Group all cross-validation and held-out test splits strictly by patient_id (never by eye_id or graft_id) so bilateral keratoplasties and repeat regrafts cannot leak across train/test.",
+        "Freeze preoperative and intraoperative recipient bed features prior to 6-month postoperative clarity assessment when predicting 36-month graft failure.",
+        "Account for right-censoring and loss to follow-up using Kaplan-Meier / Cox or discrete-time survival models rather than complete-case exclusion."
+      ],
+      "mandatory_strata": [
+        "low_risk_avascular (0 quadrants corneal neovascularization, non-neurotrophic)",
+        "moderate_risk_partial_nv (1-2 quadrants neovascularization or prior HSV/trauma)",
+        "high_risk_vascularized_neurotrophic (>=3 quadrants neovascularization, diabetic neurotrophic keratopathy, or chemical/thermal burn)"
+      ],
+      "named_baselines": [
+        "Kaplan-Meier stratified by recipient bed vascularization & diabetic-neurotrophic status",
+        "Cox proportional hazards / Fine-Gray competing-risks model with patient-clustered variance",
+        "Uncalibrated pooled logistic baseline (failure-mode reference)"
+      ],
+      "pass_thresholds": {
+        "minimum_follow_up_months": 36,
+        "patient_grouped_36m_failure_auroc_min": 0.78,
+        "high_risk_subgroup_ece_max": 0.08,
+        "high_risk_subgroup_fnr_max": 0.25,
+        "censoring_adjusted_brier_max": 0.16
+      },
+      "explicit_non_passes": [
+        "Reporting only <=6-month graft clarity without 36-month survival/rejection endpoints",
+        "Pooled unstratified accuracy or survival rates that omit high-risk vascularized/diabetic-neurotrophic subgroup metrics",
+        "Eye-level random splits that separate bilateral or repeat-graft eyes of the same patient"
+      ]
+    },
+    "results_artifact": "artifacts/kiranmohan-92-corneal-opacity-surgery-audit/audit_hlth20406_results.json"
+  }
+}
