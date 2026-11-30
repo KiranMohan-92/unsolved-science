@@ -1,0 +1,51 @@
+{
+  "problem_id": "HLTH-20421",
+  "seed": 42,
+  "catalog_card_audit": {
+    "id": "HLTH-20421",
+    "title": "Cardiovascular events in diabetics: A great challenge and an unsolved problem",
+    "subfield": "Endocrinology & Metabolism",
+    "publication_year": 2015,
+    "cited_by_count": 0,
+    "spec_audit": "community_audit_needed",
+    "verifier_repo": "verifiers/pending/hlth-20421",
+    "source_url": "https://openalex.org/W2607135406",
+    "is_pre_sglt2i_glp1ra_cvot_era": true,
+    "has_falsifiable_dataset_or_threshold": false
+  },
+  "simulation_parameters": {
+    "n_pre_cohort": 5000,
+    "n_modern_cohort": 5000,
+    "horizon_years": 5.0,
+    "risk_threshold": 0.1
+  },
+  "loophole_1_competing_risk_bias": {
+    "subgroup": "age >= 70 or diabetic kidney/microvascular disease (pre-CVOT cohort)",
+    "n_subgroup": 1578,
+    "naive_1_minus_km": 0.2963,
+    "true_aalen_johansen_cif": 0.2719,
+    "absolute_overestimation": 0.0244,
+    "relative_inflation_pct": 8.98
+  },
+  "loophole_2_era_shift_calibration_drift": {
+    "pre_cvot_naive_oe_ratio": 0.9489,
+    "modern_naive_oe_ratio": 0.8555,
+    "modern_aware_oe_ratio": 0.9737,
+    "modern_naive_ece": 0.0262,
+    "modern_aware_ece": 0.0071,
+    "modern_naive_brier": 0.1246,
+    "modern_aware_brier": 0.1162
+  },
+  "loophole_3_microvascular_renal_false_negatives": {
+    "modern_aggregate_naive_auroc": 0.6743,
+    "modern_aggregate_aware_auroc": 0.7196,
+    "n_renal_micro_subgroup": 660,
+    "renal_mace_events": 248,
+    "naive_renal_oe_ratio": 1.8169,
+    "aware_renal_oe_ratio": 0.9995,
+    "naive_renal_fn_count": 20,
+    "naive_renal_fnr_at_10pct": 0.0806,
+    "aware_renal_fn_count": 1,
+    "aware_renal_fnr_at_10pct": 0.004
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20421",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit and deterministic 10,000-patient diabetic MACE simulation for HLTH-20421: exposes 2015 pre-CVOT review stub and quantifies competing-risk inflation (+8.98% via 1-KM vs Aalen-Johansen CIF), SGLT2i/GLP-1RA era-shift calibration drift (O/E 0.8555, ECE 0.0262 vs 0.0071), and microvascular/renal subgroup under-prediction (O/E 1.8169, 8.06% FNR at 10% threshold), formalized as benchmark HLTH-20421-B1.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-diabetic-cvd-audit/audit_hlth20421.py",
+  "artifact_file": "artifacts/kiranmohan-92-diabetic-cvd-audit/audit_hlth20421_results.json",
+  "payload": {
+    "problem_id": "HLTH-20421",
+    "title": "Cardiovascular events in diabetics: A great challenge and an unsolved problem",
+    "method": "Audited the HLTH-20421 shard entry (2015 pre-SGLT2i/GLP-1RA CVOT review stub, 0 citations, verifiers/pending/hlth-20421) and ran a deterministic Python 3.12 stdlib competing-risk survival simulation (seed=42, N=5,000 pre-CVOT + N=5,000 modern SGLT2i/GLP-1RA cohort, 5-year 3P-MACE horizon) comparing naive 1-KM and macrovascular-only scoring against Aalen-Johansen CIF and renal/era-aware modeling.",
+    "result": "Spec audit and simulation baseline only (not a clinical trial or deployed score). Demonstrates three quantitative evaluation loopholes: (1) Competing-risk bias inflates 5y MACE risk in elderly/CKD diabetics by +8.98% relative (1-KM 0.2963 vs Aalen-Johansen CIF 0.2719). (2) SGLT2i/GLP-1RA era shift degrades a 2015 macrovascular model to O/E 0.8555 (ECE 0.0262, Brier 0.1246) vs O/E 0.9737 (ECE 0.0071, Brier 0.1162) for the aware CIF model. (3) Aggregate AUROC (0.6743) masks severe under-prediction in diabetic kidney/microvascular disease (subgroup O/E 1.8169, 8.06% FNR at 10% risk threshold vs O/E 0.9995, 0.40% FNR).",
+    "baseline_audit": {
+      "data_sources": [
+        "Local catalog shard web/data/shards/health-sciences.json (HLTH-20421 entry)",
+        "Deterministic competing-risk diabetic MACE Monte Carlo simulation (Python 3.12 stdlib, seed=42, N=10,000 total)"
+      ],
+      "caveats": [
+        "Simulation models synthetic competing-risk T2DM hazards to expose evaluation loopholes; real-world benchmark validation requires patient-level longitudinal cohorts.",
+        "This submission formalizes a loophole-free evaluation specification and does not claim a clinical solution."
+      ]
+    },
+    "key_numbers": {
+      "source_paper_year": 2015,
+      "source_paper_citations": 0,
+      "seed": 42,
+      "n_pre_cohort": 5000,
+      "n_modern_cohort": 5000,
+      "competing_risk_1_minus_km": 0.2963,
+      "competing_risk_aj_cif": 0.2719,
+      "competing_risk_rel_inflation_pct": 8.98,
+      "modern_naive_oe_ratio": 0.8555,
+      "modern_aware_oe_ratio": 0.9737,
+      "modern_naive_ece": 0.0262,
+      "modern_aware_ece": 0.0071,
+      "modern_naive_brier": 0.1246,
+      "modern_aware_brier": 0.1162,
+      "modern_naive_auroc": 0.6743,
+      "modern_aware_auroc": 0.7196,
+      "renal_naive_oe_ratio": 1.8169,
+      "renal_aware_oe_ratio": 0.9995,
+      "renal_naive_fnr_at_10pct": 0.0806,
+      "renal_aware_fnr_at_10pct": 0.004,
+      "registered_machine_verifier": false
+    },
+    "loophole_free_spec": {
+      "id": "HLTH-20421-B1",
+      "name": "Competing-Risk & Era-Aware Diabetic MACE/HHF Risk Prediction Benchmark",
+      "public_datasets": [
+        "NHANES-NDI linked mortality cohort (CDC public-use, pre-2015 vs post-2016 temporal split)",
+        "ACCORD / BioLINCC public-access T2DM trial datasets (strictly patient-level held-out sites)",
+        "UK Biobank T2DM subcohort (for external prospective validation where accessible)"
+      ],
+      "anti_leakage_split_rules": [
+        "Strict patient-level grouping: all longitudinal visits/encounters for a patient must reside in a single split.",
+        "Mandatory temporal era split: train on pre-2016 (pre-SGLT2i/GLP-1RA CVOT) records and evaluate on post-2016 records to measure era-shift calibration.",
+        "Zero post-baseline treatment leakage: only baseline or strictly causal time-varying therapy indicators prior to the prediction landmark are permitted."
+      ],
+      "named_baselines": [
+        "AHA PREVENT-DM / Pooled Cohort Equations (macrovascular baseline)",
+        "UKPDS Risk Engine / SCORE2-Diabetes (diabetes-specific baseline)",
+        "Cause-specific Cox vs Fine-Gray / Aalen-Johansen CIF baseline"
+      ],
+      "quantitative_pass_thresholds": {
+        "competing_risk_calibration_oe_range": [0.90, 1.10],
+        "overall_ece_max": 0.015,
+        "renal_microvascular_subgroup_oe_range": [0.90, 1.10],
+        "renal_microvascular_fnr_at_10pct_max": 0.03,
+        "temporal_era_shift_c_index_min": 0.72,
+        "brier_skill_score_vs_baseline_min": 0.05
+      },
+      "explicit_non_passes": [
+        "Reporting only 1 - Kaplan-Meier survival estimates without Aalen-Johansen or Fine-Gray competing-risk adjustment for non-CV mortality.",
+        "Reporting only aggregate AUROC/C-index without Expected Calibration Error (ECE), O/E ratio, and subgroup calibration in eGFR < 60 or UACR >= 300 mg/g.",
+        "Evaluating solely on pre-2016 cohorts without testing calibration drift under modern SGLT2i/GLP-1RA cardioprotective therapy.",
+        "Random visit-level or encounter-level train/test splitting that leaks same-patient longitudinal trajectories across splits."
+      ]
+    },
+    "how_to_reproduce": "python submissions/solutions/HLTH-20421/artifacts/kiranmohan-92-diabetic-cvd-audit/audit_hlth20421.py (Python 3.12 stdlib only, seed=42). Audits the local catalog card, runs the 10,000-patient competing-risk/era-shift simulation, writes audit_hlth20421_results.json, and exits 0.",
+    "limitations": "This is a specification audit and deterministic simulation baseline only. It does not train on real patient EHR/trial data or claim a clinical solution to HLTH-20421."
+  },
+  "spec_issue": {
+    "loophole": "HLTH-20421 points to an unverified 2015 pre-SGLT2i/GLP-1RA CVOT review stub (0 citations, verifiers/pending/hlth-20421) with no dataset, endpoint, or threshold. Three loopholes make naive diabetic CVD risk models gameable: (1) Competing-risk censoring bias: treating non-CV death as independent censoring via 1-KM inflates 5y MACE risk in elderly/CKD diabetics by +8.98% relative (0.2963 vs 0.2719 Aalen-Johansen CIF). (2) Era-shift calibration drift: a 2015 pre-CVOT model drifts to O/E 0.8555 and ECE 0.0262 on a modern SGLT2i/GLP-1RA cohort. (3) Microvascular/renal false negatives: aggregate AUROC masks severe under-prediction in diabetic kidney/microvascular disease (subgroup O/E 1.8169, 8.06% FNR at 10% threshold vs 0.40% FNR for renal/CIF-aware modeling).",
+    "proposed_fix": "Register a deterministic Stage 1 verifier (replacing verifiers/pending/hlth-20421) and formalize benchmark HLTH-20421-B1: evaluate 5-year 3P-MACE and heart failure hospitalization (HHF) using Aalen-Johansen / Fine-Gray competing-risk CIF on patient-level temporally split cohorts (pre-2016 vs post-2016 SGLT2i/GLP-1RA era) with mandatory subgroup calibration (O/E in [0.90, 1.10], ECE <= 0.015) and sensitivity checks in eGFR < 60 / UACR >= 300 mg/g diabetic kidney disease."
+  },
+  "references": [
+    "https://openalex.org/W2607135406"
+  ]
+}
