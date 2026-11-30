@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20408",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit and seeded (seed=42) N=10,000 cohort simulation of HLTH-20408: exposes 2020 review boilerplate with no registered verifier and quantifies MetS criteria discordance (ATP-III 33.7% vs IDF 37.9% vs WHO 20.4%; ATP-III vs WHO kappa=0.568), glycemic target leakage in incident T2D (+0.036 AUROC inflation), and severe ethnic calibration drift (South Asian O/E=1.802, ECE=0.143), formalized into benchmark HLTH-20408-B1.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "artifact_file": "artifacts/kiranmohan-92-metabolic-syndrome-audit/audit_hlth20408_results.json",
+  "proof_file": "artifacts/kiranmohan-92-metabolic-syndrome-audit/audit_hlth20408.py",
+  "payload": {
+    "problem_id": "HLTH-20408",
+    "title": "METABOLIC SYNDROME AS AN UNSOLVED PROBLEM OF MEDICINE AND MODERN SOCIETY",
+    "method": "Audited the HLTH-20408 catalog entry in web/data/shards/health-sciences.json (2020 OpenAlex review, doi:10.38095/2181-466x-2020931-138-142, 0 citations, verifiers/pending/hlth-20408) and executed a deterministic seeded (seed=42) Python 3.12 + NumPy cohort simulation (N=10,000 multi-ethnic adults) quantifying NCEP ATP-III vs IDF vs WHO criteria discordance, baseline glycemic target leakage in 5-year incident T2D prediction, and ethnic subgroup calibration drift.",
+    "result": "Spec audit and simulation baseline only (not a clinical intervention). Exposes three quantitative loopholes: (1) Criteria discordance shifts cohort MetS prevalence from 20.39% (WHO) to 33.68% (NCEP ATP-III) to 37.89% (IDF), with ATP-III vs WHO Cohen's kappa=0.5684 (Jaccard=0.5129) and East Asian ATP-III vs IDF kappa=0.7511; (2) Including baseline FPG/HbA1c inflates 5-year incident T2D AUROC from 0.8296 (non-glycemic) to 0.8653 (+0.0356), while normoglycemic screening AUROC drops to 0.7791 (0.7691 non-glycemic); (3) A European-trained non-glycemic model achieves AUROC=0.8430 on South Asians and 0.8362 on East Asians yet severely under-predicts risk (South Asian O/E=1.8024, ECE=0.1433; East Asian O/E=1.6110, ECE=0.0910).",
+    "baseline_audit": {
+      "data_sources": [
+        "Local catalog shard web/data/shards/health-sciences.json (HLTH-20408 entry)",
+        "Deterministic multi-ethnic cardiometabolic cohort simulation (Python 3.12 + NumPy, seed=42, N=10,000)"
+      ],
+      "caveats": [
+        "The cohort simulation uses synthetic correlated biomarkers calibrated to realistic multi-ethnic cardiometabolic distributions to demonstrate evaluation loopholes; prospective validation requires real longitudinal cohorts.",
+        "This submission formalizes a loophole-free evaluation benchmark (HLTH-20408-B1) and does not claim a clinical treatment or diagnostic device."
+      ]
+    },
+    "key_numbers": {
+      "source_paper_year": 2020,
+      "source_paper_citations": 0,
+      "registered_machine_verifier": false,
+      "n_cohort": 10000,
+      "atp3_prevalence": 0.3368,
+      "idf_prevalence": 0.3789,
+      "who_prevalence": 0.2039,
+      "atp3_vs_idf_kappa": 0.8269,
+      "atp3_vs_who_kappa": 0.5684,
+      "idf_vs_who_kappa": 0.5461,
+      "east_asian_atp3_vs_idf_kappa": 0.7511,
+      "leaky_glycemic_all_test_auroc": 0.8653,
+      "nonglycemic_all_test_auroc": 0.8296,
+      "auroc_inflation_from_glycemic_leakage": 0.0356,
+      "leaky_normoglycemic_stratum_auroc": 0.7791,
+      "nonglycemic_normoglycemic_stratum_auroc": 0.7691,
+      "south_asian_oe_ratio_eur_model": 1.8024,
+      "south_asian_ece_eur_model": 0.1433,
+      "east_asian_oe_ratio_eur_model": 1.611,
+      "east_asian_ece_eur_model": 0.091
+    },
+    "loophole_free_spec": {
+      "id": "HLTH-20408-B1",
+      "name": "Harmonized, Leakage-Free & Subgroup-Calibrated Metabolic Syndrome Risk Benchmark",
+      "public_datasets": [
+        "CDC NHANES (cross-sectional multi-ethnic calibration & MetS criteria harmonization)",
+        "UK Biobank / Framingham Offspring / ARIC (longitudinal 5-year & 10-year incident T2D and CVD outcomes)"
+      ],
+      "anti_leakage_split_rules": [
+        "Patient-level strict temporal/site split: zero patient overlap across train/validation/test and zero cross-visit leakage.",
+        "Exclude baseline FPG, HbA1c, 2h-OGTT, and glycemic-gated MetS binary scores from non-glycemic screening predictors; report separately on the baseline normoglycemic stratum (FPG < 100 mg/dL and HbA1c < 5.7%).",
+        "Standardize features and compute imputation/cutoffs strictly on the training split."
+      ],
+      "named_baselines": [
+        "Unweighted NCEP ATP-III component count (0-5)",
+        "IDF ethnic-specific waist-gated score",
+        "L2-regularized non-glycemic logistic regression (age, sex, waist, log-TG, HDL, SBP)"
+      ],
+      "quantitative_pass_thresholds": {
+        "normoglycemic_stratum_auroc_min": 0.80,
+        "subgroup_oe_ratio_range": [0.90, 1.10],
+        "subgroup_ece_max": 0.03,
+        "harmonized_criteria_reporting": "Must report sensitivity across NCEP ATP-III, IDF, and WHO definitions and across European, South Asian, East Asian, and African-ancestry subgroups."
+      },
+      "explicit_non_passes": [
+        "Including baseline FPG, HbA1c, or HOMA-IR as predictors of incident T2D without reporting strictly non-glycemic and normoglycemic-stratum AUROC.",
+        "Reporting pooled AUROC on a predominantly European cohort without per-ethnicity Observed/Expected ratio and ECE.",
+        "Claiming MetS remission or risk reduction using only a single definition (e.g., IDF vs ATP-III) without cross-definition concordance."
+      ]
+    },
+    "how_to_reproduce": "python3 submissions/solutions/HLTH-20408/artifacts/kiranmohan-92-metabolic-syndrome-audit/audit_hlth20408.py",
+    "limitations": "Specification audit and synthetic cohort simulation baseline only; does not constitute clinical validation on human subjects."
+  },
+  "spec_issue": {
+    "loophole": "HLTH-20408 points to a 2020 broad review (doi:10.38095/2181-466x-2020931-138-142, 0 citations) with no registered verifier (verifiers/pending/hlth-20408) and no falsifiable claim, dataset, or threshold. Seeded simulation (N=10,000) proves three loopholes: (1) Criteria discordance: MetS prevalence shifts from 20.4% (WHO) to 33.7% (ATP-III) to 37.9% (IDF) with ATP-III vs WHO kappa=0.568 and East Asian ATP-III vs IDF kappa=0.751; (2) Glycemic target leakage: including baseline FPG/HbA1c inflates incident T2D AUROC from 0.830 to 0.865 via diagnostic proximity while normoglycemic screening AUROC drops to 0.779; (3) Subgroup calibration drift: a European-trained model yields AUROC=0.843 on South Asians yet severely under-predicts risk (O/E=1.802, ECE=0.143).",
+    "proposed_fix": "Register a deterministic verifier in tools/unsolved.py replacing verifiers/pending/hlth-20408 and adopt benchmark HLTH-20408-B1: evaluate on public longitudinal cardiometabolic cohorts (e.g., NHANES + UK Biobank / Framingham / ARIC) with patient-level temporal splits, strict exclusion of baseline FPG/HbA1c/glycemic-component MetS scores from non-glycemic T2D screening predictors, harmonized IDF/ATP-III/WHO reporting, and mandatory per-ethnicity calibration (O/E in [0.90, 1.10], ECE <= 0.03) alongside AUROC >= 0.80 in normoglycemic strata."
+  },
+  "references": [
+    "https://doi.org/10.38095/2181-466x-2020931-138-142"
+  ]
+}

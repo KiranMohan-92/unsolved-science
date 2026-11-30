@@ -1,0 +1,114 @@
+{
+  "problem_id": "HLTH-20408",
+  "seed": 42,
+  "n_cohort": 10000,
+  "catalog_audit": {
+    "found": true,
+    "id": "HLTH-20408",
+    "title": "METABOLIC SYNDROME AS AN UNSOLVED PROBLEM OF MEDICINE AND MODERN SOCIETY",
+    "subfield": "Endocrinology & Metabolism",
+    "publication_year": 2020,
+    "cited_by_count": 0,
+    "spec_audit": "community_audit_needed",
+    "source_type": "openalex_literature",
+    "verifier_repo": "verifiers/pending/hlth-20408",
+    "registered_machine_verifier": false,
+    "source_url": "https://doi.org/10.38095/2181-466x-2020931-138-142"
+  },
+  "criteria_discordance": {
+    "overall_prevalence": {
+      "ncep_atp3": 0.3368,
+      "idf": 0.3789,
+      "who": 0.2039
+    },
+    "pairwise_agreement": {
+      "atp3_vs_idf_kappa": 0.8269,
+      "atp3_vs_idf_jaccard": 0.7996,
+      "atp3_vs_who_kappa": 0.5684,
+      "atp3_vs_who_jaccard": 0.5129,
+      "idf_vs_who_kappa": 0.5461,
+      "idf_vs_who_jaccard": 0.4997
+    },
+    "by_ethnicity": {
+      "European": {
+        "n": 5015,
+        "atp3_prevalence": 0.3186,
+        "idf_prevalence": 0.3603,
+        "who_prevalence": 0.1683,
+        "atp3_vs_idf_kappa": 0.8771
+      },
+      "South_Asian": {
+        "n": 2245,
+        "atp3_prevalence": 0.4098,
+        "idf_prevalence": 0.4454,
+        "who_prevalence": 0.2851,
+        "atp3_vs_idf_kappa": 0.7637
+      },
+      "East_Asian": {
+        "n": 1573,
+        "atp3_prevalence": 0.3071,
+        "idf_prevalence": 0.3624,
+        "who_prevalence": 0.2111,
+        "atp3_vs_idf_kappa": 0.7511
+      },
+      "SubSaharan_African": {
+        "n": 1167,
+        "atp3_prevalence": 0.3145,
+        "idf_prevalence": 0.353,
+        "who_prevalence": 0.1911,
+        "atp3_vs_idf_kappa": 0.8365
+      }
+    },
+    "atp3_minus_idf_discordant_rate": 0.0797
+  },
+  "leakage_and_calibration": {
+    "n_train": 7000,
+    "n_test": 3000,
+    "test_incident_t2d_rate": 0.207,
+    "leaky_glycemic_model": {
+      "all_test_auroc": 0.8653,
+      "all_test_ece": 0.0154,
+      "normoglycemic_stratum_auroc": 0.7791
+    },
+    "nonglycemic_model": {
+      "all_test_auroc": 0.8296,
+      "all_test_ece": 0.0144,
+      "normoglycemic_stratum_auroc": 0.7691
+    },
+    "auroc_inflation_from_glycemic_leakage": 0.0356,
+    "european_trained_model_calibration_drift": {
+      "European": {
+        "n_test": 1484,
+        "observed_t2d_rate": 0.1597,
+        "predicted_t2d_rate": 0.1602,
+        "oe_ratio": 0.9967,
+        "ece": 0.0331,
+        "auroc": 0.8283
+      },
+      "South_Asian": {
+        "n_test": 668,
+        "observed_t2d_rate": 0.3219,
+        "predicted_t2d_rate": 0.1786,
+        "oe_ratio": 1.8024,
+        "ece": 0.1433,
+        "auroc": 0.843
+      },
+      "East_Asian": {
+        "n_test": 472,
+        "observed_t2d_rate": 0.2331,
+        "predicted_t2d_rate": 0.1447,
+        "oe_ratio": 1.611,
+        "ece": 0.091,
+        "auroc": 0.8362
+      },
+      "SubSaharan_African": {
+        "n_test": 376,
+        "observed_t2d_rate": 0.1569,
+        "predicted_t2d_rate": 0.1543,
+        "oe_ratio": 1.0171,
+        "ece": 0.0455,
+        "auroc": 0.8304
+      }
+    }
+  }
+}
