@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20029",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Audited HLTH-20029 (editorial introduction DOI 10.36171/jamd19.22.3.05 lacking falsifiable claim, dataset, or verifier) and proved two quantitative diabetes-in-pregnancy evaluation loopholes via deterministic simulation (seed=42): fasting-only OGTT screening misses 51.65% of IADPSG GDM cases despite 89.85% accuracy, and random-row splitting across multi-visit pregnancies inflates AUROC by +0.0553.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-diabetes-pregnancy-audit/audit_hlth20029.py",
+  "spec_issue": {
+    "loophole": "HLTH-20029 is an underspecified editorial introduction with verifiers/pending/hlth-20029 missing; naive diabetes-in-pregnancy benchmarks allow (1) fasting-only glucose screening that misses isolated 1h/2h postprandial IADPSG OGTT excursions (sensitivity 0.4835 hidden behind 0.8985 accuracy), and (2) random-row visit splitting that leaks patient-level phenotypes across antenatal visits (+0.0553 AUROC inflation).",
+    "proposed_fix": "Formalize benchmark HLTH-20029-B1 requiring full 3-point 75g IADPSG OGTT endpoints (FPG>=92, 1h>=180, 2h>=153 mg/dL) or adverse perinatal outcome targets, strict patient-ID/pregnancy-grouped cross-validation, calibrated probabilistic scoring (AUROC, AUPRC, Brier, ECE), and subgroup sensitivity/calibration gates across gestational age and maternal BMI."
+  },
+  "references": [
+    "https://doi.org/10.36171/jamd19.22.3.05"
+  ],
+  "payload": {
+    "card_audit": {
+      "problem_id": "HLTH-20029",
+      "title": "Diabetes and pregnancy: a still open problem - Introduction",
+      "source_doi": "https://doi.org/10.36171/jamd19.22.3.05",
+      "publication_year": 2019,
+      "cited_by_count": 0,
+      "spec_audit": "community_audit_needed",
+      "verifier_repo": "verifiers/pending/hlth-20029",
+      "is_editorial_stub": true,
+      "has_falsifiable_claim": false,
+      "has_dataset_or_threshold": false
+    },
+    "simulation_findings_seed42": {
+      "results_file": "artifacts/kiranmohan-92-diabetes-pregnancy-audit/audit_hlth20029_results.json",
+      "loophole_1_fasting_only_ogtt": {
+        "n_pregnancies": 2000,
+        "iadpsg_prevalence": 0.1965,
+        "iadpsg_gdm_cases": 393,
+        "isolated_postprandial_missed": 203,
+        "missed_fraction_of_gdm": 0.5165,
+        "fasting_only_accuracy_illusion": 0.8985,
+        "fasting_only_sensitivity": 0.4835,
+        "fasting_only_f1": 0.6518
+      },
+      "loophole_2_longitudinal_split_leakage": {
+        "n_patients": 500,
+        "visits_per_patient": 4,
+        "total_visit_rows": 2000,
+        "leaky_random_row_auroc": 0.8473,
+        "patient_grouped_auroc": 0.792,
+        "auroc_inflation_from_leakage": 0.0553,
+        "leaky_random_row_brier": 0.1455,
+        "patient_grouped_brier": 0.1592,
+        "brier_deflation_from_leakage": 0.0137,
+        "subgroup_calibration_gap_early_vs_late": {
+          "early_gestation_pred_minus_obs": 0.0384,
+          "late_gestation_pred_minus_obs": 0.0118
+        }
+      }
+    },
+    "proposed_benchmark_spec": {
+      "benchmark_id": "HLTH-20029-B1",
+      "task": "Early-to-mid pregnancy probabilistic prediction of IADPSG 75g OGTT gestational diabetes mellitus (GDM) and adverse perinatal outcomes (macrosomia/LGA, neonatal hypoglycemia, preeclampsia).",
+      "public_datasets": [
+        "HAPO Study public/ancillary cohorts (Hyperglycemia and Adverse Pregnancy Outcome)",
+        "PhysioNet / public maternal CGM & antenatal OGTT cohorts (e.g., D1NAMO / pregnancy CGM-OGTT benchmarks)",
+        "NUH / IADPSG multi-center pregnancy diabetes registry benchmarks"
+      ],
+      "anti_leakage_split_rules": [
+        "Strict patient-ID and pregnancy-ID grouped cross-validation (GroupKFold / temporal hospital holdout); zero shared patient_id across train/val/test.",
+        "Causal feature cutoff: predictions at gestational age t_pred may only use clinical/CGM/lab data collected strictly at t <= t_pred; post-OGTT or delivery variables forbidden."
+      ],
+      "named_baselines": [
+        "Baseline-1: Fasting-only FPG >= 92 mg/dL rule",
+        "Baseline-2: Clinical risk-factor L2-logistic regression (maternal age, pre-pregnancy BMI, prior GDM, parity, family history)",
+        "Baseline-3: Gradient-boosted trees on longitudinal first-trimester + early-second-trimester labs/CGM"
+      ],
+      "pass_fail_thresholds": {
+        "min_auroc_patient_grouped": 0.80,
+        "min_sensitivity_at_80pct_specificity": 0.65,
+        "max_brier_score": 0.14,
+        "max_ece_expected_calibration_error": 0.05,
+        "max_subgroup_calibration_gap_bmi_and_trimester": 0.05,
+        "must_beat_clinical_logistic_baseline_auroc_delta": 0.03
+      },
+      "explicit_non_passes": [
+        "Models evaluated on random visit-level splits without patient_id grouping.",
+        "Models predicting fasting-only GDM surrogates instead of full 3-point IADPSG OGTT (FPG >= 92, 1h >= 180, 2h >= 153 mg/dL).",
+        "Accuracy-only reporting without sensitivity, AUPRC, Brier score, and subgroup calibration checks."
+      ]
+    }
+  }
+}

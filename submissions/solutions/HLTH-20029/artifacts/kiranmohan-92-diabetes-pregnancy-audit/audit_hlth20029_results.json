@@ -1,0 +1,72 @@
+{
+  "problem_id": "HLTH-20029",
+  "title": "Diabetes and pregnancy: a still open problem - Introduction",
+  "doi": "https://doi.org/10.36171/jamd19.22.3.05",
+  "seed": 42,
+  "card_audit": {
+    "source_type": "openalex_literature",
+    "publication_year": 2019,
+    "cited_by_count": 0,
+    "spec_audit_status": "community_audit_needed",
+    "verifier_status": "verifiers/pending/hlth-20029 (missing)",
+    "is_editorial_stub": true,
+    "has_falsifiable_claim": false,
+    "has_dataset_or_threshold": false,
+    "verdict": "Underspecified editorial introduction requiring formal benchmark spec HLTH-20029-B1."
+  },
+  "loophole_1_fasting_only_ogtt": {
+    "n_pregnancies": 2000,
+    "iadpsg_prevalence": 0.1965,
+    "iadpsg_gdm_cases": 393,
+    "fasting_only_detected": 190,
+    "isolated_postprandial_missed": 203,
+    "missed_fraction_of_gdm": 0.5165,
+    "fasting_only_accuracy_illusion": 0.8985,
+    "fasting_only_sensitivity": 0.4835,
+    "fasting_only_f1": 0.6518,
+    "mean_fpg_mgdl": 81.87,
+    "mean_1h_pg_mgdl": 137.16,
+    "mean_2h_pg_mgdl": 113.6
+  },
+  "loophole_2_longitudinal_split_leakage": {
+    "n_patients": 500,
+    "visits_per_patient": 4,
+    "total_visit_rows": 2000,
+    "leaky_random_row_split": {
+      "n": 400,
+      "positives": 129,
+      "tp": 67,
+      "tn": 246,
+      "fp": 25,
+      "fn": 62,
+      "accuracy": 0.7825,
+      "sensitivity": 0.5194,
+      "specificity": 0.9077,
+      "precision": 0.7283,
+      "f1": 0.6063,
+      "auroc": 0.8473,
+      "brier_score": 0.1455
+    },
+    "patient_grouped_split": {
+      "n": 400,
+      "positives": 109,
+      "tp": 44,
+      "tn": 258,
+      "fp": 33,
+      "fn": 65,
+      "accuracy": 0.755,
+      "sensitivity": 0.4037,
+      "specificity": 0.8866,
+      "precision": 0.5714,
+      "f1": 0.4731,
+      "auroc": 0.792,
+      "brier_score": 0.1592
+    },
+    "auroc_inflation_from_leakage": 0.0553,
+    "brier_deflation_from_leakage": 0.0137,
+    "subgroup_calibration_gap": {
+      "early_gestation_pred_minus_obs": 0.0384,
+      "late_gestation_pred_minus_obs": 0.0118
+    }
+  }
+}
