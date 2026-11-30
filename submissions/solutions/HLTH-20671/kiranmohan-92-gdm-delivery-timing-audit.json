@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20671",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit: HLTH-20671 is a 2023 narrative review stub lacking a falsifiable threshold or target-trial protocol; formalized into stratified GDM delivery-timing benchmark HLTH-20671-B1 exposing immortal-time GA-conditioning bias and A1GDM/A2GDM confounding.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-gdm-delivery-timing-audit/audit_hlth20671.py",
+  "payload": {
+    "problem_id": "HLTH-20671",
+    "title": "Timing of delivery in women with gestational diabetes mellitus: still an open question",
+    "result": "Spec audit, not a clinical solution: HLTH-20671 is a 2023 narrative review stub (1 citation, verifiers/pending/hlth-20671) lacking a falsifiable quantitative threshold, dataset specification, or causal target-trial estimand. Formalized into stratified GDM delivery-timing benchmark HLTH-20671-B1.",
+    "method": "Audited the local HLTH-20671 catalog shard entry and ran a deterministic Python 3.12 simulation (seed=42, N=20,000 GDM pregnancies across 37+0 to 41+6 weeks) comparing naive gestational-age-at-delivery conditioning against sequential target-trial emulation (TTE) and stratified A1GDM vs A2GDM causal policies.",
+    "baseline_audit": {
+      "artifact_results_file": "artifacts/kiranmohan-92-gdm-delivery-timing-audit/audit_hlth20671_results.json",
+      "seed": 42,
+      "n_pregnancies": 20000,
+      "findings": [
+        "Catalog card has no implemented verifier (verifiers/pending/hlth-20671), no dataset, and no falsifiable threshold.",
+        "Immortal-time / GA-at-delivery conditioning bias: naive 39w vs >=40w comparison yields -0.159 pp stillbirth difference (0.186% vs 0.344%) whereas sequential TTE at 39+0 shows -0.850 pp antepartum stillbirth reduction (0.000% vs 0.850%) and 6.490% vs 9.065% composite morbidity.",
+        "A1GDM vs A2GDM pooling & confounding by indication: A2GDM accounts for 49.72% of 38w deliveries vs 28.89% of 39w deliveries, inflating observational 38w composite morbidity (8.017% vs 6.214%) while masking opposing causal optima (A1GDM optimal at 39w: 4.945%; A2GDM optimal at 38w: 8.630%)."
+      ]
+    },
+    "key_numbers": {
+      "naive_39w_stillbirth_pct": 0.186,
+      "naive_40plus_stillbirth_pct": 0.344,
+      "tte_iol_39w_stillbirth_pct": 0.0,
+      "tte_expectant_39w_stillbirth_pct": 0.85,
+      "tte_iol_39w_composite_pct": 6.49,
+      "tte_expectant_39w_composite_pct": 9.065,
+      "obs_38w_a2gdm_share_pct": 49.72,
+      "obs_39w_a2gdm_share_pct": 28.89,
+      "obs_pooled_38w_composite_pct": 8.017,
+      "obs_pooled_39w_composite_pct": 6.214,
+      "causal_a1gdm_week38_composite_pct": 7.17,
+      "causal_a1gdm_week39_composite_pct": 4.945,
+      "causal_a1gdm_week40_composite_pct": 5.81,
+      "causal_a2gdm_week38_composite_pct": 8.63,
+      "causal_a2gdm_week39_composite_pct": 8.96,
+      "causal_a2gdm_week40_composite_pct": 12.365
+    },
+    "loophole_free_spec": {
+      "id": "HLTH-20671-B1",
+      "name": "Stratified GDM delivery-timing target-trial emulation & pragmatic RCT benchmark",
+      "public_datasets": [
+        "CDC National Vital Statistics System (NVSS) Natality & Fetal Death cohorts (stratified by diabetes & induction indicators)",
+        "NICHD MFMU / nuMoM2b longitudinal pregnancy cohorts (for external calibration & glycemic-control covariates)",
+        "Multi-center EHR target-trial cohorts with gestational-age-specific lab/insulin records"
+      ],
+      "anti_leakage_and_causal_rules": [
+        "No conditioning on post-baseline gestational age at delivery; must use sequential weekly risk-set target-trial emulation (clone-censor-weight or weekly landmark at 37+0, 38+0, 39+0, 40+0) or randomized allocation.",
+        "Patient-level / pregnancy-level disjoint train/validation/test splits stratified by hospital site and calendar year (temporal holdout).",
+        "Mandatory stratification by GDM treatment subtype (diet-controlled A1GDM vs insulin/pharmacotherapy-treated A2GDM) and pre-delivery glycemic control."
+      ],
+      "named_baselines": [
+        "Fixed-week ACOG guideline policy (A1GDM expectant to 39+0-40+6; A2GDM delivery at 39+0-39+6)",
+        "Inverse-probability-weighted (IPW) sequential Cox / clone-censor-weight target-trial estimator"
+      ],
+      "pass_criteria": "Demonstrate statistically significant reduction in composite perinatal morbidity/mortality (antepartum stillbirth, neonatal death, shoulder dystocia/birth trauma, or NICU RDS/TTN >=24h) within each prespecified stratum (A1GDM and A2GDM) on held-out multi-center data or RCT (N >= 2,000 per stratum, >=80% power), with calibrated risk predictions (ECE <= 0.02) and net clinical benefit over fixed-week guideline baseline.",
+      "explicit_non_passes": [
+        "Observational comparisons conditioning on actual gestational age at delivery without sequential risk-set alignment",
+        "Unstratified analyses pooling A1GDM and A2GDM without treatment-indication adjustment",
+        "Single-outcome optimization (e.g., minimizing stillbirth alone without accounting for iatrogenic RDS/NICU morbidity, or vice versa)",
+        "Narrative literature reviews or unvalidated synthetic-only claims without held-out clinical calibration"
+      ]
+    },
+    "how_to_reproduce": "python3 submissions/solutions/HLTH-20671/artifacts/kiranmohan-92-gdm-delivery-timing-audit/audit_hlth20671.py",
+    "limitations": "This is a specification audit and deterministic numerical simulation only; it does not analyze patient-level EHR/RCT data or establish clinical guidelines."
+  },
+  "spec_issue": {
+    "loophole": "HLTH-20671 has no implemented verifier (verifiers/pending/hlth-20671), no dataset, and no falsifiable clinical-trial or target-trial estimand. Seeded simulation (seed=42, N=20,000) proves two critical loopholes: (1) Immortal-time / GA-at-delivery conditioning bias: conditioning on actual GA at delivery (>=40w vs 39w) understates the 39w IOL stillbirth benefit (-0.159 pp naive vs -0.850 pp under target-trial emulation; composite 6.490% vs 9.065%); (2) Pooling A1GDM and A2GDM: confounding by indication (49.72% A2GDM at 38w vs 28.89% at 39w) inflates pooled 38w morbidity (8.017% vs 6.214%) while masking opposing causal optima (A1GDM best at 39w: 4.945%; A2GDM best at 38w: 8.630%).",
+    "proposed_fix": "Formalize HLTH-20671 into loophole-free benchmark HLTH-20671-B1 requiring: (1) Sequential target-trial emulation (clone-censor-weight or weekly risk-set stratification at 37+0..40+0) or multi-center pragmatic RCT rather than GA-at-delivery conditioning; (2) Mandatory stratification by GDM treatment subtype (diet-controlled A1GDM vs pharmacotherapy/insulin-treated A2GDM) and glycemic control; (3) Co-primary composite perinatal morbidity/stillbirth endpoint balancing antepartum stillbirth/shoulder dystocia against neonatal respiratory morbidity (RDS/TTN/NICU) with calibrated risk models."
+  },
+  "references": [
+    "https://doi.org/10.36129/jog.2022.80"
+  ]
+}

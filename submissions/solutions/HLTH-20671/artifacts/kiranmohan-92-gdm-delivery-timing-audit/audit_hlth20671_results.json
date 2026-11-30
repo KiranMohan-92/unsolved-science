@@ -1,0 +1,54 @@
+{
+  "problem_id": "HLTH-20671",
+  "catalog_audit": {
+    "problem_id": "HLTH-20671",
+    "source_doi": "https://doi.org/10.36129/jog.2022.80",
+    "publication_year": 2023,
+    "cited_by_count": 1,
+    "spec_audit_status": "community_audit_needed",
+    "verifier_repo": "verifiers/pending/hlth-20671",
+    "shard_found": true,
+    "has_falsifiable_threshold": false,
+    "has_dataset_spec": false,
+    "has_target_trial_protocol": false,
+    "title": "Timing of delivery in women with gestational diabetes mellitus: still an open question",
+    "subfield": "Obstetrics & Gynecology",
+    "tier": "tier2_simulation",
+    "adapter": "docker_benchmark",
+    "statement": "Peer-reviewed open frontier (2023, 1 citations) in Medicine & Clinical Sciences \u203a Obstetrics & Gynecology. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs.",
+    "criteria": "Reproducible simulation or fixed-seed benchmark container objectively beating the public baseline."
+  },
+  "simulation": {
+    "seed": 42,
+    "n_pregnancies": 20000,
+    "loophole_a_immortal_time_bias": {
+      "naive_ga_conditioned_39w_stillbirth_pct": 0.186,
+      "naive_ga_conditioned_40plus_stillbirth_pct": 0.344,
+      "naive_apparent_39w_minus_40plus_sb_diff_pp": -0.159,
+      "tte_planned_iol_39w_stillbirth_pct": 0.0,
+      "tte_expectant_39w_stillbirth_pct": 0.85,
+      "tte_iol_39w_composite_pct": 6.49,
+      "tte_expectant_39w_composite_pct": 9.065,
+      "explanation": "Conditioning on actual GA at delivery (>=40w) grants immortal time across week 39 and misattributes week-39 antepartum stillbirths to the 39w delivery arm, reversing or distorting the true causal benefit of 39w IOL seen in target-trial emulation."
+    },
+    "loophole_b_a1_a2_pooling_confounding": {
+      "obs_38w_a2gdm_share_pct": 49.72,
+      "obs_39w_a2gdm_share_pct": 28.89,
+      "obs_pooled_38w_composite_pct": 8.017,
+      "obs_pooled_39w_composite_pct": 6.214,
+      "causal_optimal_by_subtype": {
+        "A1GDM": {
+          "week_38_composite_pct": 7.17,
+          "week_39_composite_pct": 4.945,
+          "week_40_composite_pct": 5.81
+        },
+        "A2GDM": {
+          "week_38_composite_pct": 8.63,
+          "week_39_composite_pct": 8.96,
+          "week_40_composite_pct": 12.365
+        }
+      },
+      "explanation": "A2GDM pregnancies have higher baseline stillbirth/dystocia risk and are preferentially induced at 38w, inflating observational 38w composite morbidity. Causally, A1GDM minimizes composite morbidity at 39-40w whereas A2GDM requires earlier 38-39w delivery."
+    }
+  }
+}
