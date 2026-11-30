@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0007",
+  "title": "Evaluation of Membrane-Weighted Elastic Network Models and Linear Response Theory on Transmembrane Conformational Gating",
+  "entrypoint": {
+    "script": "evaluate_mwanm_gating.py",
+    "command": "python3 evaluate_mwanm_gating.py --data-dir ./data",
+    "expected_runtime_minutes": 2.0
+  },
+  "environment": {
+    "python": "3.12.11",
+    "requirements": "requirements.txt",
+    "hardware": "CPU (deterministic NumPy/BioPython, ~105s runtime)"
+  },
+  "random_seed": 42,
+  "deterministic_notes": "Deterministic numpy.linalg.eigh eigendecomposition and seeded NumPy RNG (seed=42) for HOLE local verification and 1,000-resample bootstrap confidence intervals across 18 experimental RCSB mmCIF structures.",
+  "datasets": [
+    {
+      "name": "RCSB PDB 5IRZ (Structure of TRPV1 determined in lipid nanodisc)",
+      "url": "https://files.rcsb.org/download/5IRZ.cif",
+      "sha256": "1603983066a33bd02a694eb83dbb02eaa40e66dd76d07879376aa84e56a08d63",
+      "version": "2016-05-25",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 5IRX (Structure of TRPV1 in complex with DkTx and RTX, determined in lipid nanodisc)",
+      "url": "https://files.rcsb.org/download/5IRX.cif",
+      "sha256": "e79ca9fc3de9bd69901be3f0fb9c7ac7f8a0c405a6c21c83312fe4a671fd506b",
+      "version": "2016-05-25",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 5UAK (Dephosphorylated, ATP-free human cystic fibrosis transmembrane conductance regulator (CFTR))",
+      "url": "https://files.rcsb.org/download/5UAK.cif",
+      "sha256": "9df8db7f71796a6b66254012d0f64711725bce57f6d21f1b62c2563cd6afea23",
+      "version": "2017-01-18",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 6MSM (Phosphorylated, ATP-bound human cystic fibrosis transmembrane conductance regulator (CFTR))",
+      "url": "https://files.rcsb.org/download/6MSM.cif",
+      "sha256": "d387fdca7bf379793faa0b7abd0a138e813fdeb078a7227a1299ee1175bd29dd",
+      "version": "2018-11-21",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1K4C (Potassium Channel KcsA-Fab complex in high concentration of K+)",
+      "url": "https://files.rcsb.org/download/1K4C.cif",
+      "sha256": "da8a06fa1d2a514b106fbbf43ec63c88450027a427ba751b2a61da0f02a38763",
+      "version": "2001-11-14",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 3F5W (KcsA Potassium channel in the open-inactivated state with 32 A opening at T112)",
+      "url": "https://files.rcsb.org/download/3F5W.cif",
+      "sha256": "0e6db4174cf20a7a3decd2b8c663f00671a809accff750d64b5349a1004e13e1",
+      "version": "2010-05-19",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 6LN2 (Crystal structure of full length human GLP1 receptor in complex with Fab fragment (Fab7F38))",
+      "url": "https://files.rcsb.org/download/6LN2.cif",
+      "sha256": "ecba196a19032ee3d2a9f8d3aff4a7d5dd958251debdd43991ec1e5fdec4b6a6",
+      "version": "2020-03-18",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 6X18 (GLP-1 peptide hormone bound to Glucagon-Like peptide-1 (GLP-1) Receptor)",
+      "url": "https://files.rcsb.org/download/6X18.cif",
+      "sha256": "cf18ce80abdffd6c791e4047da0a6fb2a80a3233561842188d9133d255b00d17",
+      "version": "2020-09-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 5VAI (Cryo-EM structure of the activated Glucagon-like peptide-1 receptor in complex with G protein)",
+      "url": "https://files.rcsb.org/download/5VAI.cif",
+      "sha256": "0560ed3786d2d939de11061183391562ecc93f06ad9614e4b7dc0fdbc0dea810",
+      "version": "2017-05-24",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1U19 (Crystal Structure of Bovine Rhodopsin at 2.2 Angstroms Resolution)",
+      "url": "https://files.rcsb.org/download/1U19.cif",
+      "sha256": "f65bfb3a6f8943471219b6b6933385c45f98cbcd1d3f3e14fa2e0beb3603a78f",
+      "version": "2004-10-12",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 3PQR (Crystal structure of Metarhodopsin II in complex with a C-terminal peptide derived from the Galpha subunit of transducin)",
+      "url": "https://files.rcsb.org/download/3PQR.cif",
+      "sha256": "3857514ffa6dc576f38224cd0a868333bcb4b19d1973886bba629c983a99ecd1",
+      "version": "2011-03-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 6CMO (Rhodopsin-Gi complex)",
+      "url": "https://files.rcsb.org/download/6CMO.cif",
+      "sha256": "0bc7458f77c9f74725b69cf51cc5d83f700d1701e307dd52ea034079987f6af0",
+      "version": "2018-06-20",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 6BAA (Cryo-EM structure of the pancreatic beta-cell KATP channel bound to ATP and glibenclamide)",
+      "url": "https://files.rcsb.org/download/6BAA.cif",
+      "sha256": "82447400166ebfafc43c72280a0411af5aed8f1c11f910e2b38830352f9c0ea5",
+      "version": "2017-11-01",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 6C3O (Cryo-EM structure of human KATP bound to ATP and ADP in quatrefoil form)",
+      "url": "https://files.rcsb.org/download/6C3O.cif",
+      "sha256": "a52daad696661b364fa65a19299435f31ebdc8a69b9e9dcd491c0e6664e9444a",
+      "version": "2018-01-31",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 2RH1 (High resolution crystal structure of human B2-adrenergic G protein-coupled receptor.)",
+      "url": "https://files.rcsb.org/download/2RH1.cif",
+      "sha256": "d6ea480f35d461bccda41a1410b9bc0718444e6de5af58405a580071b606b171",
+      "version": "2007-10-30",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 3SN6 (Crystal structure of the beta2 adrenergic receptor-Gs protein complex)",
+      "url": "https://files.rcsb.org/download/3SN6.cif",
+      "sha256": "f17b5faa3097784a5d05604cb4946ac7e333a4e8fc731a1f909c265b044a6737",
+      "version": "2011-07-20",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 2R9R (Shaker family voltage dependent potassium channel (kv1.2-kv2.1 paddle chimera channel) in association with beta subunit)",
+      "url": "https://files.rcsb.org/download/2R9R.cif",
+      "sha256": "5cb3775bee3cc600e5f84baddf0b1c4a67cabeb7df0ae05392cd7749d9893ddb",
+      "version": "2007-11-20",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 6J8J (Structure of human voltage-gated sodium channel Nav1.7 in complex with auxiliary beta subunits, ProTx-II and tetrodotoxi)",
+      "url": "https://files.rcsb.org/download/6J8J.cif",
+      "sha256": "d099cecdc0fbda1aeb292c8447868c5936760b945de53d3e1cfb5f3f8ec19973",
+      "version": "2019-02-27",
+      "license": "CC0-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "beta2ar_2rh1_mwanm_lrt_subunit.pdb",
+      "sha256": "8c3269f11cf11c74dcc805ff10aad3fa6d4426f1d3349d2863f5d42c9ba31275"
+    },
+    {
+      "path": "evaluate_mwanm_gating.py",
+      "sha256": "923228775a1f9e7498b27cad01ae9508379ebd8097da64c8be52e807872fe308"
+    },
+    {
+      "path": "kcsa_1k4c_mwanm_lrt_tetramer.pdb",
+      "sha256": "d85bf9ad8b80bb6f60d04e0089b90155d6f3bb7f64877abc3b42052b69e5ac59"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ecc38b5a8227bf3683c33655a12e6b4cd4342b86748e3ddce8e518578e01ed1c"
+    },
+    {
+      "path": "results.json",
+      "sha256": "ab1f1da5d55ace8419a6beb4bc37d786ba2d92ddfed2d5421292532ce7b1b493"
+    },
+    {
+      "path": "transmembrane_gating_sequences.fasta",
+      "sha256": "ea3feb1b6ca1d45dc1a82dfa22d849456823302d8a6af0243f34a7d60c9d5118"
+    },
+    {
+      "path": "trpv1_5irz_mwanm_lrt_subunit.pdb",
+      "sha256": "730cadab837ee2c7e2f31351a45602e7e578acbf94b02830d8fbcd023085ce11"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "trpv1_tetramer_static_tm_score",
+      "value": 0.973,
+      "tolerance": 0.001,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "trpv1_subunit_static_tm_score",
+      "value": 0.9345,
+      "tolerance": 0.001,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "katp_kir62_tetramer_static_tm_score",
+      "value": 0.9783,
+      "tolerance": 0.001,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "blind_mwanm_lrt_passes_b1",
+      "value": 0,
+      "tolerance": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "oracle_mwanm_top20_passes_b1",
+      "value": 0,
+      "tolerance": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "mean_blind_mwanm_lrt_delta_rmsd_A",
+      "value": -4.624,
+      "tolerance": 0.01,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "mean_oracle_top20_local_gating_rmsd_A",
+      "value": 3.828,
+      "tolerance": 0.01,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "kv12_2r9r_minus100mV_s4_dz_A",
+      "value": 0.0223,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "nav17_6j8j_minus100mV_s4_dz_A",
+      "value": 0.0093,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    }
+  ]
+}

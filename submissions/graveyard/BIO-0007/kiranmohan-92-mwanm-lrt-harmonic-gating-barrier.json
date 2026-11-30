@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0007",
+  "contribution_type": "dead_end",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen",
+    "Python 3.12",
+    "numpy==2.2.6",
+    "biopython==1.85"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "category": "model_mismatch",
+  "date": "2026-11-30",
+  "approach": "Evaluated single-basin isotropic and implicit lipid-bilayer membrane-weighted Anisotropic Network Models (isoANM / mwANM) with physically driven Linear Response Theory (LRT: radial pore dilation, -100/+100 mV electric field on TM charges, and GPCR intracellular TM5/TM6 cavity opening) plus Oracle Top-1/Top-5/Top-20 harmonic normal-mode subspace projections across 10 paired ion-channel/GPCR transitions and 2 voltage-gated channels (18 RCSB mmCIF structures, seed=42). Script and bundle: submissions/graveyard/BIO-0007/artifacts/kiranmohan-92-mwanm-lrt-harmonic-gating-barrier/repro.json.",
+  "reason": "Single-basin harmonic ENMs + LRT fail BIO-0007-B1 across all 10 paired transitions (0/10 pass under blind mwANM-LRT and 0/10 pass even under Oracle Top-20 mode projection) and fail voltage-gating physics: (1) Blind mwANM-LRT yields mean delta_RMSD_gating = -4.624 A (95% CI [-7.494, -2.245] A; negative on 10/10 pairs) and TM_margin < 0 on 10/10 pairs; even optimal scalar steps along the blind LRT direction pass 0/10 pairs. (2) Oracle Top-20 mwANM fails local gating-domain RMSD <= 2.0 A on 9/10 transitions (mean 3.828 A, 95% CI [2.879, 4.858] A: TRPV1 2.325 A, CFTR 4.085 A, KcsA 4.883 A, SUR1 3.528 A, GLP-1R 6.813/6.333 A, Rhodopsin 2.832/3.234 A, beta2-AR 3.368 A) because localized S6/M2/TM6 gating lies in high-frequency anharmonic modes (Top-20 cumulative overlap 0.2557 on KcsA, 0.3303 on TRPV1, 0.4704 on Rhodopsin 3PQR, 0.4890 on beta2-AR), while Kir6.2 (0.881 A) fails delta_RMSD_gating >= 1.0 A (0.252 A). (3) At 300 K B-factor calibration, -100 mV LRT moves S4 by only 0.0223 A (dQ=-0.0149 e0) in Kv1.2-2.1 (2R9R) and 0.0093 A (dQ=-0.0042 e0) in Nav1.7 (6J8J) vs 10-15 A and 12-14 e0 experimentally. (4) All 18 dataset entries predate 2020-09-09 (0 post-2024 holdouts, 0 nonzero-voltage structures), and TRPV1 (tetramer TM=0.9730, subunit TM=0.9345) plus Kir6.2 (TM=0.9783) confirm the static-collapse loophole.",
+  "summary": "Single-basin isoANM/mwANM + LRT and even Oracle Top-20 harmonic normal modes fail BIO-0007-B1 across 10/10 channel and GPCR gating transitions and underestimate -100 mV S4 gating translocation by >400x.",
+  "references": [
+    "https://files.rcsb.org/",
+    "https://memprotmd.bioch.ox.ac.uk/",
+    "https://opm.phar.umich.edu/"
+  ]
+}
