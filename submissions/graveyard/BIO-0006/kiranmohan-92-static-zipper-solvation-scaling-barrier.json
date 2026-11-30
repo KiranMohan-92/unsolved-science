@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0006",
+  "contribution_type": "dead_end",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "approach": "Evaluated four classical/biophysical predictors against BIO-0006-B1 without temporal or target leakage: (1) Sequence + multi-scale steric-zipper hexapeptide + conditioning vector models (kNN-5, RBF-KRR) trained strictly pre-2024 (n=360) and tested blind post-2024 (n=450) on Amyloid Atlas/RCSB cryo-EM fibrils; (2) Pre-2024 cryo-EM template threading and 3D Eisenberg-McLachlan Shrake-Rupley solvation free energy + electrostatic salt-bridge/uncompensated-charge scoring across 69 cryo-EM .cif structures (including Tau, alpha-Synuclein, Abeta42, human IAPP 6Y1A/6VW2/7M61/7M62/9ULZ, and lens alphaA-crystallin 9U4L) plus Tau Ala-scan dREUs; (3) Analytical Knowles/Meisl power-law scaling and RBF-KRR kinetics/cross-seeding models across S. aureus PSM (n=31), TTR salt/variant/agitation (n=57), Tau R2R3/R1R3/R3R4 +/-heparin (n=108), and AmyloGraph (n=772); (4) RDKit PAINS/SA screening across 222 ChEMBL inhibitors and 12 cryo-EM ligands plus rigid-pocket cross-polymorph transfer.",
+  "reason": "Evaluated under strict temporal, leave-one-protein-out, and out-of-condition holdouts, static/classical biophysical models fail BIO-0006-B1 across all tracks for four quantified physical reasons: (1) Multimodal coexistence & symmetry wall (Track A): on 450 blind post-2024 helical cryo-EM entries, conditioned kNN-5 (52.44%) and RBF-KRR (53.11%, |delta_twist|<=0.5 deg 22.67%, median err 3.455 deg, |delta_rise|<=0.15 A 4.00%) fail the >=85% gate (majority=44.89%) because 72 same-citation/same-protein/same-length sample groups (372/810=45.93% of entries) co-form opposing screw/twist polymorphs in the same brain extract or reaction tube (e.g. AD PHF/SF, Vacuolar Tauopathy 10LN/10NP, PD A53T 12AP/12AQ, IAPP 9GZ6/9GZP/9GZS). (2) Novel-fold ceiling & apo thermodynamic inversion (Track A): even an oracle picking the best pre-2024 template achieves CA-RMSD<=2.0 A on only 54.05% (20/37) post-2024 structures (failing lens alphaA-crystallin R116C 9U4L at 18.76 A local / 12.74 A 69-CIF, ex vivo T2D pancreas IAPP 9ULZ at 3.996 A with 2-PF dimer RMSD 22.444 A vs 7M62, IAPP 9GZP 7.56 A, aSyn 9M5K 3.32 A, Abeta 9CZN 3.26 A, TDP-43 9FOF 10.63 A, TMEM106B 8J7N 19.37 A). Live Shrake-Rupley SASA on 17 bundled .cifs confirms apo Eisenberg dG_solv/res inverts biological winners due to missing cavity cofactors and kinetic trapping: brain AD Tau PHF 5O3L (+0.1303 kcal/mol/res, 8.5 uncompensated buried charges) and 8UQ7 (+0.1589, 8.0 uncompQ) score unstable vs CTE 6NWP (-0.2033) and heparin 6QJH (-0.277); T2D IAPP 9ULZ (-0.3363) trails synthetic 6Y1A (-0.4661) and 7M62 (-0.4793); Lewy aSyn 8A9L (-0.0413) trails MSA 6XYO (-0.1617); and Tau Ala-scan dREU correlation with 5O3L decays from r=0.7149 (5O3T) to 0.3907 (6TJO), 0.2498 (7P6D), and 0.1043 (6QJH). (3) Master-equation non-transferability & cross-seeding wall (Track B): within-peptide PSM power-law LOOCV reaches MAE=0.0622 dex, R2=0.9888, yet zero-shot cross-peptide LOPO collapses to MAE=0.7966 dex, R2=-0.3243 (>0.25 dex / <0.80 gates) because fold class (cross-alpha PSMa3 gamma=-0.6769 vs cross-beta PSMa1 gamma=-0.3184, PSMb2 gamma=-0.0345) shifts t_1/2 by 100x; out-of-variant TTR LOVO RBF-KRR stalls at R2=0.4049-0.5634 (MAE=0.1507-0.1969 dex); Tau repeats show 0/36 aggregation without heparin; and AmyloGraph LOPO cross-seeding (n=772) reaches only 51.62% acc (ROC-AUC=0.5071 vs 54.87% majority). (4) PAINS & rigid-pocket selectivity barrier (Track C): 42.34% (94/222) of ChEMBL amyloid hits fail RDKit PAINS (Tau 48.24%, SNCA 52.50%), and rigid cryo-EM ligand transfer clashes on alternate polymorphs (8UQ7->6TJO 16/21 clashes; 8KF1->8KF3 12/26; 9E8V->8A9L 8/30). Repro: artifacts/kiranmohan-92-static-zipper-solvation-scaling-barrier/repro.json.",
+  "category": "model_mismatch",
+  "summary": "Quantified reproducible dead end for BIO-0006 across 810 Amyloid Atlas/RCSB entries, 69 cryo-EM .cif structures (Tau, aSyn, Abeta42, IAPP 6Y1A/6VW2/7M61/7M62/9ULZ, lens alphaA-crystallin 9U4L), 772 AmyloGraph cross-seeding pairs, PSM/TTR/Tau ThT kinetics, and 222 ChEMBL inhibitors: conditioned RBF-KRR symmetry=53.11% (45.93% coexisting polymorphs), oracle pre-2024 template CA-RMSD<=2A=54.05%, cross-peptide LOPO kinetics MAE=0.7966 dex (R2=-0.3243), AmyloGraph LOPO AUC=0.5071, and 42.34% ChEMBL PAINS rate.",
+  "date": "2026-11-30",
+  "reference_url": "https://people.mbi.ucla.edu/sawaya/amyloidatlas/",
+  "references": [
+    "https://people.mbi.ucla.edu/sawaya/amyloidatlas/",
+    "https://files.rcsb.org/download/5O3L.cif",
+    "https://files.rcsb.org/download/8UQ7.cif",
+    "https://files.rcsb.org/download/9ULZ.cif",
+    "https://files.rcsb.org/download/9U4L.cif",
+    "https://github.com/KotulskaLab/AmyloGraph",
+    "https://zenodo.org/records/4309824",
+    "https://zenodo.org/records/15119096",
+    "https://zenodo.org/records/7275238",
+    "https://zenodo.org/records/24345667"
+  ]
+}

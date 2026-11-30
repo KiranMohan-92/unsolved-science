@@ -1,0 +1,334 @@
+{
+  "problem_id": "BIO-0006",
+  "random_seed": 42,
+  "track_a_temporal_symmetry": {
+    "n_train_pre2024": 360,
+    "n_test_post2024": 450,
+    "majority_sym_handedness_acc": 0.4489,
+    "knn5_sym_handedness_acc": 0.5244,
+    "knn5_twist_within_0_5deg_rate": 0.3289,
+    "knn5_rise_within_0_15A_rate": 0.5711,
+    "rbf_krr_sym_handedness_acc": 0.5311,
+    "rbf_krr_twist_within_0_5deg_rate": 0.2267,
+    "rbf_krr_twist_median_err_deg": 3.455,
+    "rbf_krr_rise_within_0_15A_rate": 0.04,
+    "coexisting_polymorph_groups": 72,
+    "coexisting_polymorph_entries": 372,
+    "coexisting_share_of_corpus": 0.4593,
+    "bio0006_b1_symmetry_gate": 0.85,
+    "passes_symmetry_gate": false
+  },
+  "track_a_3d_solvation_and_threading": {
+    "n_local_cifs_verified": 17,
+    "live_vs_precomputed_sasa_max_diff": 0.0,
+    "local_cif_physics": {
+      "5O3L": {
+        "pdb_id": "5O3L",
+        "n_pfs": 2,
+        "core_len": 73,
+        "dG_solv_per_res": 0.1303,
+        "buried_uncomp_chg": 8.5,
+        "salt_bridges": 9.0,
+        "rco": 0.4102
+      },
+      "5O3T": {
+        "pdb_id": "5O3T",
+        "n_pfs": 2,
+        "core_len": 73,
+        "dG_solv_per_res": 0.1135,
+        "buried_uncomp_chg": 10.0,
+        "salt_bridges": 5.0,
+        "rco": 0.4488
+      },
+      "6NWP": {
+        "pdb_id": "6NWP",
+        "n_pfs": 2,
+        "core_len": 75,
+        "dG_solv_per_res": -0.2033,
+        "buried_uncomp_chg": 0.0,
+        "salt_bridges": 7.5,
+        "rco": 0.4433
+      },
+      "6TJO": {
+        "pdb_id": "6TJO",
+        "n_pfs": 1,
+        "core_len": 107,
+        "dG_solv_per_res": -0.2016,
+        "buried_uncomp_chg": 3.0,
+        "salt_bridges": 6.0,
+        "rco": 0.2295
+      },
+      "6VW2": {
+        "pdb_id": "6VW2",
+        "n_pfs": 2,
+        "core_len": 24,
+        "dG_solv_per_res": -0.4414,
+        "buried_uncomp_chg": 0.0,
+        "salt_bridges": 0.0,
+        "rco": 0.0
+      },
+      "6XYO": {
+        "pdb_id": "6XYO",
+        "n_pfs": 2,
+        "core_len": 81,
+        "dG_solv_per_res": -0.1617,
+        "buried_uncomp_chg": 2.0,
+        "salt_bridges": 6.5,
+        "rco": 0.2181
+      },
+      "6Y1A": {
+        "pdb_id": "6Y1A",
+        "n_pfs": 2,
+        "core_len": 25,
+        "dG_solv_per_res": -0.4661,
+        "buried_uncomp_chg": 0.0,
+        "salt_bridges": 0.0,
+        "rco": 0.16
+      },
+      "7M61": {
+        "pdb_id": "7M61",
+        "n_pfs": 2,
+        "core_len": 25,
+        "dG_solv_per_res": -0.4364,
+        "buried_uncomp_chg": 0.0,
+        "salt_bridges": 0.0,
+        "rco": 0.6568
+      },
+      "7M62": {
+        "pdb_id": "7M62",
+        "n_pfs": 2,
+        "core_len": 32,
+        "dG_solv_per_res": -0.4793,
+        "buried_uncomp_chg": 0.0,
+        "salt_bridges": 0.0,
+        "rco": 0.3875
+      },
+      "7Q4B": {
+        "pdb_id": "7Q4B",
+        "n_pfs": 2,
+        "core_len": 34,
+        "dG_solv_per_res": -0.5194,
+        "buried_uncomp_chg": 0.0,
+        "salt_bridges": 0.0,
+        "rco": 0.2941
+      },
+      "8A9L": {
+        "pdb_id": "8A9L",
+        "n_pfs": 1,
+        "core_len": 70,
+        "dG_solv_per_res": -0.0413,
+        "buried_uncomp_chg": 0.0,
+        "salt_bridges": 4.0,
+        "rco": 0.2734
+      },
+      "8KF1": {
+        "pdb_id": "8KF1",
+        "n_pfs": 2,
+        "core_len": 34,
+        "dG_solv_per_res": -0.5335,
+        "buried_uncomp_chg": 0.0,
+        "salt_bridges": 0.0,
+        "rco": 0.3647
+      },
+      "8KF3": {
+        "pdb_id": "8KF3",
+        "n_pfs": 3,
+        "core_len": 31,
+        "dG_solv_per_res": -0.3932,
+        "buried_uncomp_chg": 0.67,
+        "salt_bridges": 1.33,
+        "rco": 0.2953
+      },
+      "8UQ7": {
+        "pdb_id": "8UQ7",
+        "n_pfs": 2,
+        "core_len": 75,
+        "dG_solv_per_res": 0.1589,
+        "buried_uncomp_chg": 8.0,
+        "salt_bridges": 10.0,
+        "rco": 0.4324
+      },
+      "9E8V": {
+        "pdb_id": "9E8V",
+        "n_pfs": 2,
+        "core_len": 84,
+        "dG_solv_per_res": -0.1365,
+        "buried_uncomp_chg": 1.5,
+        "salt_bridges": 7.5,
+        "rco": 0.2189
+      },
+      "9U4L": {
+        "pdb_id": "9U4L",
+        "n_pfs": 1,
+        "core_len": 69,
+        "dG_solv_per_res": -0.3113,
+        "buried_uncomp_chg": 4.0,
+        "salt_bridges": 9.0,
+        "rco": 0.2319
+      },
+      "9ULZ": {
+        "pdb_id": "9ULZ",
+        "n_pfs": 2,
+        "core_len": 36,
+        "dG_solv_per_res": -0.3363,
+        "buried_uncomp_chg": 0.0,
+        "salt_bridges": 0.0,
+        "rco": 0.4889
+      }
+    },
+    "landmark_oracle_pre2024_ca_rmsd_A": {
+      "9U4L_CryAA_R116C": 18.76,
+      "9ULZ_IAPP_T2D_pancreas": 3.996,
+      "8KF1_Abeta42_TypeI": 0.383,
+      "8UQ7_Tau_AD_PHF": 0.797,
+      "9E8V_aSyn_MSA": 0.827
+    },
+    "dimer_2pf_9ulz_vs_7m62_rmsd_A": 22.444,
+    "full_69cif_oracle_pre2024_le_2A_pass_rate": 0.5405,
+    "tau_alascan_dreu_corr": {
+      "5o3l_vs_5o3t": 0.7149,
+      "5o3l_vs_6tjo": 0.3907,
+      "5o3l_vs_7p6d": 0.2498,
+      "5o3l_vs_6qjh_heparin": 0.1043
+    },
+    "thermo_inversion_examples": {
+      "tau_5o3l_phf_dG_per_res": 0.1303,
+      "tau_6nwp_cte_dG_per_res": -0.2033,
+      "iapp_9ulz_t2d_dG_per_res": -0.3363,
+      "iapp_6y1a_wt_dG_per_res": -0.4661,
+      "iapp_7m62_pf2_dG_per_res": -0.4793,
+      "asyn_8a9l_lewy_dG_per_res": -0.0413,
+      "asyn_6xyo_msa_dG_per_res": -0.1617
+    }
+  },
+  "track_b_kinetics_and_cross_seeding": {
+    "psm_within_peptide_loocv_mae_dex": 0.0622,
+    "psm_within_peptide_loocv_r2": 0.9888,
+    "psm_gammas": {
+      "PSMa1": -0.3184,
+      "PSMa3": -0.6769,
+      "PSMa4": -0.1058,
+      "PSMb1": -0.4269,
+      "PSMb2": -0.0345
+    },
+    "psm_cross_peptide_lopo_mae_dex": 0.7966,
+    "psm_cross_peptide_lopo_r2": -0.3243,
+    "ttr_lovo_mae_dex": {
+      "A97S": 0.1766,
+      "V30M": 0.1507,
+      "WT": 0.1969
+    },
+    "ttr_lovo_r2": {
+      "A97S": 0.4486,
+      "V30M": 0.5634,
+      "WT": 0.4049
+    },
+    "tau_no_heparin_aggregated_reps": 0,
+    "tau_no_heparin_total_reps": 36,
+    "amylograph_lopo_rbf_krr_acc": 0.5162,
+    "amylograph_lopo_majority_acc": 0.5487,
+    "amylograph_lopo_roc_auc": 0.5071,
+    "bio0006_b1_kinetics_mae_gate_dex": 0.25,
+    "bio0006_b1_kinetics_r2_gate": 0.8,
+    "passes_kinetics_gate": false
+  },
+  "track_c_pocket_transfer_and_pains": {
+    "chembl_total_unique_inhibitors": 222,
+    "chembl_pains_flagged": 94,
+    "chembl_pains_rate": 0.4234,
+    "chembl_by_target": {
+      "APP": {
+        "total": 57,
+        "pains_flagged": 11,
+        "pains_rate": 0.193
+      },
+      "Tau": {
+        "total": 85,
+        "pains_flagged": 41,
+        "pains_rate": 0.4824
+      },
+      "SNCA": {
+        "total": 80,
+        "pains_flagged": 42,
+        "pains_rate": 0.525
+      }
+    },
+    "cryoem_pains_alerts": {
+      "KDH": [
+        "catechol_A(92)"
+      ],
+      "TFX": [
+        "anil_di_alk_G(9)"
+      ],
+      "59P": [
+        "azo_A(324)"
+      ]
+    },
+    "rigid_pocket_transfers": {
+      "8UQ7_X6R_to_5O3L_AD_PHF": {
+        "ca_rmsd_A": 0.797,
+        "clashes_lt_2A": 0,
+        "n_lig_atoms": 21,
+        "contacts": 13
+      },
+      "8UQ7_X6R_to_6NWP_CTE": {
+        "ca_rmsd_A": 7.64,
+        "clashes_lt_2A": 7,
+        "n_lig_atoms": 21,
+        "contacts": 8
+      },
+      "8UQ7_X6R_to_6TJO_CBD": {
+        "ca_rmsd_A": 26.054,
+        "clashes_lt_2A": 16,
+        "n_lig_atoms": 21,
+        "contacts": 4
+      },
+      "8KF1_VW6_to_7Q4B_Ab42_I": {
+        "ca_rmsd_A": 0.383,
+        "clashes_lt_2A": 0,
+        "n_lig_atoms": 26,
+        "contacts": 26
+      },
+      "8KF1_VW6_to_8KF3_Ab42_III": {
+        "ca_rmsd_A": 3.174,
+        "clashes_lt_2A": 12,
+        "n_lig_atoms": 26,
+        "contacts": 11
+      },
+      "9E8V_A1BGB_to_6XYO_MSA": {
+        "ca_rmsd_A": 0.825,
+        "clashes_lt_2A": 0,
+        "n_lig_atoms": 30,
+        "contacts": 18
+      },
+      "9E8V_A1BGB_to_8A9L_Lewy": {
+        "ca_rmsd_A": 16.02,
+        "clashes_lt_2A": 8,
+        "n_lig_atoms": 30,
+        "contacts": 19
+      }
+    },
+    "verified_fasta_sequences": 11,
+    "verified_pains_free_smi_ligands": 40
+  },
+  "flat_metrics": {
+    "atlas_post2024_rbf_krr_sym_acc": 0.5311,
+    "atlas_post2024_twist_within_0_5deg_rate": 0.2267,
+    "atlas_coexisting_polymorph_share": 0.4593,
+    "cif_69_oracle_pre2024_ca_rmsd_le_2A_rate": 0.5405,
+    "cryaa_9u4l_oracle_ca_rmsd_A": 18.76,
+    "hiapp_9ulz_oracle_ca_rmsd_A": 3.996,
+    "psm_within_peptide_loocv_mae_dex": 0.0622,
+    "psm_cross_peptide_lopo_mae_dex": 0.7966,
+    "psm_cross_peptide_lopo_r2": -0.3243,
+    "amylograph_lopo_rbf_krr_acc": 0.5162,
+    "amylograph_lopo_roc_auc": 0.5071,
+    "chembl_pains_contamination_rate": 0.4234
+  },
+  "verdict": {
+    "track_a_pass": false,
+    "track_b_pass": false,
+    "track_c_in_silico_sufficient": false,
+    "conclusion": "DEAD_END: Static steric-zipper/Eisenberg solvation energetics, sequence+environment conditioning, pre-2024 template threading, analytical master-equation scaling, and rigid-pocket scoring fail BIO-0006-B1 across all primary held-out criteria."
+  }
+}

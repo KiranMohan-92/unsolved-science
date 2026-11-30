@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0006",
+  "title": "Dead-end proof: Static steric-zipper/solvation energetics, conditioned sequence models, and master-equation scaling fail BIO-0006-B1",
+  "entrypoint": {
+    "script": "bio0006_amyloid_benchmark.py",
+    "command": "python bio0006_amyloid_benchmark.py --out bio0006_dead_end_results.json",
+    "expected_runtime_minutes": 0.5
+  },
+  "environment": {
+    "python": "3.12.11",
+    "requirements": "requirements.txt",
+    "hardware": "CPU-only (deterministic, < 45s runtime)"
+  },
+  "random_seed": 42,
+  "deterministic_notes": "Fixed SEED=42, deterministic RBF-KRR/kNN/power-law fits, deterministic BioPython ShrakeRupley SASA and Kabsch superposition across 17 local cryo-EM .cif structures, and SHA-256-pinned public datasets.",
+  "datasets": [
+    {
+      "name": "Amyloid Atlas 2026 Cryo-EM Fibril Table",
+      "url": "https://people.mbi.ucla.edu/sawaya/amyloidatlas/",
+      "sha256": "78c00cdf2cca00c49d45514f19c01f76fac4ef897e9fc8bfc1b45cd6e3610724",
+      "version": "2026-11-12",
+      "license": "Academic Open Data"
+    },
+    {
+      "name": "AmyloGraph Experimental Amyloid-Amyloid Interactions",
+      "url": "https://raw.githubusercontent.com/KotulskaLab/AmyloGraph/main/inst/AmyloGraph/interactions_data.csv",
+      "sha256": "5bbc234dd5c8ade77656037023d045ac1c693980a3569b94c25ca2dfdd11bf00",
+      "version": "main-2026-11-30",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "S. aureus PSM Amyloid Aggregation & Cross-Seeding Kinetics (Dryad/Zenodo 4309824)",
+      "url": "https://zenodo.org/api/records/4309824/files/Dryad_dataset.xlsx/content",
+      "sha256": "9e347f000f21b3125d319411b44ad11769b45c03074c0a077b8d78e1eadc151c",
+      "version": "1.0",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "Tau R2R3/R1R3/R3R4 ThT Aggregation Source Data (+Heparin, Zenodo 15119096)",
+      "url": "https://zenodo.org/api/records/15119096/files/Source%20Data%20File%203.xlsx/content",
+      "sha256": "a06a46acce9f6330e1e12e7bc1c67d5938e740015f3c92286894ae41f4c8ede4",
+      "version": "1.0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Tau R2R3/R1R3/R3R4 ThT Aggregation Source Data (-Heparin, Zenodo 15119096)",
+      "url": "https://zenodo.org/api/records/15119096/files/Source%20Data%20File%208.xlsx/content",
+      "sha256": "18c5070ae0493971b96f996934166855698b7a4d0f360ea64e219ab08e74d89c",
+      "version": "1.0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Condition-Dependent Amyloid Aggregation Kinetics (WT/A97S/V30M, Zenodo 24345667)",
+      "url": "https://zenodo.org/api/records/24345667/files/Fluorescence%20intensity%20kinetics%20Raw%20data.xlsx/content",
+      "sha256": "e718df5ba21661e6334357bdfd70b72c6e84f49168c4e6378dea35821045f3d4",
+      "version": "1.0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "Tau Amyloid Fold Hotspot Ala-Scan Energetics (Zenodo 7275238)",
+      "url": "https://zenodo.org/api/records/7275238/files/tau_insilico_alascan_mean_dREUs.csv/content",
+      "sha256": "e0110f35347578a7c0838746215da54467d7d303f542bd96ebd4a9755724ec93",
+      "version": "1.0",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "RCSB PDB 5O3L (AD Tau PHF)",
+      "url": "https://files.rcsb.org/download/5O3L.cif",
+      "sha256": "bb49bd2bbbe08b8b3232619d3aa73d8472fd64ff3dd5502bf205eae20f7fbc32",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 8UQ7 (AD Tau PHF + MK-6240)",
+      "url": "https://files.rcsb.org/download/8UQ7.cif",
+      "sha256": "971d96172328645dab56642b915bdce3515f3f6217926f3b7ece871658bc8e85",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 6XYO (MSA alpha-Synuclein)",
+      "url": "https://files.rcsb.org/download/6XYO.cif",
+      "sha256": "9208378c6152626a6d01e60fbc101e560096f9206d2db3e62a1da4b8381a8e75",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 8A9L (Lewy Fold alpha-Synuclein)",
+      "url": "https://files.rcsb.org/download/8A9L.cif",
+      "sha256": "bdb5afc87dfd3ea0bd2e00a551531a476806fba97b4d4c22b4c420189966739e",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 8KF1 (Abeta42 Type I + AV-45)",
+      "url": "https://files.rcsb.org/download/8KF1.cif",
+      "sha256": "33c95c0ccb0fcb85997fdf018d5619a80a1c8118f19824d738e13c456d61f5c7",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 6Y1A (Human IAPP WT)",
+      "url": "https://files.rcsb.org/download/6Y1A.cif",
+      "sha256": "6777bea219d47a0980cc5daece0bad7a14505efe260289203ceefa46034129b2",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 9ULZ (Ex Vivo Human T2D Pancreas IAPP)",
+      "url": "https://files.rcsb.org/download/9ULZ.cif",
+      "sha256": "15ceaa1f8865fd54faac8788826ad87658532a92d72ad0505d5a476d015262fa",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 9U4L (Human Lens alphaA-Crystallin R116C)",
+      "url": "https://files.rcsb.org/download/9U4L.cif",
+      "sha256": "e32928e23803213740b318aed43185c6d7df39d7ea9105981766905cfe51945c",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "5o3l_tau_ad_phf.cif",
+      "sha256": "bb49bd2bbbe08b8b3232619d3aa73d8472fd64ff3dd5502bf205eae20f7fbc32"
+    },
+    {
+      "path": "5o3t_tau_ad_sf.cif",
+      "sha256": "e2c2e2a0087dbdeca529a79b929783720ea40c2780dc1dfefa4a71c9b3df7899"
+    },
+    {
+      "path": "6nwp_tau_cte.cif",
+      "sha256": "4ffee938c0d55510b94a98e3b455a629c954cf07b899e025864c3a7cad96cf46"
+    },
+    {
+      "path": "6tjo_tau_cbd.cif",
+      "sha256": "9e8cf835ea887efa7f2937dfc99fc194834457723b4751c816ff9466a7658ff9"
+    },
+    {
+      "path": "6vw2_hiapp_sumo.cif",
+      "sha256": "4fa85ba1264b08b8534c0873342ec01859774053e25ebbfe7893f78f981ef8dc"
+    },
+    {
+      "path": "6xyo_asyn_msa.cif",
+      "sha256": "9208378c6152626a6d01e60fbc101e560096f9206d2db3e62a1da4b8381a8e75"
+    },
+    {
+      "path": "6y1a_hiapp_wt.cif",
+      "sha256": "6777bea219d47a0980cc5daece0bad7a14505efe260289203ceefa46034129b2"
+    },
+    {
+      "path": "7m61_hiapp_t2d_pf1.cif",
+      "sha256": "9a1b0864eee59cee47933dbcc2d8ea3e8882f0823dcf6573d6c1e700634f12c5"
+    },
+    {
+      "path": "7m62_hiapp_t2d_pf2.cif",
+      "sha256": "38dfe10b350fca79a714bf33c09b19f08e508a3ceded6bd2de88901a2f6e8bcf"
+    },
+    {
+      "path": "7q4b_abeta42_type1.cif",
+      "sha256": "232752bc00bf77eae0542f9237e5ef4e8f953a3e9400f3baf482e99b22167a40"
+    },
+    {
+      "path": "8a9l_asyn_lewy.cif",
+      "sha256": "bdb5afc87dfd3ea0bd2e00a551531a476806fba97b4d4c22b4c420189966739e"
+    },
+    {
+      "path": "8kf1_abeta42_type1_av45.cif",
+      "sha256": "33c95c0ccb0fcb85997fdf018d5619a80a1c8118f19824d738e13c456d61f5c7"
+    },
+    {
+      "path": "8kf3_abeta42_type3.cif",
+      "sha256": "f841a651dfa3fa10b5fc7545cb412445c4aef9bfb8e904885648d5de21e8f5fb"
+    },
+    {
+      "path": "8uq7_tau_phf_mk6240.cif",
+      "sha256": "971d96172328645dab56642b915bdce3515f3f6217926f3b7ece871658bc8e85"
+    },
+    {
+      "path": "9e8v_asyn_msa_lig.cif",
+      "sha256": "d27d752d71563fcc9fec10500ee20970ea55a8e6c7cdcd2bc5623d6477b2b0ca"
+    },
+    {
+      "path": "9u4l_cryaa_r116c_cataract.cif",
+      "sha256": "e32928e23803213740b318aed43185c6d7df39d7ea9105981766905cfe51945c"
+    },
+    {
+      "path": "9ulz_hiapp_t2d_pancreas.cif",
+      "sha256": "15ceaa1f8865fd54faac8788826ad87658532a92d72ad0505d5a476d015262fa"
+    },
+    {
+      "path": "amyloid_pains_free_ligands.smi",
+      "sha256": "11ecae24d69a6bc90fc6a7d6d216d5d3b16dcd8570931f1c4d2699372d45a5c2"
+    },
+    {
+      "path": "amyloid_target_sequences.fasta",
+      "sha256": "339444de6ef62688d89b1d032a032e9363e441fa745de8987b786f440514b959"
+    },
+    {
+      "path": "bio0006_amyloid_benchmark.py",
+      "sha256": "e18eb727f8cbf412b0c9a47e81376fe4920dc8da0aca56b5847be487a77fb911"
+    },
+    {
+      "path": "bio0006_curated_benchmark_data.json",
+      "sha256": "5b6770af1620725c4a83fe0b2e9c1d654d8aa8236dc8e44237777a384bd811d0"
+    },
+    {
+      "path": "bio0006_dead_end_results.json",
+      "sha256": "0e38c39e93fddf67b6ae1eadf619b80179e1574d8073e2eb4e3a78b79ec4d896"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "25b744dde6ebc8c4438753d39be09330b9fc6da4a0901a7f53772ddee5aa7726"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "atlas_post2024_rbf_krr_sym_acc",
+      "value": 0.5311,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "atlas_post2024_twist_within_0_5deg_rate",
+      "value": 0.2267,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "atlas_coexisting_polymorph_share",
+      "value": 0.4593,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "cif_69_oracle_pre2024_ca_rmsd_le_2A_rate",
+      "value": 0.5405,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "cryaa_9u4l_oracle_ca_rmsd_A",
+      "value": 18.76,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "hiapp_9ulz_oracle_ca_rmsd_A",
+      "value": 3.996,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "psm_within_peptide_loocv_mae_dex",
+      "value": 0.0622,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "psm_cross_peptide_lopo_mae_dex",
+      "value": 0.7966,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "psm_cross_peptide_lopo_r2",
+      "value": -0.3243,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "amylograph_lopo_rbf_krr_acc",
+      "value": 0.5162,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "amylograph_lopo_roc_auc",
+      "value": 0.5071,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    },
+    {
+      "metric": "chembl_pains_contamination_rate",
+      "value": 0.4234,
+      "tolerance": 0.001,
+      "output_file": "bio0006_dead_end_results.json"
+    }
+  ]
+}
