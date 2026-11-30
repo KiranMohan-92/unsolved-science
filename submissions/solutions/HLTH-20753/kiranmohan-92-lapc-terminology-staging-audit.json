@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20753",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit of HLTH-20753 (2014 LAPC terminology/diagnosis/management review stub): exposes missing verifier/dataset/thresholds and quantifies LAPC resectability stage-migration, immortal-time bias, and CT slice-split leakage; defines loophole-free benchmark HLTH-20753-B1.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-lapc-terminology-staging-audit/audit_hlth20753.py",
+  "spec_issue": {
+    "loophole": "HLTH-20753 is a generic 2014 literature stub lacking a falsifiable claim, dataset, or verifier. Furthermore, LAPC benchmarks suffer from three quantitative loopholes: (1) inconsistent NCCN vs AHPBA/SSO arterial-encasement thresholds (140-220 deg) shift LAPC R0 rate by 16.89 pp via Will Rogers stage migration; (2) naive t=0 neoadjuvant-to-resection comparisons create immortal-time bias (naive HR=0.6438 and +9.854 mo apparent OS gain when true HR=1.00); (3) slice-level CT splitting inflates AUC from 0.4640 to 1.0000.",
+    "proposed_fix": "Replace the open stub with benchmark HLTH-20753-B1 requiring: (a) harmonized NCCN v2.2024 / consensus anatomic+biological resectability labels with continuous SMA/celiac encasement angles; (b) intention-to-treat from t=0 or 6-month landmark/time-dependent Cox survival evaluation; (c) strict patient-level and multi-center stratified splits on public PDAC CT/clinical cohorts (TCIA Pancreas-CT, CPTAC-PDA, MSD Task07_Pancreas) with pre-registered R0/OS calibration thresholds."
+  },
+  "references": [
+    "https://doi.org/10.1007/s13304-014-0258-z"
+  ],
+  "payload": {
+    "audit_script": "artifacts/kiranmohan-92-lapc-terminology-staging-audit/audit_hlth20753.py",
+    "audit_results": "artifacts/kiranmohan-92-lapc-terminology-staging-audit/audit_hlth20753_results.json",
+    "seed": 42,
+    "verified_baseline_findings": {
+      "catalog_stub": {
+        "publication_year": 2014,
+        "cited_by_count": 0,
+        "spec_audit": "community_audit_needed",
+        "verifier_repo": "verifiers/pending/hlth-20753",
+        "verifier_exists_on_disk": false,
+        "has_falsifiable_claim": false
+      },
+      "loophole_1_terminology_stage_migration": {
+        "n_patients": 1200,
+        "lapc_r0_rate_140deg": 0.3829,
+        "lapc_r0_rate_180deg": 0.2876,
+        "lapc_r0_rate_220deg": 0.214,
+        "lapc_r0_rate_swing_pp": 16.89,
+        "lapc_median_os_swing_mo": 1.311
+      },
+      "loophole_2_immortal_time_bias": {
+        "n_patients": 1000,
+        "true_post_landmark_hr": 1.0,
+        "naive_hr_resected_vs_unresected": 0.6438,
+        "naive_apparent_os_gain_mo": 9.854,
+        "landmark_months": 6.0,
+        "landmark_hr_resected_vs_unresected": 0.9889
+      },
+      "loophole_3_slice_split_leakage": {
+        "n_patients": 200,
+        "slices_per_patient": 12,
+        "leaky_slice_split_auc": 1.0,
+        "clean_patient_split_auc": 0.464,
+        "auc_inflation": 0.536
+      }
+    },
+    "benchmark_spec": {
+      "benchmark_id": "HLTH-20753-B1",
+      "title": "Harmonized LAPC Resectability & Time-Consistent Survival Benchmark",
+      "public_datasets": [
+        {
+          "name": "CPTAC-PDA (TCIA / GDC)",
+          "role": "Multi-center PDAC CT imaging, clinical staging, CA 19-9, and overall survival outcomes"
+        },
+        {
+          "name": "MSD Task07_Pancreas & TCIA Pancreas-CT",
+          "role": "3D contrast-enhanced CT pancreas/tumor/vessel segmentation pretraining & anatomical validation"
+        },
+        {
+          "name": "SEER Pancreas / NCDB PDAC (de-identified registry)",
+          "role": "External clinical baseline calibration for non-metastatic cT4/LAPC survival"
+        }
+      ],
+      "anti_leakage_split_rules": [
+        "Strict patient-level AND institution/scanner-level grouping (GroupKFold by site_id; zero patient or slice overlap across train/val/test)",
+        "Time-zero (t=0) intention-to-treat or fixed 6.0-month landmark / time-dependent Cox exposure for neoadjuvant-to-resection survival",
+        "Locked NCCN v2.2024 anatomic (>180 deg SMA/celiac encasement or unreconstructible SMV/PV) + biological (CA 19-9) label schema across all models"
+      ],
+      "named_baselines": [
+        "Baseline-1: NCCN v2.2024 radiological rule + baseline CA 19-9 logistic/Cox model",
+        "Baseline-2: 3D nnU-Net vessel-encasement angle + tumor-contact radiomics Cox/XGBoost model"
+      ],
+      "pass_fail_thresholds": {
+        "r0_resection_prediction_auroc_min": 0.78,
+        "r0_calibration_ece_max": 0.06,
+        "os_harrell_c_index_landmark_min": 0.68,
+        "cross_site_auroc_drop_max": 0.05,
+        "min_bootstrap_improvement_over_nccn_baseline_auroc": 0.04
+      },
+      "explicit_non_passes": [
+        "Any survival comparison classifying future resection status at t=0 without landmarking or time-dependent covariates",
+        "Any CT/radiomics model evaluated on slice-level or same-site random splits",
+        "Any cross-cohort R0/OS comparison mixing NCCN, AHPBA/SSO, and custom arterial-encasement definitions without continuous angle reporting"
+      ]
+    }
+  }
+}

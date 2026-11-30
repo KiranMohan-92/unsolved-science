@@ -1,0 +1,75 @@
+{
+  "problem_id": "HLTH-20753",
+  "source_doi_url": "https://doi.org/10.1007/s13304-014-0258-z",
+  "seed": 42,
+  "catalog_audit": {
+    "problem_id": "HLTH-20753",
+    "title": "Locally advanced pancreatic cancer: open questions on terminology, diagnosis and management",
+    "publication_year": 2014,
+    "cited_by_count": 0,
+    "spec_audit": "community_audit_needed",
+    "tier": "tier2_simulation",
+    "adapter": "docker_benchmark",
+    "verifier_repo": "verifiers/pending/hlth-20753",
+    "verifier_exists_on_disk": false,
+    "source_urls": [
+      "https://doi.org/10.1007/s13304-014-0258-z"
+    ],
+    "has_falsifiable_claim": false,
+    "has_dataset_or_threshold": false,
+    "statement": "Peer-reviewed open frontier (2014, 0 citations) in Medicine & Clinical Sciences \u203a Oncology. Ready for anti-loophole formalization, benchmarking, or verifiable breakthroughs."
+  },
+  "loophole_1_terminology_stage_migration": {
+    "n_patients": 1200,
+    "overall_median_os_mo": 15.073,
+    "overall_r0_rate": 0.5942,
+    "strict_180deg": {
+      "n_brpc": 602,
+      "n_lapc": 598,
+      "brpc_median_os_mo": 22.442,
+      "lapc_median_os_mo": 10.576,
+      "brpc_r0_rate": 0.8987,
+      "lapc_r0_rate": 0.2876
+    },
+    "permissive_220deg": {
+      "n_brpc": 728,
+      "n_lapc": 472,
+      "brpc_median_os_mo": 20.636,
+      "lapc_median_os_mo": 9.71,
+      "brpc_r0_rate": 0.8407,
+      "lapc_r0_rate": 0.214
+    },
+    "conservative_140deg": {
+      "n_brpc": 461,
+      "n_lapc": 739,
+      "brpc_median_os_mo": 24.355,
+      "lapc_median_os_mo": 11.021,
+      "brpc_r0_rate": 0.9328,
+      "lapc_r0_rate": 0.3829
+    },
+    "lapc_r0_rate_swing_pp": 16.89,
+    "lapc_median_os_swing_mo": 1.311
+  },
+  "loophole_2_immortal_time_bias": {
+    "n_patients": 1000,
+    "true_post_landmark_hr": 1.0,
+    "n_resected_naive": 417,
+    "n_unresected_naive": 583,
+    "naive_hr_resected_vs_unresected": 0.6438,
+    "naive_median_os_resected_mo": 18.468,
+    "naive_median_os_unresected_mo": 8.615,
+    "naive_apparent_os_gain_mo": 9.854,
+    "landmark_months": 6.0,
+    "n_alive_at_landmark": 714,
+    "landmark_hr_resected_vs_unresected": 0.9889,
+    "landmark_median_os_resected_mo": 13.98,
+    "landmark_median_os_unresected_mo": 13.496
+  },
+  "loophole_3_slice_split_leakage": {
+    "n_patients": 200,
+    "slices_per_patient": 12,
+    "leaky_slice_split_auc": 1.0,
+    "clean_patient_split_auc": 0.464,
+    "auc_inflation": 0.536
+  }
+}
