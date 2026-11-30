@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0003",
+  "title": "Dead-end evaluation of sequence biophysical windows and harmonic ENM/ANM/PRS/graph centrality on CryptoBench and AlloBench",
+  "entrypoint": {
+    "script": "eval_bio0003_enm_allostery.py",
+    "command": "python eval_bio0003_enm_allostery.py",
+    "expected_runtime_minutes": 1.6
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "16-core x86_64 CPU (8 workers, deterministic, no GPU required)"
+  },
+  "random_seed": 42,
+  "deterministic_notes": "Fixed random.Random(42) split sampling, deterministic NumPy Adam seed=42, deterministic BLOSUM62 PairwiseAligner <30% filter, and OPENBLAS/OMP_NUM_THREADS=1.",
+  "datasets": [
+    {
+      "name": "CryptoBench dataset.json (1107 apo cryptic-pocket structures)",
+      "url": "https://osf.io/download/ta2ju/",
+      "sha256": "79519369a1d32b63efd86b907013cacb5e02a68e4d711cdde20a23cdfe16ba7c",
+      "version": "CryptoBench-v1 (Bioinformatics 2025)",
+      "license": "MIT"
+    },
+    {
+      "name": "CryptoBench folds.json (MMseqs2 <10% sequence identity train/test folds)",
+      "url": "https://osf.io/download/5s93p/",
+      "sha256": "ced97a50b55504007216165167a1b3995312434ee50f7f93f8728fca3c6ac67d",
+      "version": "CryptoBench-v1",
+      "license": "MIT"
+    },
+    {
+      "name": "AlloBench.csv (ASD/M-CSA allosteric and active-site benchmark)",
+      "url": "https://raw.githubusercontent.com/djmaity/allobench/main/AlloBench.csv",
+      "sha256": "89d5a5971007cf14f50f874d952756ac0745d32af67e39c04bdb0105f2900acd",
+      "version": "AlloBench-main",
+      "license": "MIT"
+    },
+    {
+      "name": "RCSB PDB 1BZJ (Human PTP1B apo structure)",
+      "url": "https://files.rcsb.org/download/1BZJ.cif",
+      "sha256": "84325928c80b349b85e6824af34b7fd150d5655bbd824907a4f29de5e7f7a21f",
+      "version": "PDB-mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1T49 (Human PTP1B allosteric inhibitor 892 holo complex)",
+      "url": "https://files.rcsb.org/download/1T49.cif",
+      "sha256": "061d2e01bb1a1e20fcf7d80b58be64e5e3cfe3eddd7d489c8123315cce427849",
+      "version": "PDB-mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 3IDH (Human Glucokinase apo structure)",
+      "url": "https://files.rcsb.org/download/3IDH.cif",
+      "sha256": "4602a0138dbca9c376a536ae3e967acbc23797045409e0b568e2fd8179f457eb",
+      "version": "PDB-mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1VR2 (Human VEGFR2 kinase apo structure)",
+      "url": "https://files.rcsb.org/download/1VR2.cif",
+      "sha256": "792ed763a298ff1d7ef6c94c77e2fd3a6f33f2e313b6e023fa17111d685050f8",
+      "version": "PDB-mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1FVR (Human Tie2 kinase apo structure)",
+      "url": "https://files.rcsb.org/download/1FVR.cif",
+      "sha256": "6efbd15c4d8f58f68e1506ef79c75af7f785ab2b627a859a536a34708f157257",
+      "version": "PDB-mmCIF",
+      "license": "CC0-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "diabetes_retinal_cryptic_targets.fasta",
+      "sha256": "1e61bd7f6b20ef1c0a25d4b902a9bcca9445a21b0fc60b92a642f1e0f9fb7009"
+    },
+    {
+      "path": "eval_bio0003_enm_allostery.py",
+      "sha256": "adb7276fa9372cad99f68702f5df99be1943791fc4973a3bd9aafbe29a38e7b0"
+    },
+    {
+      "path": "ptp1b_1bzj_apo_scored.pdb",
+      "sha256": "8763410094710ab9f0016bcc54f8f9fa371bc27fd5727546ed6054fcaff19401"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ecc38b5a8227bf3683c33655a12e6b4cd4342b86748e3ddce8e518578e01ed1c"
+    },
+    {
+      "path": "results.json",
+      "sha256": "6c062250c6a4a9a033e9289e3ce46a125bc426f9250b2e285ab1ebf7ebe26bb7"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "best_seq_only_roc_auc",
+      "value": 0.6595,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "best_enm_geom_roc_auc",
+      "value": 0.7863,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "best_enm_geom_pr_auc",
+      "value": 0.2267,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "best_enm_geom_mcc",
+      "value": 0.254,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "best_dcc_le_4a_pct",
+      "value": 7.5,
+      "tolerance": 0.5,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "anm20_oracle_steric_clearance_count",
+      "value": 0,
+      "tolerance": 0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "prs_beats_decoy_count",
+      "value": 3,
+      "tolerance": 0,
+      "output_file": "results.json"
+    }
+  ]
+}

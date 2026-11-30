@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0003",
+  "contribution_type": "dead_end",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "approach": "Evaluated (1) Track A sequence-only multi-scale physicochemical, hydrophobic-moment, and Shannon-entropy sliding-window models (LogReg, MLP-32), and (2) Track B apo-structure harmonic Elastic Network Models (GNM Rc=7.5A, ANM Rc=13.0A distance-weighted Hessian), Perturbation Response Scanning (PRS), dynamic-covariance-weighted Brandes betweenness centrality, and static apo SASA/HSE/cavity geometry on held-out CryptoBench (<30% BLOSUM62 identity, 81 train / 21800 res vs 80 test / 22915 res), 14 apo-holo opening pairs (including T2D PTP1B 1BZJ->1T49/1T48/5QEL & 2HNP/1SUG, Glucokinase 3IDH->3VEY/4NO7, retinal VEGFR2 1VR2->2OH4/3VHK, Tie2 1FVR->2OO8/6MWE, TEM-1, KRAS, NPC2), and 11 held-out CryptoBench-test x AlloBench targets. Repro: submissions/graveyard/BIO-0003/artifacts/kiranmohan-92-enm-anm-prs-cryptic-allostery/eval_bio0003_enm_allostery.py (repro.json).",
+  "reason": "Both sequence-only biophysical windows and apo-structure harmonic ENM/ANM/PRS/centrality models hit fundamental biophysical ceilings far below BIO-0003 (ROC-AUC > 0.90) and BIO-0003-B1 (PR-AUC >= 0.60, MCC >= 0.50, DCC <= 4A >= 70%, allosteric F1 >= 0.50): (1) Cryptic pocket detection ceiling: Track A Sequence-Only reaches only ROC-AUC=0.6595, PR-AUC=0.1080, MCC=0.1044, DCC<=4A=3.75% (LogReg; MLP-32 0.6581/0.1070). Adding apo ENM/ANM/PRS/centrality improves over zero-ML RSA (0.4999/0.0578), cavity probe (0.5103/0.0612), and trained static apo geometry (0.7584/0.1986, MCC=0.2274) to ROC-AUC=0.7863, PR-AUC=0.2267, MCC=0.2540, F1=0.3025, DCC<=4A=7.50% (PTP1B 1BZJ AUC=0.4756, DCC=17.76A; Glucokinase 3IDH AUC=0.7336, DCC=20.27A), still 0.114 AUC and 0.373 PR-AUC below BIO-0003-B1. (2) Anharmonic steric-opening barrier: even under an oracle linear projection onto the lowest 20 ANM modes using true holo displacement, 0/13 sterically occluded apo-holo pairs clear <2.5A ligand clashes (PTP1B 1BZJ->1T49 6/36->4/36 plus 2 intra-protein clashes <1.5A at SER151-GLU297 1.26A; VEGFR2 1VR2->2OH4 17/36->19/36, overlap 0.235; Tie2 1FVR->6MWE 38/41->36/41; TEM-1 1JWP->1PZO 16/22->16/22, overlap 0.290; KRAS 4OBE->6OIM 14/41->21/41). (3) Allosteric coupling & Rayleigh monotonicity barrier: PRS long-range coupling beats distance-matched decoys on only 3/11 AlloBench targets (PTP1B 0.00201 vs 0.00225; Glucokinase 0.00305 vs 0.01033; IGF-1R 0.06970 vs 0.11569), PTP1B dynamic-weighted shortest path relay F1=0.3488 trails unweighted Euclidean F1=0.4091, and Loewner monotonicity guarantees spring stiffening reduces active-site MSF on all 11/11 targets (-0.03% to -80.97%), making single-state harmonic perturbation blind to activator vs inhibitor directionality.",
+  "category": "model_mismatch",
+  "summary": "Sequence biophysical windows (ROC-AUC 0.6595, PR-AUC 0.1080) and apo-structure harmonic ENM/ANM/PRS/betweenness+geometry (ROC-AUC 0.7863, PR-AUC 0.2267, MCC 0.2540, DCC<=4A 7.5%) beat static baselines on held-out <30% BLOSUM62 CryptoBench yet fail BIO-0003/BIO-0003-B1, fail 0/13 oracle ANM-20 steric clearances (PTP1B, VEGFR2, Tie2, TEM-1, KRAS, NPC2), fail 8/11 AlloBench PRS decoy tests, and hit Rayleigh monotonicity on activator vs inhibitor directionality.",
+  "date": "2026-11-30",
+  "reference_url": "https://doi.org/10.1093/bioinformatics/btae745",
+  "references": [
+    "https://doi.org/10.1093/bioinformatics/btae745",
+    "https://osf.io/pz4a9/",
+    "https://github.com/djmaity/allobench",
+    "https://files.rcsb.org/download/1BZJ.cif",
+    "https://files.rcsb.org/download/1T49.cif",
+    "https://files.rcsb.org/download/1VR2.cif"
+  ]
+}
