@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20023",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit of HLTH-20023 (NETRA vision rehabilitation 2013): formalizes HLTH-20023-B1 with subject-disjoint splits, low-light/glare/motion-blur stress regimes, subgroup calibration bounds, and 33 ms AR latency budget.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-netra-vision-rehab-audit/audit_hlth20023.py",
+  "spec_issue": {
+    "loophole": "Catalog card is a 2013 pre-smartphone-AR/VLM project stub with no dataset, metric, or verifier. Seed=42 simulation proves bright-room accuracy (0.910) masks motion-blur collapse (0.180) and p95 latency violation (57.24 ms), uncalibrated diabetic/low-vision cohorts suffer ECE 0.470-0.508 and 60-61% false-negative referral rates, and frame-level splitting deflates MAE by 71.7% (0.1298 D vs 0.4593 D subject-disjoint).",
+    "proposed_fix": "Replace open-ended statement with benchmark spec HLTH-20023-B1: require subject-disjoint k-fold splits, stratified reporting across bright/mesopic/glare/motion-blur regimes and emmetropic/high-myopia/diabetic/cataract cohorts, <=0.50 D MAE, <=0.05 ECE, <=10% subgroup false-negative rate, and <=33.3 ms p95 on-device latency."
+  },
+  "references": [
+    "https://doi.org/10.7763/ijcte.2013.v5.652"
+  ],
+  "payload": {
+    "benchmark_id": "HLTH-20023-B1",
+    "audit_script": "artifacts/kiranmohan-92-netra-vision-rehab-audit/audit_hlth20023.py",
+    "audit_results_file": "artifacts/kiranmohan-92-netra-vision-rehab-audit/audit_hlth20023_results.json",
+    "seed": 42,
+    "verified_baseline_findings": {
+      "bright_high_contrast_within_0_50D_acc": 0.91,
+      "handheld_motion_blur_within_0_50D_acc": 0.18,
+      "handheld_motion_blur_p95_latency_ms": 57.24,
+      "diabetic_retinopathy_dme_ece": 0.47,
+      "diabetic_retinopathy_dme_fn_referral_rate": 0.6121,
+      "low_vision_cataract_ece": 0.5084,
+      "low_vision_cataract_fn_referral_rate": 0.6,
+      "leaky_frame_split_mae_diopters": 0.1298,
+      "subject_disjoint_mae_diopters": 0.4593,
+      "apparent_error_deflation_fraction": 0.7174
+    },
+    "benchmark_spec": {
+      "id": "HLTH-20023-B1",
+      "title": "NETRA Vision-Rehabilitation & Refractive-Screening Benchmark",
+      "public_datasets": [
+        "EyePACS / APTOS 2019 (diabetic retinopathy & macular edema severity stratification)",
+        "ODIR-5K (cataract, high myopia, and multi-ocular low-vision comorbidity cohort)",
+        "OpenEDS / GazeCapture (smartphone eye-alignment & pupil-tracking under varied illumination)"
+      ],
+      "anti_leakage_split_rules": [
+        "Strict subject-disjoint (patient_id) and eye-disjoint 5-fold cross-validation; zero frames from a test subject may appear in train or calibration sets.",
+        "Device- and site-disjoint external holdout fold to prevent camera-sensor memorization."
+      ],
+      "named_baselines": [
+        "Uncalibrated NETRA-style linear refractive estimator (bright-room baseline)",
+        "MobileNetV3-Small / EfficientNet-Lite0 on-device assistive-vision classifier + isotonic subgroup recalibration"
+      ],
+      "pass_fail_thresholds": {
+        "max_mae_diopters_per_regime": 0.50,
+        "min_within_0_50D_accuracy_per_regime": 0.85,
+        "max_subgroup_ece": 0.05,
+        "max_subgroup_false_negative_referral_rate": 0.10,
+        "max_p95_on_device_latency_ms": 33.3
+      },
+      "explicit_non_passes": [
+        "Reporting only pooled accuracy or bright-room high-contrast synthetic accuracy.",
+        "Frame-level or eye-level random train/test splits sharing subject_id.",
+        "Exceeding 33.3 ms p95 per-frame latency (30 FPS AR budget) via cloud-only or unquantized heavy VLM inference."
+      ]
+    }
+  }
+}

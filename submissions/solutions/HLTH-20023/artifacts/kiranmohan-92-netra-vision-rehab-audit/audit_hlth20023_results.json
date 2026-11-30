@@ -1,0 +1,94 @@
+{
+  "problem_id": "HLTH-20023",
+  "seed": 42,
+  "source_doi": "https://doi.org/10.7763/ijcte.2013.v5.652",
+  "script_sha256": "f920f5530388de795d6472f3b04277ac4d4c884ec0d90f1d930830b1737901a1",
+  "catalog_audit": {
+    "publication_year": 2013,
+    "cited_by_count": 1,
+    "status": "community_audit_needed",
+    "verifier_present": false,
+    "findings": [
+      "2013 pre-smartphone-AR/VLM project stub (NETRA vision rehabilitation) lacking a falsifiable mathematical claim.",
+      "No public dataset, cohort split specification, or baseline model specified.",
+      "No quantitative pass/fail threshold or real-time assistive latency budget defined."
+    ]
+  },
+  "simulations": {
+    "loophole_a_environmental_regimes": {
+      "tolerance_diopters": 0.5,
+      "pooled_mae_diopters": 0.8294,
+      "pooled_accuracy": 0.4408,
+      "per_regime": {
+        "bright_high_contrast": {
+          "n_trials": 300,
+          "mae_diopters": 0.2395,
+          "within_0_50D_accuracy": 0.91,
+          "p95_latency_ms": 29.82
+        },
+        "low_light_mesopic": {
+          "n_trials": 300,
+          "mae_diopters": 0.7754,
+          "within_0_50D_accuracy": 0.3933,
+          "p95_latency_ms": 44.69
+        },
+        "backlit_glare": {
+          "n_trials": 300,
+          "mae_diopters": 1.0396,
+          "within_0_50D_accuracy": 0.28,
+          "p95_latency_ms": 47.79
+        },
+        "handheld_motion_blur": {
+          "n_trials": 300,
+          "mae_diopters": 1.2629,
+          "within_0_50D_accuracy": 0.18,
+          "p95_latency_ms": 57.24
+        }
+      },
+      "bright_vs_worst_accuracy_gap": 0.73
+    },
+    "loophole_b_cohort_calibration_drift": {
+      "referral_threshold_diopters": 1.0,
+      "pooled_mae_diopters": 0.6418,
+      "pooled_ece": 0.2743,
+      "per_cohort": {
+        "emmetropic_mild_myopia": {
+          "n_subjects": 350,
+          "referral_prevalence": 0.4743,
+          "mae_diopters": 0.188,
+          "ece": 0.1434,
+          "false_negative_referral_rate": 0.1145
+        },
+        "high_myopia_astigmatism": {
+          "n_subjects": 250,
+          "referral_prevalence": 0.892,
+          "mae_diopters": 0.6955,
+          "ece": 0.3587,
+          "false_negative_referral_rate": 0.4036
+        },
+        "diabetic_retinopathy_dme": {
+          "n_subjects": 200,
+          "referral_prevalence": 0.825,
+          "mae_diopters": 0.9474,
+          "ece": 0.47,
+          "false_negative_referral_rate": 0.6121
+        },
+        "low_vision_cataract": {
+          "n_subjects": 200,
+          "referral_prevalence": 0.875,
+          "mae_diopters": 1.0633,
+          "ece": 0.5084,
+          "false_negative_referral_rate": 0.6
+        }
+      }
+    },
+    "loophole_c_split_leakage": {
+      "n_subjects": 200,
+      "frames_per_subject": 5,
+      "leaky_frame_split_mae_diopters": 0.1298,
+      "subject_disjoint_mae_diopters": 0.4593,
+      "apparent_error_deflation_fraction": 0.7174
+    }
+  },
+  "benchmark_spec_id": "HLTH-20023-B1"
+}
