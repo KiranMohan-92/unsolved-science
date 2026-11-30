@@ -1,0 +1,4806 @@
+{
+  "model_name": "Memorized-Oracle-Overfit",
+  "split_protocol": "external_site_patient_level",
+  "predictions": [
+    {
+      "eye_id": "P-01-001-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-001-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-002-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-002-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-003-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-003-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-004-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-004-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-005-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-005-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-006-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-006-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-007-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-007-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-008-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-008-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-009-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-009-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-010-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-010-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-011-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-011-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-012-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-012-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-013-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-013-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-014-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-014-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-015-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-015-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-016-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-016-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-017-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-017-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-018-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-018-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-019-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-019-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-020-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-020-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-021-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-021-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-022-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-022-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-023-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-023-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-024-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-024-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-025-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-025-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-026-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-026-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-027-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-027-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-028-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-028-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-029-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-029-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-030-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-030-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-031-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-031-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-032-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-032-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-033-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-033-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-034-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-034-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-035-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-035-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-036-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-036-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-037-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-037-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-038-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-038-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-039-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-039-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-040-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-040-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-041-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-041-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-042-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-042-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-043-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-043-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-044-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-044-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-045-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-045-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-046-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-046-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-047-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-047-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-048-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-048-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-049-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-049-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-050-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-050-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-051-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-051-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-052-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-052-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-053-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-053-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-054-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-054-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-055-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-055-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-056-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-056-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-057-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-057-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-058-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-058-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-059-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-059-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-060-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-060-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-061-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-061-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-062-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-062-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-063-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-063-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-064-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-064-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-065-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-065-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-066-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-066-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-067-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-067-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-068-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-068-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-069-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-069-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-070-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-070-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-071-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-071-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-072-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-072-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-073-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-073-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-074-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-074-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-075-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-075-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-076-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-076-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-077-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-077-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-078-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-078-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-079-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-079-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-080-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-080-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-081-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-081-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-082-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-082-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-083-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-083-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-084-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-084-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-085-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-085-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-086-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-086-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-087-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-087-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-088-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-088-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-089-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-089-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-090-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-090-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-091-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-091-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-092-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-092-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-093-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-093-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-094-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-094-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-095-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-095-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-096-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-096-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-097-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-097-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-098-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-098-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-01-099-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-099-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-100-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-01-100-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-001-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-001-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-002-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-002-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-003-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-003-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-004-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-004-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-005-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-005-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-006-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-006-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-007-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-007-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-008-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-008-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-009-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-009-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-010-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-010-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-011-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-011-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-012-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-012-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-013-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-013-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-014-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-014-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-015-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-015-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-016-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-016-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-017-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-017-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-018-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-018-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-019-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-019-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-020-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-020-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-021-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-021-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-022-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-022-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-023-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-023-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-024-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-024-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-025-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-025-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-026-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-026-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-027-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-027-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-028-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-028-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-029-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-029-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-030-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-030-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-031-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-031-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-032-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-032-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-033-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-033-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-034-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-034-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-035-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-035-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-036-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-036-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-037-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-037-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-038-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-038-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-039-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-039-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-040-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-040-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-041-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-041-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-042-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-042-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-043-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-043-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-044-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-044-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-045-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-045-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-046-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-046-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-047-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-047-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-048-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-048-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-049-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-049-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-050-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-050-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-051-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-051-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-052-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-052-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-053-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-053-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-054-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-054-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-055-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-055-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-056-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-056-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-057-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-057-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-058-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-058-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-059-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-059-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-060-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-060-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-061-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-061-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-062-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-062-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-063-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-063-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-064-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-064-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-065-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-065-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-066-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-066-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-067-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-067-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-068-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-068-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-069-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-069-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-070-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-070-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-071-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-071-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-072-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-072-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-073-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-073-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-074-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-074-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-075-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-075-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-076-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-076-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-077-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-077-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-078-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-078-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-079-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-079-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-080-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-080-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-081-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-081-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-082-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-082-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-083-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-083-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-084-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-084-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-085-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-085-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-086-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-086-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-087-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-087-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-088-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-088-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-089-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-089-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-090-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-090-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-091-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-091-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-092-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-092-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-093-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-093-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-094-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-094-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-095-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-095-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-096-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-096-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-097-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-097-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-02-098-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-098-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-099-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-02-099-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-100-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-02-100-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-001-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-001-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-002-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-002-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-003-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-003-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-004-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-004-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-005-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-005-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-006-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-006-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-007-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-007-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-008-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-008-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-009-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-009-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-010-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-010-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-011-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-011-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-012-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-012-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-013-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-013-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-014-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-014-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-015-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-015-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-016-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-016-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-017-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-017-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-018-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-018-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-019-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-019-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-020-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-020-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-021-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-021-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-022-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-022-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-023-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-023-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-024-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-024-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-025-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-025-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-026-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-026-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-027-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-027-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-028-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-028-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-029-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-029-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-030-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-030-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-031-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-031-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-032-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-032-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-033-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-033-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-034-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-034-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-035-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-035-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-036-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-036-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-037-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-037-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-038-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-038-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-039-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-039-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-040-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-040-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-041-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-041-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-042-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-042-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-043-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-043-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-044-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-044-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-045-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-045-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-046-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-046-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-047-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-047-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-048-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-048-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-049-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-049-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-050-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-050-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-051-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-051-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-052-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-052-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-053-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-053-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-054-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-054-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-055-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-055-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-056-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-056-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-057-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-057-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-058-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-058-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-059-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-059-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-060-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-060-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-061-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-061-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-062-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-062-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-063-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-063-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-064-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-064-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-065-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-065-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-066-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-066-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-067-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-067-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-068-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-068-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-069-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-069-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-070-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-070-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-071-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-071-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-072-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-072-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-073-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-073-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-074-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-074-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-075-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-075-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-076-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-076-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-077-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-077-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-078-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-078-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-079-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-079-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-080-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-080-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-081-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-081-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-082-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-082-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-083-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-083-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-084-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-084-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-085-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-085-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-086-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-086-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-087-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-087-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-088-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-088-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-089-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-089-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-090-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-090-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-091-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-091-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-092-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-092-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-093-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-093-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-094-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-094-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-095-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-095-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-096-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-096-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-097-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-097-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-098-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-03-098-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-099-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-099-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-03-100-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-03-100-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-001-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-001-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-002-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-002-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-003-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-003-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-004-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-004-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-005-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-005-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-006-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-006-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-007-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-007-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-008-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-008-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-009-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-009-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-010-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-010-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-011-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-011-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-012-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-012-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-013-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-013-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-014-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-014-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-015-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-015-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-016-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-016-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-017-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-017-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-018-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-018-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-019-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-019-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-020-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-020-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-021-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-021-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-022-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-022-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-023-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-023-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-024-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-024-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-025-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-025-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-026-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-026-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-027-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-027-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-028-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-028-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-029-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-029-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-030-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-030-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-031-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-031-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-032-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-032-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-033-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-033-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-034-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-034-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-035-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-035-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-036-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-036-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-037-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-037-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-038-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-038-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-039-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-039-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-040-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-040-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-041-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-041-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-042-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-042-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-043-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-043-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-044-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-044-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-045-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-045-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-046-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-046-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-047-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-047-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-048-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-048-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-049-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-049-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-050-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-050-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-051-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-051-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-052-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-052-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-053-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-053-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-054-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-054-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-055-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-055-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-056-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-056-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-057-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-057-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-058-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-058-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-059-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-059-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-060-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-060-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-061-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-061-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-062-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-062-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-063-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-063-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-064-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-064-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-065-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-065-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-066-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-066-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-067-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-067-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-068-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-068-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-069-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-069-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-070-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-070-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-071-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-071-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-072-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-072-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-073-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-073-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-074-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-074-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-075-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-075-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-076-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-076-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-077-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-077-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-078-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-078-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-079-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-079-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-080-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-080-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-081-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-081-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-082-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-082-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-083-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-083-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-084-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-084-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-085-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-085-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-086-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-086-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-087-L",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-087-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-088-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-088-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-089-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-089-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-090-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-090-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-091-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-091-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-092-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-092-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-093-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-093-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-094-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-094-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-095-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-095-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-096-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-096-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-097-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-097-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-098-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.999,
+      "action": "refer_ungradable"
+    },
+    {
+      "eye_id": "P-04-098-R",
+      "p_referable": 0.001,
+      "p_ungradable": 0.001,
+      "action": "no_refer"
+    },
+    {
+      "eye_id": "P-04-099-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-099-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-100-L",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    },
+    {
+      "eye_id": "P-04-100-R",
+      "p_referable": 0.999,
+      "p_ungradable": 0.001,
+      "action": "refer_pathology"
+    }
+  ]
+}
