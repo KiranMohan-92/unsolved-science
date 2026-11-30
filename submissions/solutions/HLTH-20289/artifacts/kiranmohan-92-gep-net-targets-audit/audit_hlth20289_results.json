@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20289",
+  "benchmark_id": "HLTH-20289-B1",
+  "seed": 42,
+  "mode": "deterministic_offline_audit",
+  "catalog_audit": {
+    "problem_id": "HLTH-20289",
+    "title": "Novel Molecular Targets for the Treatment of Gastroenteropancreatic Endocrine Tumors: Answers and Unsolved Problems",
+    "source_doi": "10.3390/ijms14010030",
+    "publication_year": 2012,
+    "cited_by_count_in_card": 9,
+    "spec_audit_flag": "community_audit_needed",
+    "verifier_status": "missing_pending_stub (verifiers/pending/hlth-20289)",
+    "card_loopholes_identified": [
+      "Review-paper stub (2012 IJMS narrative review) with zero falsifiable mathematical claims, datasets, or thresholds.",
+      "Pooled PanNET vs. GI-NET bulk expression masks functional subtype targets (insulinoma GLP1R, NF-PanNET DAXX/ATRX, SSTR2 heterogeneity).",
+      "WHO Grade / Ki-67 proliferation confounding and patient-vs-lesion split leakage inflate biomarker AUROC.",
+      "2D monolayer cell-line IC50 (BON-1/QGP-1) exhibits high false-discovery rate vs. 3D organoid AUC and PRRT-resistant PFS."
+    ]
+  },
+  "simulations": {
+    "loophole_1_subtype_masking": {
+      "n_total_tumors": 300,
+      "subtype_counts": {
+        "nf_pannet": 80,
+        "insulinoma": 60,
+        "glucagonoma": 40,
+        "midgut_ginet": 120
+      },
+      "glp1r_pooled_vs_normal_auroc": 0.419,
+      "glp1r_insulinoma_stratified_auroc": 0.9996,
+      "glp1r_masking_delta_auroc": 0.5806,
+      "daxx_loss_pooled_vs_normal_auroc": 0.4177,
+      "daxx_loss_nfpannet_stratified_auroc": 0.9991,
+      "daxx_loss_masking_delta_auroc": 0.5814,
+      "sstr2_positive_rate_pooled": 0.7867,
+      "sstr2_positive_rate_midgut_ginet": 0.9833,
+      "sstr2_positive_rate_insulinoma": 0.2833
+    },
+    "loophole_2_ki67_and_split_leakage": {
+      "n_patients": 120,
+      "lesions_per_patient": 3,
+      "n_total_samples": 360,
+      "progression_prevalence": 0.3472,
+      "aurka_pooled_g1_g2_g3_auroc": 0.7413,
+      "aurka_within_who_g2_auroc": 0.5533,
+      "ki67_confounding_drop_auroc": 0.188,
+      "sample_split_leaky_auroc": 0.7182,
+      "patient_grouped_cv_auroc": 0.7174,
+      "patient_level_nonclonal_auroc": 0.6181,
+      "split_leakage_inflation_vs_nonclonal": 0.1001,
+      "sample_split_leaky_ece": 0.1354,
+      "patient_grouped_cv_ece": 0.137
+    },
+    "loophole_3_2d_ic50_vs_3d_organoid": {
+      "n_preclinical_models": 80,
+      "pfs_responder_rate": 0.2625,
+      "spearman_rho_2d_ic50_vs_pfs": 0.0879,
+      "spearman_rho_3d_organoid_vs_pfs": 0.876,
+      "auroc_2d_monolayer": 0.544,
+      "auroc_3d_organoid": 0.8951,
+      "pr_auc_2d_monolayer": 0.3841,
+      "pr_auc_3d_organoid": 0.834,
+      "top_quartile_hit_fdr_2d": 0.7,
+      "top_quartile_hit_fdr_3d": 0.25
+    }
+  }
+}

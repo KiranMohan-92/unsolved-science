@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20289",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit: HLTH-20289 wraps a 2012 IJMS narrative review (doi:10.3390/ijms14010030) in generic docker_benchmark boilerplate with a missing verifier (verifiers/pending/hlth-20289); seeded simulation (seed=42) exposes GEP-NET subtype masking (GLP1R/DAXX delta AUROC +0.58), Ki-67 grade confounding (-0.188 AUROC in WHO G2), and 2D IC50 vs 3D organoid mismatch (FDR 0.70 vs 0.25), formalizing HLTH-20289-B1.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-gep-net-targets-audit/audit_hlth20289.py",
+  "spec_issue": {
+    "loophole": "HLTH-20289 points to a 2012 narrative review ('Novel Molecular Targets for the Treatment of Gastroenteropancreatic Endocrine Tumors: Answers and Unsolved Problems', IJMS 2012, doi:10.3390/ijms14010030, 9 citations) with a pending verifier stub (verifiers/pending/hlth-20289) and no named dataset, subtype stratification, or quantitative threshold. Deterministic simulation (seed=42) proves four loopholes: (1) Pooled PanNET/GI-NET bulk expression masks subtype targets (GLP1R pooled AUROC 0.4190 vs insulinoma-stratified 0.9996; DAXX/ATRX pooled 0.4177 vs NF-PanNET 0.9991; SSTR2 positivity 78.7% pooled vs 28.3% insulinoma). (2) Ki-67/WHO grade confounding inflates proliferation-linked targets (AURKA pooled G1-G3 AUROC 0.7413 drops to 0.5533 within WHO G2 alone). (3) Patient-clonal lesion correlation inflates biomarker AUROC by +0.1001 (0.7182 vs 0.6181 non-clonal patient-level). (4) 2D monolayer IC50 fails to predict clinical PFS response (Spearman rho 0.0879, AUROC 0.5440, top-quartile FDR 0.70) compared to 3D organoid AUC (rho 0.8760, AUROC 0.8951, FDR 0.25).",
+    "proposed_fix": "Replace the 2012 review stub with loophole-free benchmark HLTH-20289-B1 across two tracks: (1) Track A (Subtype-Stratified & Grade-Controlled Biomarker/Target Discovery): Evaluate on public multi-center GEP-NET cohorts (e.g., ICGC PAEN-AU/IT PanNET WGS/RNA-seq, Scarpa et al. Nature 2017, Alvarez et al. Nature Genetics 2018 GI-NETs, AACR Project GENIE) using strict patient-grouped cross-validation and external cohort holdout, stratified by WHO 2022 grade (G1/G2/G3 NET vs NEC) and primary/functional subtype (NF-PanNET, insulinoma, glucagonoma, midgut GI-NET). Require AUROC >= 0.80 within WHO G2 and >= +0.08 over Ki-67 + Chromogranin A + SSTR2 IHC baseline, with ECE <= 0.06. (2) Track B (3D Organoid / PRRT-Resistance Therapeutic Screening): Require 3D patient-derived tumoroid/organoid AUC (not 2D BON-1/QGP-1 monolayer IC50) and progression-free survival / RECIST 1.1 response endpoints for mTOR (everolimus), VEGFR/TKI (sunitinib/cabozantinib), and 177Lu-DOTATATE PRRT resistance, with Spearman rho >= 0.65 against clinical PFS and top-quartile hit FDR <= 0.30."
+  },
+  "references": [
+    "https://doi.org/10.3390/ijms14010030"
+  ],
+  "payload": {
+    "benchmark_id": "HLTH-20289-B1",
+    "audit_status": "redefined_from_narrative_review_stub",
+    "simulation_results_artifact": "artifacts/kiranmohan-92-gep-net-targets-audit/audit_hlth20289_results.json",
+    "seed": 42,
+    "baseline_findings": {
+      "source_doi": "10.3390/ijms14010030",
+      "source_journal": "International Journal of Molecular Sciences",
+      "publication_year": 2012,
+      "source_citations_in_card": 9,
+      "verifier_status": "verifiers/pending/hlth-20289",
+      "glp1r_pooled_vs_normal_auroc": 0.419,
+      "glp1r_insulinoma_stratified_auroc": 0.9996,
+      "glp1r_masking_delta_auroc": 0.5806,
+      "daxx_loss_pooled_vs_normal_auroc": 0.4177,
+      "daxx_loss_nfpannet_stratified_auroc": 0.9991,
+      "daxx_loss_masking_delta_auroc": 0.5814,
+      "sstr2_positive_rate_pooled": 0.7867,
+      "sstr2_positive_rate_midgut_ginet": 0.9833,
+      "sstr2_positive_rate_insulinoma": 0.2833,
+      "aurka_pooled_g1_g2_g3_auroc": 0.7413,
+      "aurka_within_who_g2_auroc": 0.5533,
+      "ki67_confounding_drop_auroc": 0.188,
+      "sample_split_leaky_auroc": 0.7182,
+      "patient_level_nonclonal_auroc": 0.6181,
+      "split_leakage_inflation_vs_nonclonal": 0.1001,
+      "spearman_rho_2d_ic50_vs_pfs": 0.0879,
+      "spearman_rho_3d_organoid_vs_pfs": 0.876,
+      "auroc_2d_monolayer": 0.544,
+      "auroc_3d_organoid": 0.8951,
+      "top_quartile_hit_fdr_2d": 0.7,
+      "top_quartile_hit_fdr_3d": 0.25
+    },
+    "proposed_tracks": {
+      "track_a_subtype_and_grade_stratified_biomarkers": {
+        "public_datasets": [
+          "ICGC PAEN-AU / PAEN-IT PanNET WGS and RNA-seq cohorts",
+          "Alvarez et al. GI-NET / midgut NET multi-omic cohorts",
+          "AACR Project GENIE GEP-NET targeted sequencing + clinical cohorts"
+        ],
+        "anti_leakage_rules": "Strict patient-grouped cross-validation and external multi-center holdout; no shared primary/metastatic lesions across train/test; no post-progression treatment proxies.",
+        "named_baselines": "WHO 2022 Ki-67 index + Chromogranin A + SSTR2 IHC clinical baseline.",
+        "thresholds": "AUROC >= 0.80 within WHO G2 (Ki-67 3-20%) alone, >= +0.08 AUROC over clinical baseline, ECE <= 0.06, and subtype-stratified evaluation across NF-PanNET, insulinoma, glucagonoma, and midgut GI-NET."
+      },
+      "track_b_3d_organoid_and_prrt_resistance_screening": {
+        "assay_requirement": "3D patient-derived tumoroid/organoid dose-response AUC + clinical PFS / RECIST 1.1 endpoints across everolimus (mTOR), sunitinib/cabozantinib (VEGFR/TKI), and 177Lu-DOTATATE PRRT-resistant models.",
+        "thresholds": "Spearman rho >= 0.65 against clinical PFS benefit, AUROC >= 0.85, and top-quartile hit false-discovery rate (FDR) <= 0.30."
+      }
+    },
+    "explicit_non_passes": [
+      "Pooled PanNET + GI-NET bulk differential expression without functional subtype stratification.",
+      "Unstratified G1+G2+G3 survival/progression models that fail to beat Ki-67 within WHO G2.",
+      "Sample-level random splits when multiple metastatic/primary lesions per patient are present.",
+      "2D monolayer cell-line IC50 (e.g. BON-1, QGP-1) used as a standalone therapeutic efficacy endpoint."
+    ]
+  }
+}
