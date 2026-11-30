@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0004",
+  "contribution_type": "dead_end",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "approach": "Zero-leakage sequence-only RNA folding pipeline (MFE-PK-DGeom, seed=42, self-ranked top-1 across K=3 seeds=42..44) combining Turner 2004/Xia 1998 MFE dynamic programming, iterative H-type pseudoknot stem extraction, 3-bead (P, C4', C1') shortest-path metric distance geometry + classical MDS, right-handed 11-fold A-RNA stem chiral snapping, 0-nt coaxial junction continuation, 2-phase analytical-gradient Adam refinement, and Parkinson/Gelbin heavy-atom reconstruction with zero-clash relief. Evaluated against RandomWalk-SAW, AForm-Helix, and non-blind Oracle2D-DGeom across 31 RCSB RNA structures (19 canonical + 12 post-2024 holdout; 21 clusters <=62.86% identity).",
+  "reason": "While MFE-PK-DGeom produces zero severe clashes (<1.5 A) and zero broken backbone bonds and beats both RandomWalk-SAW (25.38 A heavy-atom RMSD, 0.153 C4'-lDDT) and AForm-Helix (57.80 A, 0.182 C4'-lDDT), it fails every BIO-0004-B1 accuracy gate across four coupled biophysical barriers: (1) Global and holdout tertiary accuracy failure: across all 31 RNAs, median heavy-atom RMSD is 17.15 A (C4' 17.97 A, C4'-lDDT 0.216, heavy-atom lDDT 0.305, TM-score 0.129, distance-map r=0.621, INF_wc 0.783, INF_all 0.623 vs <2.0 A / >0.85 / >=0.80 gates); across 21 non-redundant clusters (<62.86% pairwise identity), median heavy-atom RMSD is 13.72 A (C4'-lDDT 0.246, INF_all 0.654); across 6 post-2024 temporal holdout clusters (2024-2026), 11.97 A (C4'-lDDT 0.271, INF_all 0.704); and on >100 nt RNAs (n=4), 25.20 A. (2) Intrinsic canonical-2D geometric degeneracy barrier: even in a non-blind diagnostic ablation given exact native canonical WC+PK base pairs (Oracle2D-DGeom_nonblind, INF_wc=1.000, PK_F1=1.000), stems converge locally (~1.2 A) yet global median heavy-atom RMSD stalls at 12.52 A across 31 RNAs (12.15 A on 21 clusters, 14.58 A on 21 pseudoknots, 12.03 A on 6 post-2024 clusters; C4'-lDDT 0.263-0.276) because canonical 2D distance geometry leaves multi-way junction Euler angles and non-canonical tertiary pairs (4-29 NWC pairs/target, INF_nwc=0.0, e.g. G-quadruplex aptamer 8U5J 12.15 A) unconstrained. (3) Pseudoknot and modified-nucleotide sensitivity: single-sequence MFE+PK attains only mean PK_F1=0.175 on 21 pseudoknots (0.283 on 21 clusters) and degrades on polymer-modified RNAs (n=16 with GTP/GDP/CCC: 17.18 A, INF_wc 0.616, PK_F1 0.069 vs 12.15 A, INF_wc 0.853, PK_F1 0.316 on 15 standard-only RNAs). (4) Ligand, Mg2+, and riboswitch switching blindness: cognate ligand-pocket heavy-atom RMSD is 12.02 A (9.73 A Oracle2D vs <2.0 A gate), Mg2+-coordinated targets (n=22) average 15.11 A global / 15.13 A pocket RMSD without divalent-ion restraints, and sequence-only modeling yields 50.0% (1/2) apo-vs-holo discrimination on SAM-I 2GIS vs 3IQP (26.00 vs 26.05 A) and 0.000 A shift on THF 3SUH vs 3SUX. Note: no anti-VEGF retinal aptamer is present in the 31-entry manifest (5 other aptamers evaluated: 1RAW, 1FMN, 8HZE, 9HRF, 8U5J, median 11.55 A).",
+  "category": "model_mismatch",
+  "summary": "Zero-leakage sequence-only MFE+PK 3-bead distance geometry (MFE-PK-DGeom, 0 clashes, 0 broken bonds) beats RandomWalk-SAW and AForm-Helix across 31 RCSB RNAs (21 clusters, 6 post-2024 holdout clusters), yet fails BIO-0004-B1 (17.15 A median heavy-atom RMSD on all-31, 13.72 A on 21 clusters, 11.97 A on post-2024 clusters; C4'-lDDT 0.216-0.271; INF_all 0.623-0.704; 50% apo/holo discrimination), while even exact canonical-2D Oracle2D-DGeom stalls at 12.15 A due to missing junction Euler angles, non-canonical pairs, Mg2+ ions, and ligands.",
+  "date": "2026-11-30",
+  "reference_url": "https://www.rcsb.org/",
+  "references": [
+    "https://www.rcsb.org/",
+    "https://www.rnapuzzles.org/",
+    "https://doi.org/10.1073/pnas.95.4.1460",
+    "https://doi.org/10.1016/j.jmb.2004.03.014",
+    "https://doi.org/10.1093/nar/gkp228",
+    "https://files.rcsb.org/download/2GIS.cif",
+    "https://files.rcsb.org/download/9E5O.cif",
+    "https://files.rcsb.org/download/22MZ.cif"
+  ]
+}

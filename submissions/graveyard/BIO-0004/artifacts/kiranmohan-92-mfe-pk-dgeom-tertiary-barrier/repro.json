@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0004",
+  "title": "Dead-end evaluation of sequence-only MFE+PK 3-bead distance geometry vs baselines across 31 RCSB RNA structures",
+  "entrypoint": {
+    "script": "reproduce_bio0004_dead_end.py",
+    "command": "python reproduce_bio0004_dead_end.py",
+    "expected_runtime_minutes": 4.0
+  },
+  "environment": {
+    "python": "3.12",
+    "requirements": "requirements.txt",
+    "hardware": "16-core x86_64 CPU (single-process NumPy, no GPU required)"
+  },
+  "random_seed": 42,
+  "deterministic_notes": "All random walks and MDS/Adam multi-start trajectories (seeds 42..44, self-ranked top-1 by physical energy) use numpy.random.default_rng with fixed integer seeds derived from seed 42.",
+  "datasets": [
+    {
+      "name": "RCSB PDB 2GIS (canonical_rna)",
+      "url": "https://files.rcsb.org/download/2GIS.cif",
+      "sha256": "6abfaa32bf189a174454b1994514511216bba786b809728e05c51af3944a9ccd",
+      "version": "2006-07-04",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 3IQP (canonical_rna)",
+      "url": "https://files.rcsb.org/download/3IQP.cif",
+      "sha256": "022e9d7e1e9862e4ca8077a4d81361f36ec87bb82141c100aa03b161583c57f8",
+      "version": "2010-08-04",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 2GDI (canonical_rna)",
+      "url": "https://files.rcsb.org/download/2GDI.cif",
+      "sha256": "6bb6454ce216b0343097d5fdda0ed006a03ce9bd5aa03ee820530ec7f05ff85c",
+      "version": "2006-07-04",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1Y27 (canonical_rna)",
+      "url": "https://files.rcsb.org/download/1Y27.cif",
+      "sha256": "07de7c51191f604f007b7d7518dcea001d6025c38740eaa27cb93ed3b837ff71",
+      "version": "2004-12-28",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 4FE5 (canonical_rna)",
+      "url": "https://files.rcsb.org/download/4FE5.cif",
+      "sha256": "22ab1a9b9178f77a916657caf89df7353eafe35e0ff2ea0037511b261b876834",
+      "version": "2012-06-27",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 3IRW (canonical_rna)",
+      "url": "https://files.rcsb.org/download/3IRW.cif",
+      "sha256": "2e1f94b58de5a000ec0e707ebb60e6a96a349a07ebc5bdec550b4389caafb66b",
+      "version": "2009-11-10",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 4ENC (canonical_rna)",
+      "url": "https://files.rcsb.org/download/4ENC.cif",
+      "sha256": "c8aa4a649e5f8330c047727dd21cfca116e954fa80abb0e07410bf24406bbc19",
+      "version": "2012-05-09",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1L2X (canonical_rna)",
+      "url": "https://files.rcsb.org/download/1L2X.cif",
+      "sha256": "6c474107e433b8469fd8aa5e3ea999c45215050a18b4286a3961adaee8651efe",
+      "version": "2002-03-22",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 2A43 (canonical_rna)",
+      "url": "https://files.rcsb.org/download/2A43.cif",
+      "sha256": "cf3e77c6f4fd68ba191bb7cc0ddfb9d55284071bb3dab4eda799573434cfd670",
+      "version": "2005-09-27",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 5TPY (canonical_rna)",
+      "url": "https://files.rcsb.org/download/5TPY.cif",
+      "sha256": "df4132cac2d20eb4114d6a5942a04ba10e4acad766d4b2363a3622db6d31eb1b",
+      "version": "2016-12-14",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1KXK (canonical_rna)",
+      "url": "https://files.rcsb.org/download/1KXK.cif",
+      "sha256": "3d83162e740f1f997c20cfd65118209fe61cf5c925491ef8f5c28b4046992c7a",
+      "version": "2002-03-22",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 2OIU (canonical_rna)",
+      "url": "https://files.rcsb.org/download/2OIU.cif",
+      "sha256": "aa73b4f0ed1334878fc1358f684c61f8fd373ac95cbf8f5a90fe283391debf2a",
+      "version": "2007-03-13",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 3DIG (canonical_rna)",
+      "url": "https://files.rcsb.org/download/3DIG.cif",
+      "sha256": "dcf3b098e619153509cc94d0bedefe87eca92e421ee42dfe1a7d30ce679969b0",
+      "version": "2008-09-16",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 4GXY (canonical_rna)",
+      "url": "https://files.rcsb.org/download/4GXY.cif",
+      "sha256": "cf082ea916b9e858838403cb6193ac917cdcf9f2e416776da6b1dceb5c15876a",
+      "version": "2012-10-17",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 3SUH (canonical_rna)",
+      "url": "https://files.rcsb.org/download/3SUH.cif",
+      "sha256": "9704ef845deca6aabb333c6a1850d684e7e33b8519a78f0c4ca8ae55f9f44019",
+      "version": "2011-09-14",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 3SUX (canonical_rna)",
+      "url": "https://files.rcsb.org/download/3SUX.cif",
+      "sha256": "b28e78757819fb515085b985365bb5e86a32d2e87bb91372292a2d65b8f1c3fe",
+      "version": "2011-09-14",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1F27 (canonical_rna)",
+      "url": "https://files.rcsb.org/download/1F27.cif",
+      "sha256": "45c728cabcaa5da41aaad4ffc19ab6a7db373392ace99d75d286729c4b4c4c68",
+      "version": "2000-06-12",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1RAW (canonical_rna)",
+      "url": "https://files.rcsb.org/download/1RAW.cif",
+      "sha256": "d929c6ef2d36f5cf518ec1b028e8dea651d369ddfd8ea91b18feb5ef76739d95",
+      "version": "1997-01-27",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1FMN (canonical_rna)",
+      "url": "https://files.rcsb.org/download/1FMN.cif",
+      "sha256": "7c7e7d358b3352f666d08242484336da5ff83737ed19f1fb3dc3be07927ccd68",
+      "version": "1996-07-11",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 9E5O (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/9E5O.cif",
+      "sha256": "92d79a41d5ba28c804730f0366295e4bbaa5d9d77728954d34d78f84dd496e94",
+      "version": "2025-09-24",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 9E5Q (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/9E5Q.cif",
+      "sha256": "20a37bc470f81a35c490bc87f4161ac72dd98cb0ba315e2d90ea42310403868d",
+      "version": "2025-09-24",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 9E5M (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/9E5M.cif",
+      "sha256": "fa1bf87aa3ca2f53c5f06334437b6c37533db57c021b7bde7a092925fe489509",
+      "version": "2025-09-24",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 9E5I (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/9E5I.cif",
+      "sha256": "a066374266ce51c2e227090007b3f71eb4701562ec47c882dc594d6f3751edd3",
+      "version": "2025-09-24",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 9E5L (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/9E5L.cif",
+      "sha256": "8db3e84e54c99112e129fb604f8a143742d3d1484c46e442fcb22346f14bfa5a",
+      "version": "2025-09-24",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 8HZE (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/8HZE.cif",
+      "sha256": "7824621576a5c9ab95b9d61b427d24fc3908f4097cc09d6fa4dc7da16c506d19",
+      "version": "2024-06-19",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 9HRF (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/9HRF.cif",
+      "sha256": "4730d1e84d78a969db5b4fbb23233e4b0c4ed585c27d2aed20687ffd79f3aad3",
+      "version": "2026-01-14",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 22MZ (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/22MZ.cif",
+      "sha256": "a672ae739cf7d7d457d0990227b1fb610815336ff9b2b81dbd47941f0efcdf22",
+      "version": "2026-10-21",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 8U5J (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/8U5J.cif",
+      "sha256": "1516b915fd6bf3e6a1e9148411cc1e4e465374cd14aa624cd07578419a3d0a5d",
+      "version": "2024-03-27",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 8XZN (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/8XZN.cif",
+      "sha256": "a2ef1248d04759e9318c7b6cbb2ec4b27f21e8c80f2fb4fc5275316a40ad93f8",
+      "version": "2024-07-24",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 8XZQ (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/8XZQ.cif",
+      "sha256": "a654defd74f0fc147c99363c72a18c36471766596f51d3315dd552a497fc716a",
+      "version": "2024-07-24",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 8XZR (post2024_rna_holdout)",
+      "url": "https://files.rcsb.org/download/8XZR.cif",
+      "sha256": "fd2a47573e15b28097b5018036c700de477c482e2b9c7193b7f0f8ff0e872d3a",
+      "version": "2024-07-24",
+      "license": "CC0-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "benchmark_sequences.fasta",
+      "sha256": "5836f2f62ff9df6689babcf28cb86247748858d5fec193f4e2fbe164fe2b6afd"
+    },
+    {
+      "path": "predicted_2gis_mfe_pk_dgeom.pdb",
+      "sha256": "9377f98b5e4bd3725e399e8187e6e05a79ce54ff5784264bc680359670259c56"
+    },
+    {
+      "path": "predicted_4enc_mfe_pk_dgeom.pdb",
+      "sha256": "3f73ddb5e87e1a1ff56f706485ded201a9411626173358e9e7b599f453b359da"
+    },
+    {
+      "path": "predicted_8u5j_mfe_pk_dgeom.pdb",
+      "sha256": "8c3d23e83778cebd00b5efb2781ee3ed2f55663fb58ce21928797e851935e4ed"
+    },
+    {
+      "path": "predicted_9e5o_mfe_pk_dgeom.pdb",
+      "sha256": "6f6f3da8bec5ac0bef0b64adcaf27067960f83d16ab93c3207f5d7370a1c44bb"
+    },
+    {
+      "path": "reproduce_bio0004_dead_end.py",
+      "sha256": "f1b60c1e4279680e5f8868a05bf80ff18d7aa75108e47a0976576a166ea90dfe"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ecc38b5a8227bf3683c33655a12e6b4cd4342b86748e3ddce8e518578e01ed1c"
+    },
+    {
+      "path": "results.json",
+      "sha256": "c3072e803dc200f027798687926e8809c683901cab3cfc4384862f3fb0f98fdc"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "all31_mfe_pk_dgeom_median_heavy_rmsd_A",
+      "value": 17.151,
+      "tolerance": 0.15,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "all31_mfe_pk_dgeom_median_lddt_c4p",
+      "value": 0.2158,
+      "tolerance": 0.01,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "all31_mfe_pk_dgeom_median_lddt_heavy",
+      "value": 0.3045,
+      "tolerance": 0.01,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "all31_mfe_pk_dgeom_median_inf_wc",
+      "value": 0.7833,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "all31_mfe_pk_dgeom_median_inf_all",
+      "value": 0.6228,
+      "tolerance": 0.005,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "nr21_mfe_pk_dgeom_median_heavy_rmsd_A",
+      "value": 13.721,
+      "tolerance": 0.15,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "nr21_oracle2d_dgeom_median_heavy_rmsd_A",
+      "value": 12.146,
+      "tolerance": 0.15,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "post2024_6clusters_mfe_pk_dgeom_median_heavy_rmsd_A",
+      "value": 11.966,
+      "tolerance": 0.15,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "all31_mfe_pk_dgeom_median_pocket_heavy_rmsd_A",
+      "value": 12.016,
+      "tolerance": 0.15,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "sam_i_apo_holo_discrimination_pct",
+      "value": 50.0,
+      "tolerance": 0.1,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "all31_mfe_pk_dgeom_total_severe_clashes_lt_1_5A",
+      "value": 0,
+      "tolerance": 0.0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "all31_mfe_pk_dgeom_total_broken_backbone_bonds",
+      "value": 0,
+      "tolerance": 0.0,
+      "output_file": "results.json"
+    },
+    {
+      "metric": "max_pairwise_identity_among_21_cluster_reps_pct",
+      "value": 62.86,
+      "tolerance": 0.01,
+      "output_file": "results.json"
+    }
+  ]
+}
