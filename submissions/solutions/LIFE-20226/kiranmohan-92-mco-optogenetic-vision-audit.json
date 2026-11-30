@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20226",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "summary": "Spec audit of LIFE-20226 (MCO optogenetic vision restoration): formalizes three quantitative clinical/biophysical loopholes (photopic-vs-mesopic mobility dissociation, sham/learning inflation, and INL degeneration confounding) and defines loophole-free benchmark LIFE-20226-B1.",
+  "date": "2026-11-30",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "proof_file": "artifacts/kiranmohan-92-mco-optogenetic-vision-audit/audit_life20226.py",
+  "spec_issue": {
+    "loophole": "Catalog card LIFE-20226 is a 2025 Molecular Therapy response stub (verifiers/pending/life-20226) lacking falsifiable endpoints, datasets, or thresholds. Unconstrained MCO-010 claims allow (1) high-luminance high-contrast single-optotype BCVA gains (>=0.30 logMAR) that fail under mesopic/low-contrast MLMT mobility (78.46% dissociation in simulation), (2) unadjusted baseline-referenced responder inflation from learning/test-retest noise (18.60% sham false-positive rate), and (3) unstratified pooling across heterogeneous inner-retinal/bipolar-cell degeneration (0.2437 logMAR gap between preserved vs. remodeled INL).",
+    "proposed_fix": "Replace open-ended statement with benchmark LIFE-20226-B1 requiring masked sham-controlled comparisons, dual-luminance BCVA + mesopic MLMT/low-contrast functional endpoints, test-retest repeatability floors, and pre-specified OCT INL/bipolar-cell integrity stratification."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.ymthe.2025.04.018"
+  ],
+  "payload": {
+    "benchmark_id": "LIFE-20226-B1",
+    "catalog_audit_findings": {
+      "is_response_or_letter_stub": true,
+      "verifier_exists_in_repo": false,
+      "statement_has_quantitative_threshold": false,
+      "source_doi": "https://doi.org/10.1016/j.ymthe.2025.04.018"
+    },
+    "simulation_proof": {
+      "script": "artifacts/kiranmohan-92-mco-optogenetic-vision-audit/audit_life20226.py",
+      "results_file": "artifacts/kiranmohan-92-mco-optogenetic-vision-audit/audit_life20226_results.json",
+      "seed": 42,
+      "n_per_arm": 1000,
+      "key_metrics": {
+        "mco_photopic_responder_rate": 0.534,
+        "photopic_responder_failing_mesopic_mlmt_rate": 0.7846,
+        "sham_unadjusted_030_responder_rate": 0.186,
+        "strict_composite_responder_rate_mco": 0.077,
+        "strict_composite_responder_rate_sham": 0.025,
+        "preserved_inl_net_photopic_gain_logmar": 0.3146,
+        "remodeled_inl_net_photopic_gain_logmar": 0.0708,
+        "preserved_vs_remodeled_gap_logmar": 0.2437
+      }
+    },
+    "benchmark_spec": {
+      "public_datasets_and_registries": [
+        "ClinicalTrials.gov MCO-010 RP & Stargardt interventional trials (RESTORE NCT04945772, STARLIGHT NCT05417126) and sham-controlled optogenetic ophthalmology datasets",
+        "Standardized Multi-Luminance Mobility Test (MLMT) & Freiburg Visual Acuity Test (FrACT) ultra-low-vision test-retest reference cohorts",
+        "Retinal OCT Inner Nuclear Layer (INL) segmentation & Electrically Evoked Phosphene Threshold (EEPT) stratification registries"
+      ],
+      "anti_leakage_and_masking_rules": [
+        "Patient-level and eye-level split isolation: treated vs. fellow-eye or sham-arm assessments must be evaluated by masked graders without access to treatment assignment or prior visit scores",
+        "Duplicate baseline repeatability floor: require >= 2 independent baseline FrACT/ETDRS and MLMT sessions separated by >= 7 days to bound test-retest variance and regression to the mean",
+        "Pre-specified OCT INL / bipolar-cell integrity stratification prior to unblinding; post-hoc subgroup carving is disallowed"
+      ],
+      "named_baselines": [
+        "Masked intravitreal sham-injection control arm with matched eccentric-fixation training",
+        "Unadjusted baseline-referenced photopic >= 0.30 logMAR responder rule (negative control for inflation)"
+      ],
+      "quantitative_pass_thresholds": {
+        "sham_subtracted_photopic_bcva_gain_logmar_min": 0.30,
+        "sham_subtracted_mesopic_bcva_gain_logmar_min": 0.20,
+        "mesopic_mlmt_pass_rate_delta_over_sham_min": 0.25,
+        "two_sided_alpha_max": 0.05,
+        "inl_preserved_vs_remodeled_interaction_reported": true
+      },
+      "explicit_non_passes": [
+        "High-luminance (>= 100 cd/m^2) 100%-contrast single-optotype BCVA gains that fail to transfer to mesopic (<= 10 cd/m^2) low-contrast mobility/MLMT tasks",
+        "Open-label or single-visit baseline-referenced >= 0.30 logMAR responder rates without masked sham subtraction and test-retest repeatability bounds",
+        "Pooled cohort efficacy claims that omit OCT INL / ON-bipolar-cell integrity stratification and adverse-event/inflammation accounting"
+      ]
+    }
+  }
+}

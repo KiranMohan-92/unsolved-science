@@ -1,0 +1,45 @@
+{
+  "problem_id": "LIFE-20226",
+  "source_doi": "https://doi.org/10.1016/j.ymthe.2025.04.018",
+  "catalog_audit": {
+    "problem_id": "LIFE-20226",
+    "title": "Response: Promise and open questions of optogenetic vision restoration by MCO",
+    "is_response_or_letter_stub": true,
+    "publication_year": 2025,
+    "cited_by_count": 2,
+    "spec_audit_flag": "community_audit_needed",
+    "tier": "tier3_hybrid_lab",
+    "adapter": "protocol_peer_review",
+    "verifier_repo": "verifiers/pending/life-20226",
+    "verifier_exists_in_repo": false,
+    "source_url": "https://doi.org/10.1016/j.ymthe.2025.04.018",
+    "statement_has_quantitative_threshold": false,
+    "statement_length_chars": 183
+  },
+  "simulation_results": {
+    "seed": 42,
+    "n_per_arm": 1000,
+    "loophole_1_luminance_contrast_dissociation": {
+      "mco_photopic_mean_gain_logmar": 0.3183,
+      "mco_mesopic_mean_gain_logmar": 0.1045,
+      "mco_photopic_responder_rate": 0.534,
+      "mco_mlmt_mesopic_pass_rate": 0.187,
+      "sham_mlmt_mesopic_pass_rate": 0.188,
+      "photopic_responder_failing_mesopic_mlmt_rate": 0.7846
+    },
+    "loophole_2_sham_learning_inflation": {
+      "sham_photopic_mean_gain_logmar": 0.1091,
+      "sham_unadjusted_030_responder_rate": 0.186,
+      "net_sham_subtracted_photopic_gain_logmar": 0.2092,
+      "net_sham_subtracted_mesopic_gain_logmar": 0.0581,
+      "strict_composite_responder_rate_mco": 0.077,
+      "strict_composite_responder_rate_sham": 0.025
+    },
+    "loophole_3_inl_degeneration_confounding": {
+      "preserved_inl_net_photopic_gain_logmar": 0.3146,
+      "remodeled_inl_net_photopic_gain_logmar": 0.0708,
+      "pooled_vs_preserved_attenuation_ratio": 0.6651,
+      "preserved_vs_remodeled_gap_logmar": 0.2437
+    }
+  }
+}
