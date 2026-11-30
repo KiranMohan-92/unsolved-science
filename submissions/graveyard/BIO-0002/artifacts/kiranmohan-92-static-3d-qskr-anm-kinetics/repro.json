@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0002",
+  "title": "Dead-end proof: Static 3D holo-pocket physics, 2D QSKR, and linear apo ANM-LRT fail BIO-0002-B1 under <30% seq-id and scaffold-disjoint evaluation",
+  "entrypoint": {
+    "script": "bio0002_kinetics_benchmark.py",
+    "command": "python bio0002_kinetics_benchmark.py --out bio0002_dead_end_results.json",
+    "expected_runtime_minutes": 1.0
+  },
+  "environment": {
+    "python": "3.12.11",
+    "requirements": "requirements.txt",
+    "hardware": "CPU-only (16-core x86_64)"
+  },
+  "random_seed": 42,
+  "deterministic_notes": "Fixed SEED=42 for numpy RNG, deterministic local PairwiseAligner clustering (<30% identity), deterministic closed-form Ridge/RBF-KRR/GBDT, and SHA-256-pinned curated benchmark data.",
+  "datasets": [
+    {
+      "name": "KineticsBeyondPose dataset.csv (PDBbind-koff-2020 derived)",
+      "url": "https://raw.githubusercontent.com/m3b-lab/KineticsBeyondPose/main/dataset.csv",
+      "sha256": "a28d427d5bb8a79fe1befbfa14711c4408aace9012e057566002b6481f9dd059",
+      "version": "main-2026-11-30",
+      "license": "Academic Open Data"
+    },
+    {
+      "name": "Koff_Q_GCN koff_data_cleaned2.csv",
+      "url": "https://raw.githubusercontent.com/asalamatov/Koff_Q_GCN/main/koff_data_cleaned2.csv",
+      "sha256": "3309369df6ffd6f8a12c94cc426c4f60fdde8199e7c907ed917761075d99aa73",
+      "version": "main-2026-11-30",
+      "license": "GPL-3.0"
+    },
+    {
+      "name": "KBbox HSP90 SPR dataset",
+      "url": "https://kbbox.h-its.org/media/documents/2020/03/16/HSP90-kbbox-02-03-2020.xlsx",
+      "sha256": "e908f8139e58142cdf952382f52dd6238bf71d29f8194c2fa9c1d70156c11c64",
+      "version": "2020-03-16",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "name": "RCSB PDB 1YES (HSP90-alpha apo)",
+      "url": "https://files.rcsb.org/download/1YES.cif",
+      "sha256": "62714683d1d1895a10e7f1e8a832c0187e3aade8a778b25350d5d7440f7c8868",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 2VCJ (HSP90-alpha holo)",
+      "url": "https://files.rcsb.org/download/2VCJ.cif",
+      "sha256": "dbe0d950bc9375a73c27406e87316a419c8cd736a0fda1398e10e6e1b3d772a7",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1VR2 (VEGFR2 apo)",
+      "url": "https://files.rcsb.org/download/1VR2.cif",
+      "sha256": "792ed763a298ff1d7ef6c94c77e2fd3a6f33f2e313b6e023fa17111d685050f8",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 3WZE (VEGFR2 holo)",
+      "url": "https://files.rcsb.org/download/3WZE.cif",
+      "sha256": "2018f89535b63812eae114a6cc8f0d0211dc789c4c41f72d6d530af49a874ccd",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 2HNP (PTP1B apo)",
+      "url": "https://files.rcsb.org/download/2HNP.cif",
+      "sha256": "7a3e64321922413e48db97c00b6d5b9098d11f79f5854f3d1ac570d18c03759b",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "RCSB PDB 1T49 (PTP1B holo)",
+      "url": "https://files.rcsb.org/download/1T49.cif",
+      "sha256": "061d2e01bb1a1e20fcf7d80b58be64e5e3cfe3eddd7d489c8123315cce427849",
+      "version": "mmCIF",
+      "license": "CC0-1.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "bio0002_curated_benchmark_data.json",
+      "sha256": "3731eb42959149bfc91c0d939638c18c10c04c36c258c3cc13be03e7270dcc7c"
+    },
+    {
+      "path": "bio0002_dead_end_results.json",
+      "sha256": "1d4edab9d6f4d65138abfe8d2f3b11f9ba5a9a1d2b189d9dc0a2137870e3db80"
+    },
+    {
+      "path": "bio0002_kinetics_benchmark.py",
+      "sha256": "4f85a205553cc980433da1fe32e52feb519eb7f2a85f06ca2670a56c7dabc59a"
+    },
+    {
+      "path": "diabetes_retinal_kinetics_ligands.smi",
+      "sha256": "5e06dee7c9940c5334d2d35fc98b4c4de6f7b418885fb6c02f792a5378ee7933"
+    },
+    {
+      "path": "hsp90_1yes_apo.pdb",
+      "sha256": "9ffed634089e63178a741f964f6c0a239aa2a2b99d6daa184ea1664f5be56cdf"
+    },
+    {
+      "path": "hsp90_2vcj_holo.pdb",
+      "sha256": "6d1e91ca04a9e3c761a9d3773551fc70f2b11a3d47ac8bef70623be634f51736"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "25b744dde6ebc8c4438753d39be09330b9fc6da4a0901a7f53772ddee5aa7726"
+    },
+    {
+      "path": "vegfr2_1vr2_apo.pdb",
+      "sha256": "d91d2a31f733279a84beb55ec45ece0d33e06e0058f05f9bb3006a5284898a2d"
+    },
+    {
+      "path": "vegfr2_3wze_holo.pdb",
+      "sha256": "9c30f9556fd184861ef7b5e63ed592c869213d380aa6c5b5087b06ed7827edbc"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "kbp_leaky_random_log10_koff_rmse",
+      "value": 0.9333,
+      "tolerance": 0.001,
+      "output_file": "bio0002_dead_end_results.json"
+    },
+    {
+      "metric": "kbp_strict_lt30_scaf_log10_koff_rmse",
+      "value": 1.2779,
+      "tolerance": 0.001,
+      "output_file": "bio0002_dead_end_results.json"
+    },
+    {
+      "metric": "kbp_strict_lt30_scaf_log10_koff_spearman_rho",
+      "value": 0.2402,
+      "tolerance": 0.001,
+      "output_file": "bio0002_dead_end_results.json"
+    },
+    {
+      "metric": "kbp_3d_pdb_strict_log10_koff_rmse",
+      "value": 1.2942,
+      "tolerance": 0.001,
+      "output_file": "bio0002_dead_end_results.json"
+    },
+    {
+      "metric": "kbp_spr_noncov_3d_strict_log10_koff_rmse",
+      "value": 1.1065,
+      "tolerance": 0.001,
+      "output_file": "bio0002_dead_end_results.json"
+    },
+    {
+      "metric": "chembl_strict_lt30_log10_koff_rmse",
+      "value": 1.2442,
+      "tolerance": 0.001,
+      "output_file": "bio0002_dead_end_results.json"
+    },
+    {
+      "metric": "chembl_strict_lt30_log10_kon_rmse",
+      "value": 1.2869,
+      "tolerance": 0.001,
+      "output_file": "bio0002_dead_end_results.json"
+    },
+    {
+      "metric": "induced_fit_anm_lrt_pass_rate_le_1_5A",
+      "value": 0.2,
+      "tolerance": 0.001,
+      "output_file": "bio0002_dead_end_results.json"
+    }
+  ]
+}

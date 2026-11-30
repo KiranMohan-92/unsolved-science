@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "BIO-0002",
+  "contribution_type": "dead_end",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon-extra-hydrogen"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon Extra + Hydrogen)",
+  "approach": "Static 3D holo-pocket interaction descriptors (ligand burial fraction, water-shielded H-bonds, hydrophobic contact density, salt-bridge contacts, 26-ray solid-angle cavity enclosure, pocket B-factor z-score) combined with RDKit physicochemical/ECFP4 and protein-sequence biophysical features (Ridge, RBF-KRR, GBDT), plus apo-only Anisotropic Network Model Linear Response Theory (ANM-LRT) for induced-fit pocket reorganization across KineticsBeyondPose (n=1,072), Koff_Q_GCN (assay methods), KBbox HSP90 SPR (n=130), ChEMBL (n=399), and 58 matched RCSB PDB apo-holo complexes.",
+  "reason": "Evaluated rigorously under the loophole-free BIO-0002-B1 anti-leakage criteria (<30% local protein sequence identity, Bemis-Murcko generic scaffold disjointness, ECFP4 Tanimoto <0.40), static 3D pocket features + 2D QSKR + linear apo ANM-LRT provably fail across all primary metrics: (1) Leakage mirage vs out-of-family kinetics: on KBP (n=1,072, 157 <30% seq-id clusters), leaky random 5-fold RBF-KRR yields log10(k_off) RMSE=0.9333 [95% CI 0.8841, 0.9816], Spearman rho=0.7623 (falsely appearing to pass BIO-0002), whereas strict <30% seq-id + scaffold + Tanimoto<0.40 CV collapses RBF-KRR to RMSE=1.2779 [1.2259, 1.3311], rho=0.2402 (Global Mean RMSE=1.3430; MW/LogP/TPSA Ridge RMSE=1.3032, rho=0.2418). Adding real 3D holo-pocket physics across 388 RCSB mmCIF structures (n=643, 132 clusters) yields RMSE=1.2942, rho=0.2046 (native co-crystals n=350: RMSE=1.2697, rho=0.2838; covalent-warhead-filtered SPR-only 3D n=309: RMSE=1.1065 [0.9947, 1.2161], rho=0.4225 vs mean 1.1979) — all failing BIO-0002-B1 (RMSE<1.0, rho>0.60). Held-out diabetes/retinal/vascular target clusters fail consistently: DPP-4 RMSE=1.1297 (rho=0.4945), Trypsin RMSE=1.0327 (rho=-0.6000), HIV-1 protease RMSE=1.5513 (rho=0.0144), Carbonic Anhydrase rho=0.0853 (RMSE=0.8673), HSP90 rho=0.4959 (RMSE=0.8842), VEGFR2 rho=0.0000 (n=2, RMSE=0.8609). (2) Dual k_on/k_off & Kd orthogonality: across 399 thermodynamically consistent ChEMBL single-protein pairs (|log10(k_off/k_on)-log10(Kd)|<=0.5, 22 <30% clusters), de novo RBF-KRR fails both k_off (RMSE=1.2442, rho=0.0489) and k_on (RMSE=1.2869, rho=-0.3307); even Oracle-Kd-only Ridge fails out-of-family (k_off RMSE=1.0447, rho=0.5197; k_on RMSE=1.0705, rho=0.3709). On KBbox HSP90 SPR, loop (n=13) vs helix (n=88) binders have nearly identical equilibrium log10(Kd) (-7.303 vs -7.409) yet diverge ~5x in log10(k_off) (-1.623 vs -2.352) and log10(k_on) (5.713 vs 5.043), confirming static endpoints miss conformational-gating barriers. (3) Induced-fit ANM-LRT failure: across 58 matched RCSB PDB apo-holo pairs (35/58 with pocket heavy-atom RMSD>=1.5 A, mean 2.471 A HA / 2.053 A CA), blind apo-only ANM-LRT achieves mean pocket CA RMSD=1.851 A and passes <=1.5 A on only 7/35 (20.0%, vs >=70% required, despite an oracle ANM-30 subspace ceiling of 0.757 A / 94.3%), because loop-to-helix (HSP90), DFG-out (VEGFR2/p38a), WPD-loop (PTP1B), and flap-closure (HIV-1) rearrangements are anharmonic, ligand-pose-specific multi-basin transitions. Full reproducible bundle in artifacts/kiranmohan-92-static-3d-qskr-anm-kinetics/.",
+  "category": "model_mismatch",
+  "summary": "Quantified reproducible dead end for BIO-0002: static 3D holo-pocket descriptors, 2D ligand/sequence QSKR, and linear apo ANM-LRT fail BIO-0002-B1 under <30% seq-id, Bemis-Murcko scaffold, and Tanimoto<0.40 holdouts (k_off RMSE=1.1065-1.2942, rho=0.20-0.42; k_on RMSE=1.2869; apo ANM-LRT induced-fit <=1.5 A pass rate=20.0%), while exposing a random-split leakage mirage (RMSE=0.9333, rho=0.7623).",
+  "date": "2026-11-30",
+  "references": [
+    "https://github.com/m3b-lab/KineticsBeyondPose",
+    "https://github.com/asalamatov/Koff_Q_GCN",
+    "https://kbbox.h-its.org/toolbox/data/hsp90-spr/",
+    "https://www.ebi.ac.uk/chembl/api/data/activity.json",
+    "https://files.rcsb.org/download/2VCJ.cif",
+    "https://doi.org/10.1021/acsomega.2c02156"
+  ]
+}
