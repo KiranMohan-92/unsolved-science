@@ -1,0 +1,175 @@
+{
+  "seed": 42,
+  "datasets": {
+    "IDRiD": {
+      "n_images": 516,
+      "referable_dr": 323,
+      "stdr": 155,
+      "dme": 294,
+      "zip_sha256": "8a9f4752b35d74cc35ff48b21ad44f295a6f800110ec218fc2d1c264803e4d8c"
+    },
+    "RFMiD2_0": {
+      "n_images": 857,
+      "dr": 70,
+      "mh": 41,
+      "zip_sha256": "f979241706e334e1db1a56635c2d0c0e08ecdcc44a2b19cd7b614a133ea00f74"
+    }
+  },
+  "idrid_5fold_cv": {
+    "referable_dr": {
+      "n_total": 516,
+      "n_pos": 323,
+      "quality_only": {
+        "auroc": 0.753,
+        "ece_10bin": 0.0564,
+        "brier": 0.1897,
+        "sens_at_80spec": 0.5604,
+        "spec_at_90sens": 0.3575
+      },
+      "deep_uncalibrated": {
+        "auroc": 0.9447,
+        "ece_10bin": 0.0653,
+        "brier": 0.0909,
+        "sens_at_80spec": 0.9226,
+        "spec_at_90sens": 0.8705
+      },
+      "fusion_platt_calibrated": {
+        "auroc": 0.9431,
+        "ece_10bin": 0.0381,
+        "brier": 0.0893,
+        "sens_at_80spec": 0.9164,
+        "spec_at_90sens": 0.8808
+      }
+    },
+    "stdr": {
+      "n_total": 516,
+      "n_pos": 155,
+      "quality_only": {
+        "auroc": 0.6874,
+        "ece_10bin": 0.0428,
+        "brier": 0.1915,
+        "sens_at_80spec": 0.4581,
+        "spec_at_90sens": 0.2548
+      },
+      "deep_uncalibrated": {
+        "auroc": 0.9056,
+        "ece_10bin": 0.0816,
+        "brier": 0.1227,
+        "sens_at_80spec": 0.8516,
+        "spec_at_90sens": 0.7507
+      },
+      "fusion_platt_calibrated": {
+        "auroc": 0.9085,
+        "ece_10bin": 0.0287,
+        "brier": 0.1125,
+        "sens_at_80spec": 0.8774,
+        "spec_at_90sens": 0.7618
+      }
+    },
+    "dme": {
+      "n_total": 516,
+      "n_pos": 294,
+      "quality_only": {
+        "auroc": 0.7454,
+        "ece_10bin": 0.0414,
+        "brier": 0.2018,
+        "sens_at_80spec": 0.585,
+        "spec_at_90sens": 0.3153
+      },
+      "deep_uncalibrated": {
+        "auroc": 0.9514,
+        "ece_10bin": 0.0534,
+        "brier": 0.0894,
+        "sens_at_80spec": 0.9422,
+        "spec_at_90sens": 0.8739
+      },
+      "fusion_platt_calibrated": {
+        "auroc": 0.9495,
+        "ece_10bin": 0.0217,
+        "brier": 0.0859,
+        "sens_at_80spec": 0.932,
+        "spec_at_90sens": 0.8784
+      }
+    }
+  },
+  "rfmid2_5fold_cv": {
+    "n_total": 857,
+    "n_dr": 70,
+    "n_mh": 41,
+    "dr_end_to_end": {
+      "auroc": 0.9936,
+      "ece_10bin": 0.0044,
+      "brier": 0.0064,
+      "sens_at_80spec": 0.9857,
+      "spec_at_90sens": 0.9987
+    },
+    "dr_complete_case_non_mh_auroc": 0.9935,
+    "media_haze_detector": {
+      "auroc": 0.8355,
+      "ece_10bin": 0.0092,
+      "brier": 0.0413,
+      "sens_at_80spec": 0.7317,
+      "spec_at_90sens": 0.5245
+    },
+    "triage_comparison": {
+      "dr_only_ignores_mh": {
+        "dr_sensitivity": 0.9857,
+        "mh_referred_rate": 0.0,
+        "non_mh_neg_specificity": 0.9853
+      },
+      "hlth20142_b1_quality_triage": {
+        "dr_sensitivity": 0.9857,
+        "mh_referred_rate": 0.3415,
+        "non_mh_neg_specificity": 0.9249
+      }
+    }
+  },
+  "cross_cohort_transfer": {
+    "IDRiD_to_RFMiD2": {
+      "n_source": 516,
+      "n_target": 857,
+      "zero_shot_full_target": {
+        "auroc": 0.9613,
+        "ece_10bin": 0.2143,
+        "brier": 0.1271,
+        "sens_at_80spec": 1.0,
+        "spec_at_90sens": 0.9034
+      },
+      "zero_shot_80pct_holdout_mean": {
+        "ece_10bin": 0.2171,
+        "brier": 0.1294
+      },
+      "bounded_20pct_site_recalibrated_80pct_holdout": {
+        "auroc_mean": 0.9627,
+        "ece_10bin_mean": 0.0259,
+        "ece_10bin_sd": 0.0088,
+        "brier_mean": 0.0439,
+        "brier_sd": 0.0025,
+        "sens_at_80spec_mean": 1.0
+      }
+    },
+    "RFMiD2_to_IDRiD": {
+      "n_source": 857,
+      "n_target": 516,
+      "zero_shot_full_target": {
+        "auroc": 0.8617,
+        "ece_10bin": 0.4885,
+        "brier": 0.4562,
+        "sens_at_80spec": 0.7647,
+        "spec_at_90sens": 0.6839
+      },
+      "zero_shot_80pct_holdout_mean": {
+        "ece_10bin": 0.4902,
+        "brier": 0.4564
+      },
+      "bounded_20pct_site_recalibrated_80pct_holdout": {
+        "auroc_mean": 0.8624,
+        "ece_10bin_mean": 0.0722,
+        "ece_10bin_sd": 0.0148,
+        "brier_mean": 0.1427,
+        "brier_sd": 0.0025,
+        "sens_at_80spec_mean": 0.7653
+      }
+    }
+  }
+}

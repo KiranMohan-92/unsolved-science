@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20142",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon"
+  ],
+  "summary": "Prospective multi-site clinical prediction for HLTH-20142 (Diabetic Retinopathy & Global Eye Health): evaluated on 1,373 real human fundus images (IDRiD n=516, RFMiD 2.0 n=857). Deep+Quality fusion + OOF Platt achieves IDRiD Referable DR AUROC 0.9431 (ECE 0.0381), DME AUROC 0.9495 (ECE 0.0217), RFMiD 2.0 DR AUROC 0.9936 (ECE 0.0044), and cuts external IDRiD->RFMiD2 calibration drift from ECE 0.2171 to 0.0259 +/- 0.0088 via bounded 20% local site-recalibration.",
+  "date": "2026-12-01",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon)",
+  "artifact_file": "artifacts/kiranmohan-92-idrid-rfmid-dr-calibration/repro.json",
+  "proof_file": "artifacts/kiranmohan-92-idrid-rfmid-dr-calibration/solve_dr_eye.py",
+  "prediction_card": {
+    "prediction": "In an external unseen LMIC primary-care diabetic retinopathy screening clinic (n >= 300 patients, >= 600 eyes with >= 10% media-haze/cataract prevalence), zero-shot transfer of an HIC/source DR classifier will exhibit severe probability miscalibration (ECE >= 0.15), whereas bounded <= 20% patient-disjoint local site Platt recalibration combined with quality-aware ungradable triage will restore external ECE <= 0.05 while preserving AUROC >= 0.90 and sensitivity >= 0.90 without excluding ungradable eyes.",
+    "falsification_criterion": "Refuted if bounded <= 20% patient-disjoint local site recalibration fails to reduce held-out 10-bin ECE to <= 0.05 (or fails to improve ECE by >= 50% vs. zero-shot transfer, p < 0.05 across patient-clustered bootstrap), or if end-to-end sensitivity including ungradable/hazy eyes falls below 0.85.",
+    "minimal_protocol": "Evaluate a frozen source-trained Deep+Quality DR model on >= 300 external primary-care diabetic patients (zero patient overlap, zero exclusion of hazy/ungradable eyes). Fit 2-parameter Platt scaling on a stratified <= 20% local calibration split (<= 60 patients) and measure AUROC, end-to-end sensitivity, specificity, 10-bin ECE, and Brier on the remaining 80% held-out patients."
+  },
+  "references": [
+    "https://zenodo.org/records/17219542",
+    "https://zenodo.org/records/7505822"
+  ]
+}
