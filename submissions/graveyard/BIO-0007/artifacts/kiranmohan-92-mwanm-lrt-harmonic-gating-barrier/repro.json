@@ -145,7 +145,7 @@
   "files": [
     {
       "path": "beta2ar_2rh1_mwanm_lrt_subunit.pdb",
-      "sha256": "8c3269f11cf11c74dcc805ff10aad3fa6d4426f1d3349d2863f5d42c9ba31275"
+      "sha256": "dae112c9b61fd196c472ae6ce513cd2f6012a1ca67a0fe2b6b7a0a32b29739fa"
     },
     {
       "path": "evaluate_mwanm_gating.py",
@@ -153,7 +153,7 @@
     },
     {
       "path": "kcsa_1k4c_mwanm_lrt_tetramer.pdb",
-      "sha256": "d85bf9ad8b80bb6f60d04e0089b90155d6f3bb7f64877abc3b42052b69e5ac59"
+      "sha256": "d6ab37ee96e92a67e23884610fe8d2e37cd69f609f2645ac98cc9acff5bafbae"
     },
     {
       "path": "requirements.txt",
@@ -161,15 +161,15 @@
     },
     {
       "path": "results.json",
-      "sha256": "ab1f1da5d55ace8419a6beb4bc37d786ba2d92ddfed2d5421292532ce7b1b493"
+      "sha256": "7f2276cb309050b2b50263cd6e7a3246ea43496d0e2164bc60ea32d1b663fd24"
     },
     {
       "path": "transmembrane_gating_sequences.fasta",
-      "sha256": "ea3feb1b6ca1d45dc1a82dfa22d849456823302d8a6af0243f34a7d60c9d5118"
+      "sha256": "a3acfb1478c654d9257c37bb48888716fcfed2245380c30132dde226482312f1"
     },
     {
       "path": "trpv1_5irz_mwanm_lrt_subunit.pdb",
-      "sha256": "730cadab837ee2c7e2f31351a45602e7e578acbf94b02830d8fbcd023085ce11"
+      "sha256": "0ee46d49648a3430605d8a58748b4959910eb73008e9a9ec6ac5ea5276589c5b"
     }
   ],
   "claimed_results": [
