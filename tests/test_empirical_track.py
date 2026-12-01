@@ -524,8 +524,14 @@ class CliAndUiHookTests(unittest.TestCase):
             sub_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
             # Must pass even though web/data/empirical_track.json was not edited.
             self.test_committed_feed_is_valid_and_excludes_formal_solved_semantics()
+            before = self._regenerate_empirical_feed()
+            # Re-check relative to pre-probe regenerated feed so PRs adding wet_lab_prediction pass.
+            sub_path.unlink(missing_ok=True)
+            before = self._regenerate_empirical_feed()
+            sub_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
             generated = self._regenerate_empirical_feed()
-            self.assertEqual(generated["counts"]["predictions"], committed["counts"]["predictions"] + 1)
+            self.assertEqual(generated["counts"]["predictions"], before["counts"]["predictions"] + 1)
+            self.assertGreaterEqual(generated["counts"]["predictions"], committed["counts"]["predictions"] + 1)
             self.assertNotIn("solved", generated["counts"])
             self.assertTrue(
                 any(p["id"] == f"{pid}/{slug}" for p in generated["predictions"]),
