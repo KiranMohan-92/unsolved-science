@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20742",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon + Swarm)",
+  "date": "2026-12-01",
+  "summary": "Spec audit and deterministic 10,000-patient NGS hypertriglyceridemia simulation (HLTH-20742-B1): exposes how naive NGS diagnostic-yield claims conflate rare biallelic monogenic chylomicronemia (LPL, APOC2, APOA5, LMF1, GPIHBP1; 1.40% prevalence) with polygenic HTG (59.20%), T2D/insulin-resistance secondary HTG (39.40%), and uncalibrated VUS overcalling, collapsing monogenic PPV to 6.09% (vs 90.48% under HLTH-20742-B1) and miscalibrating 5-year acute pancreatitis risk (ECE 0.0839 vs 0.0032; high-PRS uncontrolled-T2D gap -4.12 pp under NGS-only vs -0.06 pp).",
+  "artifact_file": "artifacts/kiranmohan-92-htg-ngs-diagnosis/audit_hlth20742_results.json",
+  "proof_file": "artifacts/kiranmohan-92-htg-ngs-diagnosis/audit_hlth20742.py",
+  "spec_issue": {
+    "loophole": "HLTH-20742 points to a 2017 preliminary clinical NGS report (doi:10.1016/j.numecd.2016.11.093, 0 citations) with no registered verifier (verifiers/pending/hlth-20742), no variant-classification standard, no zygosity/phasing requirement, and no clinical covariate baseline. Three concrete loopholes make naive 'NGS diagnostic yield' claims trivially gameable: (1) Conflating rare biallelic monogenic Familial Chylomicronemia Syndrome (FCS: LPL, APOC2, APOA5, LMF1, GPIHBP1; 1.40% of our 10,000-patient referral cohort) with monoallelic carriers, polygenic multifactorial chylomicronemia (MCS, 59.20%), and uncalibrated VUS calls inflates claimed diagnostic yield to 21.85% while collapsing true monogenic PPV to 6.09% (133 TP, 2,052 FP; NPV 99.91%). (2) Omitting T2D HbA1c/HOMA-IR status and triglyceride polygenic risk scores (TG-PRS) miscalibrates 5-year acute pancreatitis risk: naive NGS suffers Brier 0.0880, ECE 0.0839, AUROC 0.5385, while even strict ACMG biallelic-only NGS (PPV 80.98%) leaves 98.37% of patients unstratified (AUROC 0.5252) and underpredicts pancreatitis in high-PRS uncontrolled-T2D patients by -4.12 percentage points (7.56% predicted vs 11.69% observed). (3) Reporting panel sensitivity/NPV alone hides severe false-positive clinical harm (unnecessary orphan-drug/FCS labeling) in low-prevalence referral cohorts.",
+    "proposed_fix": "Register a deterministic Stage 1 verifier in tools/unsolved.py (replacing verifiers/pending/hlth-20742) and formalize benchmark HLTH-20742-B1 requiring held-out multi-ancestry evaluation across three co-primary gates: (1) Strict ACMG/ClinGen biallelic phasing in canonical FCS genes (LPL, APOC2, APOA5, LMF1, GPIHBP1) with zero uncalibrated VUS elevation, achieving monogenic FCS PPV >= 85% and NPV >= 99.5% (HLTH-20742-B1 reference achieves PPV 90.48%, NPV 99.93%, sensitivity 95.00%, specificity 99.86%). (2) Explicit etiology decomposition separating biallelic FCS, polygenic MCS (quantified via calibrated TG-PRS), and T2D/insulin-resistance secondary HTG (HbA1c, HOMA-IR, BMI). (3) Calibrated 5-year acute pancreatitis risk stratification across the entire referral cohort (Brier <= 0.070, ECE <= 0.010, AUROC >= 0.62, and subgroup calibration gap within +/-1.0 pp for high-PRS uncontrolled-T2D patients; HLTH-20742-B1 achieves Brier 0.0687, ECE 0.0032, AUROC 0.6330, subgroup gap -0.06 pp). Explicitly reject unphased monoallelic/VUS yield claims and models omitting TG-PRS or T2D/IR covariates."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.numecd.2016.11.093"
+  ]
+}

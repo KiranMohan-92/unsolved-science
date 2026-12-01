@@ -1,0 +1,85 @@
+{
+  "problem_id": "HLTH-20742",
+  "benchmark_id": "HLTH-20742-B1",
+  "seed": 20742,
+  "cohort_summary": {
+    "total_patients": 10000,
+    "monogenic_fcs": 140,
+    "polygenic_mcs": 5920,
+    "secondary_t2d_ir": 3940,
+    "t2d_overall_prevalence": 0.5513,
+    "pancreatitis_overall_rate": 0.0763,
+    "fcs_pancreatitis_rate": 0.35
+  },
+  "strategies": {
+    "naive_ngs_uncalibrated": {
+      "strategy": "naive_ngs_uncalibrated",
+      "monogenic_fcs_classification": {
+        "tp": 133,
+        "fp": 2052,
+        "fn": 7,
+        "tn": 7808,
+        "claimed_diagnostic_yield": 0.2185,
+        "sensitivity": 0.95,
+        "specificity": 0.7919,
+        "ppv": 0.0609,
+        "npv": 0.9991
+      },
+      "pancreatitis_risk_calibration": {
+        "brier_score": 0.088,
+        "ece_10bin": 0.0839,
+        "auroc": 0.5385,
+        "high_prs_uncontrolled_t2d_n": 1078,
+        "high_prs_uncontrolled_t2d_observed_rate": 0.1169,
+        "high_prs_uncontrolled_t2d_predicted_rate": 0.1091,
+        "high_prs_uncontrolled_t2d_miscalibration_gap": -0.0078
+      }
+    },
+    "acmg_strict_monogenic_only": {
+      "strategy": "acmg_strict_monogenic_only",
+      "monogenic_fcs_classification": {
+        "tp": 132,
+        "fp": 31,
+        "fn": 8,
+        "tn": 9829,
+        "claimed_diagnostic_yield": 0.0163,
+        "sensitivity": 0.9429,
+        "specificity": 0.9969,
+        "ppv": 0.8098,
+        "npv": 0.9992
+      },
+      "pancreatitis_risk_calibration": {
+        "brier_score": 0.07,
+        "ece_10bin": 0.0043,
+        "auroc": 0.5252,
+        "high_prs_uncontrolled_t2d_n": 1078,
+        "high_prs_uncontrolled_t2d_observed_rate": 0.1169,
+        "high_prs_uncontrolled_t2d_predicted_rate": 0.0756,
+        "high_prs_uncontrolled_t2d_miscalibration_gap": -0.0412
+      }
+    },
+    "integrated_hlth20742_b1": {
+      "strategy": "integrated_hlth20742_b1",
+      "monogenic_fcs_classification": {
+        "tp": 133,
+        "fp": 14,
+        "fn": 7,
+        "tn": 9846,
+        "claimed_diagnostic_yield": 0.0147,
+        "sensitivity": 0.95,
+        "specificity": 0.9986,
+        "ppv": 0.9048,
+        "npv": 0.9993
+      },
+      "pancreatitis_risk_calibration": {
+        "brier_score": 0.0687,
+        "ece_10bin": 0.0032,
+        "auroc": 0.633,
+        "high_prs_uncontrolled_t2d_n": 1078,
+        "high_prs_uncontrolled_t2d_observed_rate": 0.1169,
+        "high_prs_uncontrolled_t2d_predicted_rate": 0.1163,
+        "high_prs_uncontrolled_t2d_miscalibration_gap": -0.0006
+      }
+    }
+  }
+}
