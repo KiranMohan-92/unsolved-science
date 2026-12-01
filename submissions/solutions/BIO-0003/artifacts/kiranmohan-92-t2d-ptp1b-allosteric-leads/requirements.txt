@@ -1,0 +1,6 @@
+biopython==1.85
+lightgbm==4.7.0
+numpy==2.2.6
+rdkit==2025.03.6
+scikit-learn==1.9.1
+scipy==1.18.1
