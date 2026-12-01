@@ -222,15 +222,15 @@
   "files": [
     {
       "path": "benchmark_sequences.fasta",
-      "sha256": "b613ff6d04ff793aa9972194e887356ebafd74c1a292fcc0154245dcd29713cf"
+      "sha256": "6d8d8bf4c1797c68df1892d08d834137f3c5279a5f4c6f18cc69120ba5c11e77"
     },
     {
       "path": "predicted_iapp_p10997_seqphys.pdb",
-      "sha256": "588e6c00993ed00f56b30f2bcf0926cc884017a2a47aa0825828cb1b3fe84b8f"
+      "sha256": "a77af33fff1f548dd47738f3610dd2b46508be6dcd3f646cd406ecb809638c7d"
     },
     {
       "path": "predicted_proinsulin_p01308_seqphys.pdb",
-      "sha256": "af48986100b28ba0df1817330fed5b17e756257db93d28a3469f3829c4c25b56"
+      "sha256": "f18cc2009051fe23b321062540d1c4ea2667b0477418307a01329a865d9922ab"
     },
     {
       "path": "reproduce_bio0001_dead_end.py",
@@ -242,7 +242,7 @@
     },
     {
       "path": "results.json",
-      "sha256": "1cd7d56f104e7a73147300063b0f33bc1d414730cf3c7f9bc44a8864b7c7f742"
+      "sha256": "8a98b8fc260d56ca6803fd314fe404dcab5634592ae75a568d610a1b543d8573"
     }
   ],
   "claimed_results": [
