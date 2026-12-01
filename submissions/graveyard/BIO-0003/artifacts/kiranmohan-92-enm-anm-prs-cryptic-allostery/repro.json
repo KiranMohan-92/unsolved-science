@@ -75,7 +75,7 @@
   "files": [
     {
       "path": "diabetes_retinal_cryptic_targets.fasta",
-      "sha256": "1e61bd7f6b20ef1c0a25d4b902a9bcca9445a21b0fc60b92a642f1e0f9fb7009"
+      "sha256": "843b4770128bcc6774add3ca486aa14c7428216ee2c4bf8cd8b6ae89636b875e"
     },
     {
       "path": "eval_bio0003_enm_allostery.py",
@@ -83,7 +83,7 @@
     },
     {
       "path": "ptp1b_1bzj_apo_scored.pdb",
-      "sha256": "8763410094710ab9f0016bcc54f8f9fa371bc27fd5727546ed6054fcaff19401"
+      "sha256": "154cdd2820075d218be05e31640f0f45efa7010da37b1ddb8c240dc16aad6b9f"
     },
     {
       "path": "requirements.txt",
@@ -91,7 +91,7 @@
     },
     {
       "path": "results.json",
-      "sha256": "6c062250c6a4a9a033e9289e3ce46a125bc426f9250b2e285ab1ebf7ebe26bb7"
+      "sha256": "f3559996cc463bd2e2a9759f00432ae0693b59451baf1045744eb17cbfbbb1d2"
     }
   ],
   "claimed_results": [
