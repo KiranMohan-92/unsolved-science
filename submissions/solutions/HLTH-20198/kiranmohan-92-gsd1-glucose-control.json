@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20198",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon + Swarm)",
+  "summary": "Spec audit of HLTH-20198 (GSD-I metabolic control, Chen/Moses 2002): exposes the Goodhart loophole where optimizing 24h mean plasma glucose via high-dose UCCS boluses achieves 111.55 mg/dL mean glucose while masking severe nocturnal rebound hypoglycemia (nadir 29.25 mg/dL, TBR<70 40.54%), hyperlactatemia (9.01 mmol/L), hypertriglyceridemia (856.95 mg/dL), and hepatic adenoma stress (2.251). Formalizes HLTH-20198-B1 with coupled nocturnal nadir, lactate, triglyceride, and HCA safety ceilings.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/kiranmohan-92-gsd1-glucose-control/audit_hlth20198_results.json",
+  "proof_file": "artifacts/kiranmohan-92-gsd1-glucose-control/audit_hlth20198.py",
+  "spec_issue": {
+    "loophole": "HLTH-20198 currently lacks a formal problem statement and machine-verifiable acceptance criteria, leaving naive tier2_simulation benchmarks vulnerable to single-endpoint mean-glucose reward hacking. In glycogen storage disease type I (GSD-Ia G6PC and GSD-Ib SLC37A4), intracellular glucose-6-phosphate (G6P) cannot be hydrolyzed to free glucose. As demonstrated in our deterministic 24-patient compartment simulation (audit_hlth20198.py), large daytime/bedtime uncooked cornstarch (UCCS) boluses (2.35-2.45 g/kg with an 8h overnight gap) achieve a superficially euglycemic 24h mean glucose of 111.55 mg/dL while inducing hyperinsulinemic rebound nocturnal hypoglycemia (mean nadir 29.25 mg/dL, 40.54% time <70 mg/dL), counter-regulatory G6P shunting into lactic acidosis (mean peak lactate 9.01 mmol/L), de novo lipogenesis hypertriglyceridemia (mean TG 856.95 mg/dL), and elevated hepatocellular adenoma (HCA) metabolic stress (2.251). Standard 4-hourly UCCS + 02:30 dose similarly fails safety ceilings (nadir 45.17 mg/dL, peak lactate 6.17 mmol/L, mean TG 669.58 mg/dL, 0.0% B1 pass).",
+    "proposed_fix": "Replace the generic literature stub with benchmark HLTH-20198-B1: evaluate GSD-I dietary (UCCS / extended-release cornstarch) and rAAV-G6PC gene-therapy regimens against coupled multi-endpoint safety ceilings across a fixed-seed GSD-Ia/Ib cohort: (1) 24h and nocturnal nadir plasma glucose >= 70.0 mg/dL (0% time <70 mg/dL), (2) peak plasma lactate <= 2.8 mmol/L, (3) mean plasma triglycerides <= 300.0 mg/dL, and (4) cumulative hepatic G6P/HCA metabolic stress index <= 0.35. Under HLTH-20198-B1, the naive mean-glucose optimizer scores 0.0% pass rate, whereas a 4-hourly precision extended-release UCCS schedule (0.68-0.76 g/kg, mean glucose 103.44 mg/dL, nadir 84.72 mg/dL, peak lactate 2.27 mmol/L, mean TG 241.60 mg/dL, HCA 0.258) and partial hepatic G6Pase gene-therapy rescue (+0.28 activity, nadir 75.40 mg/dL, peak lactate 2.19 mmol/L, mean TG 193.30 mg/dL, HCA 0.122) both achieve 100.0% B1 pass rate."
+  },
+  "references": [
+    "https://doi.org/10.1007/bf02679988"
+  ]
+}
