@@ -236,23 +236,23 @@
   "files": [
     {
       "path": "benchmark_sequences.fasta",
-      "sha256": "5836f2f62ff9df6689babcf28cb86247748858d5fec193f4e2fbe164fe2b6afd"
+      "sha256": "04343da7ecf61bbf71d51f2e2d659e34ef3d357b162a45b2cc889994358edf86"
     },
     {
       "path": "predicted_2gis_mfe_pk_dgeom.pdb",
-      "sha256": "9377f98b5e4bd3725e399e8187e6e05a79ce54ff5784264bc680359670259c56"
+      "sha256": "49e927676048d5e6dcd922c51ca7709e92939074860026cecc3c866c722b4e1f"
     },
     {
       "path": "predicted_4enc_mfe_pk_dgeom.pdb",
-      "sha256": "3f73ddb5e87e1a1ff56f706485ded201a9411626173358e9e7b599f453b359da"
+      "sha256": "0b6dba719610ebe1ebc3db55639cd96a694735f6ccd02a01519bada1fc53e1a5"
     },
     {
       "path": "predicted_8u5j_mfe_pk_dgeom.pdb",
-      "sha256": "8c3d23e83778cebd00b5efb2781ee3ed2f55663fb58ce21928797e851935e4ed"
+      "sha256": "c6cdb6fd4c01f772bb7b6db045f88075ff95f05c8cd997e21ddeab28b85924e8"
     },
     {
       "path": "predicted_9e5o_mfe_pk_dgeom.pdb",
-      "sha256": "6f6f3da8bec5ac0bef0b64adcaf27067960f83d16ab93c3207f5d7370a1c44bb"
+      "sha256": "2eb8f39da7fe39c2da5af8ff9c76490bc15d0ac83e82df1d27ed99f27f233488"
     },
     {
       "path": "reproduce_bio0004_dead_end.py",
@@ -264,7 +264,7 @@
     },
     {
       "path": "results.json",
-      "sha256": "c3072e803dc200f027798687926e8809c683901cab3cfc4384862f3fb0f98fdc"
+      "sha256": "d86a9ed8d958fae71d215c1702a715d3e0bd373cb92ecc3f626ca3dc46a2d9e5"
     }
   ],
   "claimed_results": [
