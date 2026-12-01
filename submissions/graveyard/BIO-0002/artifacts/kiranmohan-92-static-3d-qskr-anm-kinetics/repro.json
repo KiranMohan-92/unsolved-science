@@ -82,11 +82,11 @@
   "files": [
     {
       "path": "bio0002_curated_benchmark_data.json",
-      "sha256": "3731eb42959149bfc91c0d939638c18c10c04c36c258c3cc13be03e7270dcc7c"
+      "sha256": "cd52bd8b61121d8d64991b605b9a688044184f59675c45feea3a3168e07d5e43"
     },
     {
       "path": "bio0002_dead_end_results.json",
-      "sha256": "1d4edab9d6f4d65138abfe8d2f3b11f9ba5a9a1d2b189d9dc0a2137870e3db80"
+      "sha256": "d6237cf7cb99ec1440d0e7e4467c02041b94c9df3066146e276b5c67b27e351b"
     },
     {
       "path": "bio0002_kinetics_benchmark.py",
@@ -94,15 +94,15 @@
     },
     {
       "path": "diabetes_retinal_kinetics_ligands.smi",
-      "sha256": "5e06dee7c9940c5334d2d35fc98b4c4de6f7b418885fb6c02f792a5378ee7933"
+      "sha256": "a632b1d169257f8e1e51755c03810bdd04d03dd7478be17c2281d96e71d407ed"
     },
     {
       "path": "hsp90_1yes_apo.pdb",
-      "sha256": "9ffed634089e63178a741f964f6c0a239aa2a2b99d6daa184ea1664f5be56cdf"
+      "sha256": "2fb86e28b1cc222fe65a12f7085901bae3cfee8d9f19452f914d9161d85921db"
     },
     {
       "path": "hsp90_2vcj_holo.pdb",
-      "sha256": "6d1e91ca04a9e3c761a9d3773551fc70f2b11a3d47ac8bef70623be634f51736"
+      "sha256": "4fbbf20c510989db4729ece2c89092e44322417c7f16978fee40e1f04ed82a42"
     },
     {
       "path": "requirements.txt",
@@ -110,11 +110,11 @@
     },
     {
       "path": "vegfr2_1vr2_apo.pdb",
-      "sha256": "d91d2a31f733279a84beb55ec45ece0d33e06e0058f05f9bb3006a5284898a2d"
+      "sha256": "fcbf605b8d28431b44b9129faf4d3ac1771c262835b68214dc90ebdfa1a4c160"
     },
     {
       "path": "vegfr2_3wze_holo.pdb",
-      "sha256": "9c30f9556fd184861ef7b5e63ed592c869213d380aa6c5b5087b06ed7827edbc"
+      "sha256": "8e5471bf6e39036b1ac7850a37e9036c0e6c7c7025878b22869f27076225066e"
     }
   ],
   "claimed_results": [
