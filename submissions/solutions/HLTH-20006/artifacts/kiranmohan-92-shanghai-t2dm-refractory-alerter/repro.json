@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20006",
+  "title": "ShanghaiT2DM v2 Causal IOB/COB Dual-Speed Refractory Hypoglycemia Alerter & Zero-Shot T1D Validation",
+  "entrypoint": {
+    "script": "solve_t2d_v2.py",
+    "command": "python solve_t2d_v2.py",
+    "expected_runtime_minutes": 3.0
+  },
+  "environment": {
+    "python": "3.12.11",
+    "requirements": "requirements.txt",
+    "hardware": "16-core CPU"
+  },
+  "random_seed": 42,
+  "deterministic_notes": "Strictly patient-disjoint 5-fold GroupKFold CV on ShanghaiT2DM (n=100) plus zero-shot external validation on ShanghaiT1DM (n=12) with fixed LightGBM seeds (42+fold, 100+fold).",
+  "datasets": [
+    {
+      "name": "ShanghaiT1DM and ShanghaiT2DM CGM Datasets (Figshare 20444397)",
+      "url": "https://figshare.com/articles/dataset/Diabetes_Datasets-ShanghaiT1DM_and_ShanghaiT2DM/20444397",
+      "sha256": "5ea3d97d189edc38de69a73ab5a7b653085c5cda4691b2eabe2a474295e0d05e",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "files": [
+    {
+      "path": "solve_t2d_v2.py",
+      "sha256": "ac4e06eed2968833583ea3bff8a5543b5ccdf9b9c16aaeee69bc69d069cb0067"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "c498284f0364862b86107be0a12d92d6b245dcc7d6ff750e7f51f569cf523a2c"
+    },
+    {
+      "path": "results_summary_v2.json",
+      "sha256": "d953a5182e34000109a2de3d60f0f668dfa79d8a787b9572eb89f273d8ba8626"
+    },
+    {
+      "path": "REPORT_V2.md",
+      "sha256": "4aa7b61859de6438f20fb5c139c5a7154a85461d8fc39e9643e96ee0e63089bc"
+    }
+  ],
+  "claimed_results": [
+    {
+      "metric": "t2d_30m_lgbm_cqr_rmse",
+      "value": 13.18,
+      "output_file": "results_summary_v2.json"
+    },
+    {
+      "metric": "t2d_30m_lgbm_cqr_wis",
+      "value": 4.651,
+      "output_file": "results_summary_v2.json"
+    },
+    {
+      "metric": "t2d_30m_effective_time_gain_min",
+      "value": 13.88,
+      "output_file": "results_summary_v2.json"
+    },
+    {
+      "metric": "t2d_30m_hypo70_sensitivity_pct",
+      "value": 78.79,
+      "output_file": "results_summary_v2.json"
+    },
+    {
+      "metric": "t2d_30m_hypo70_false_alerts_per_day",
+      "value": 0.217,
+      "output_file": "results_summary_v2.json"
+    },
+    {
+      "metric": "t2d_30m_basal_hypo70_sensitivity_pct",
+      "value": 83.2,
+      "output_file": "results_summary_v2.json"
+    }
+  ]
+}

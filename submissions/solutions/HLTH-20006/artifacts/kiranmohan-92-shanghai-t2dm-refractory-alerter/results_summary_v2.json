@@ -1,0 +1,1257 @@
+{
+  "dataset_t2d": "ShanghaiT2DM (Figshare 20444397)",
+  "dataset_t1d": "ShanghaiT1DM (Figshare 20444397, Zero-Shot External Validation)",
+  "meta_t2d": {
+    "cohort": "Shanghai_T2DM",
+    "data_zip_sha256": "5ea3d97d189edc38de69a73ab5a7b653085c5cda4691b2eabe2a474295e0d05e",
+    "summary_xlsx_sha256": "5d2c8cc9ab5477910d69bf1ada30db12effb542d536706345fe3a74468a2fa16",
+    "n_unique_patients": 100,
+    "n_visits": 109,
+    "n_total_samples": 111354,
+    "dt_minutes_counts": {
+      "15.0": 112168,
+      "30.0": 7,
+      "45.0": 2,
+      "60.0": 1
+    },
+    "n_patients_basal_insulin": 57,
+    "n_patients_non_insulin": 42,
+    "n_samples_basal_insulin": 55412,
+    "n_samples_non_insulin": 53518,
+    "tir_tbr_safety": {
+      "n_readings": 111354,
+      "mean_glucose_mgdl": 140.0,
+      "sd_glucose_mgdl": 50.91,
+      "cv_pct": 36.36,
+      "tbr_lt54_pct": 0.77,
+      "tbr_lt70_pct": 2.34,
+      "tir_70_180_pct": 78.87,
+      "tar_gt180_pct": 18.79,
+      "tar_gt250_pct": 3.81
+    }
+  },
+  "meta_t1d": {
+    "cohort": "Shanghai_T1DM",
+    "data_zip_sha256": "5ea3d97d189edc38de69a73ab5a7b653085c5cda4691b2eabe2a474295e0d05e",
+    "summary_xlsx_sha256": "bb77b56b762397eeb32dd892d35e0a6c28939ba3aa4b11fcaa5607e26ea62d00",
+    "n_unique_patients": 12,
+    "n_visits": 16,
+    "n_total_samples": 15561,
+    "dt_minutes_counts": {
+      "15.0": 15678,
+      "30.0": 1
+    },
+    "n_patients_basal_insulin": 12,
+    "n_patients_non_insulin": 0,
+    "n_samples_basal_insulin": 15561,
+    "n_samples_non_insulin": 0,
+    "tir_tbr_safety": {
+      "n_readings": 15561,
+      "mean_glucose_mgdl": 164.74,
+      "sd_glucose_mgdl": 72.09,
+      "cv_pct": 43.76,
+      "tbr_lt54_pct": 2.81,
+      "tbr_lt70_pct": 7.63,
+      "tir_70_180_pct": 53.63,
+      "tar_gt180_pct": 38.74,
+      "tar_gt250_pct": 13.45
+    }
+  },
+  "cv_protocol": "5-fold GroupKFold by patient_id (strictly patient-disjoint, inner patient-disjoint CQR & isotonic calibration)",
+  "features_v2_count": 57,
+  "elapsed_seconds": 534.95,
+  "t2d_cv_results": {
+    "horizon_30min": {
+      "models": {
+        "persist": {
+          "all": {
+            "n": 111354,
+            "rmse": 17.619,
+            "mae": 11.983,
+            "wis": 6.578,
+            "cov90_pct": 90.66,
+            "parkes_A_pct": 92.99,
+            "parkes_B_pct": 6.86,
+            "parkes_AB_pct": 99.85
+          },
+          "basal_insulin": {
+            "n": 55412,
+            "rmse": 18.17,
+            "mae": 12.509,
+            "wis": 6.794,
+            "cov90_pct": 90.08,
+            "parkes_A_pct": 94.28,
+            "parkes_B_pct": 5.59,
+            "parkes_AB_pct": 99.86
+          },
+          "non_insulin": {
+            "n": 53518,
+            "rmse": 17.034,
+            "mae": 11.427,
+            "wis": 6.357,
+            "cov90_pct": 91.22,
+            "parkes_A_pct": 91.52,
+            "parkes_B_pct": 8.31,
+            "parkes_AB_pct": 99.84
+          }
+        },
+        "ridge": {
+          "all": {
+            "n": 111354,
+            "rmse": 13.767,
+            "mae": 9.726,
+            "wis": 5.168,
+            "cov90_pct": 90.52,
+            "parkes_A_pct": 96.16,
+            "parkes_B_pct": 3.77,
+            "parkes_AB_pct": 99.93
+          },
+          "basal_insulin": {
+            "n": 55412,
+            "rmse": 14.113,
+            "mae": 9.974,
+            "wis": 5.267,
+            "cov90_pct": 90.42,
+            "parkes_A_pct": 97.02,
+            "parkes_B_pct": 2.93,
+            "parkes_AB_pct": 99.95
+          },
+          "non_insulin": {
+            "n": 53518,
+            "rmse": 13.398,
+            "mae": 9.468,
+            "wis": 5.069,
+            "cov90_pct": 90.64,
+            "parkes_A_pct": 95.18,
+            "parkes_B_pct": 4.73,
+            "parkes_AB_pct": 99.92
+          }
+        },
+        "lgbm_cqr": {
+          "all": {
+            "n": 111354,
+            "rmse": 13.18,
+            "mae": 9.25,
+            "wis": 4.651,
+            "cov90_pct": 90.47,
+            "parkes_A_pct": 96.87,
+            "parkes_B_pct": 3.06,
+            "parkes_AB_pct": 99.93
+          },
+          "basal_insulin": {
+            "n": 55412,
+            "rmse": 13.671,
+            "mae": 9.609,
+            "wis": 4.85,
+            "cov90_pct": 90.31,
+            "parkes_A_pct": 97.44,
+            "parkes_B_pct": 2.51,
+            "parkes_AB_pct": 99.95
+          },
+          "non_insulin": {
+            "n": 53518,
+            "rmse": 12.649,
+            "mae": 8.879,
+            "wis": 4.446,
+            "cov90_pct": 90.68,
+            "parkes_A_pct": 96.21,
+            "parkes_B_pct": 3.71,
+            "parkes_AB_pct": 99.92
+          }
+        }
+      },
+      "effective_time_gain": {
+        "persist": {
+          "effective_time_gain_min": 0.0,
+          "peak_lag_vs_target_min": -30.0,
+          "peak_xcorr": 1.0
+        },
+        "ridge": {
+          "effective_time_gain_min": 12.68,
+          "peak_lag_vs_target_min": -17.32,
+          "peak_xcorr": 0.9864
+        },
+        "lgbm_cqr": {
+          "effective_time_gain_min": 13.88,
+          "peak_lag_vs_target_min": -16.12,
+          "peak_xcorr": 0.9837
+        }
+      },
+      "events_grouped": {
+        "hypo70": {
+          "auroc_score": 0.9902,
+          "pareto_frontier": [
+            {
+              "n_episodes": 363,
+              "detected_episodes": 13,
+              "grouped_sensitivity_pct": 3.58,
+              "grouped_false_alerts": 0,
+              "grouped_fa_per_day": 0.0,
+              "mean_lead_time_min": 10.38,
+              "median_lead_time_min": 0.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.1,
+              "threshold": 0.798
+            },
+            {
+              "n_episodes": 363,
+              "detected_episodes": 238,
+              "grouped_sensitivity_pct": 65.56,
+              "grouped_false_alerts": 145,
+              "grouped_fa_per_day": 0.125,
+              "mean_lead_time_min": 8.45,
+              "median_lead_time_min": 0.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.25,
+              "threshold": 0.4808
+            },
+            {
+              "n_episodes": 363,
+              "detected_episodes": 286,
+              "grouped_sensitivity_pct": 78.79,
+              "grouped_false_alerts": 252,
+              "grouped_fa_per_day": 0.217,
+              "mean_lead_time_min": 10.28,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.5,
+              "threshold": 0.416
+            },
+            {
+              "n_episodes": 363,
+              "detected_episodes": 343,
+              "grouped_sensitivity_pct": 94.49,
+              "grouped_false_alerts": 714,
+              "grouped_fa_per_day": 0.616,
+              "mean_lead_time_min": 13.6,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.0,
+              "threshold": 0.3182
+            },
+            {
+              "n_episodes": 363,
+              "detected_episodes": 363,
+              "grouped_sensitivity_pct": 100.0,
+              "grouped_false_alerts": 1522,
+              "grouped_fa_per_day": 1.312,
+              "mean_lead_time_min": 18.47,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.5,
+              "threshold": 0.2273
+            },
+            {
+              "n_episodes": 363,
+              "detected_episodes": 363,
+              "grouped_sensitivity_pct": 100.0,
+              "grouped_false_alerts": 1665,
+              "grouped_fa_per_day": 1.435,
+              "mean_lead_time_min": 19.05,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 2.0,
+              "threshold": 0.2164
+            }
+          ],
+          "at_050_fa_target": {
+            "all": {
+              "n_episodes": 363,
+              "detected_episodes": 286,
+              "grouped_sensitivity_pct": 78.79,
+              "grouped_false_alerts": 252,
+              "grouped_fa_per_day": 0.217,
+              "mean_lead_time_min": 10.28,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "threshold": 0.416
+            },
+            "basal_insulin": {
+              "n_episodes": 125,
+              "detected_episodes": 104,
+              "grouped_sensitivity_pct": 83.2,
+              "grouped_false_alerts": 80,
+              "grouped_fa_per_day": 0.139,
+              "mean_lead_time_min": 8.37,
+              "median_lead_time_min": 0.0,
+              "patient_days": 577.21,
+              "threshold": 0.416
+            },
+            "non_insulin": {
+              "n_episodes": 237,
+              "detected_episodes": 182,
+              "grouped_sensitivity_pct": 76.79,
+              "grouped_false_alerts": 170,
+              "grouped_fa_per_day": 0.305,
+              "mean_lead_time_min": 11.37,
+              "median_lead_time_min": 15.0,
+              "patient_days": 557.48,
+              "threshold": 0.416
+            }
+          },
+          "persist_grouped_all": {
+            "n_episodes": 363,
+            "detected_episodes": 363,
+            "grouped_sensitivity_pct": 100.0,
+            "grouped_false_alerts": 83,
+            "grouped_fa_per_day": 0.072,
+            "mean_lead_time_min": 0.95,
+            "median_lead_time_min": 0.0,
+            "patient_days": 1159.94
+          }
+        },
+        "hyper180": {
+          "auroc_score": 0.986,
+          "pareto_frontier": [
+            {
+              "n_episodes": 1785,
+              "detected_episodes": 1223,
+              "grouped_sensitivity_pct": 68.52,
+              "grouped_false_alerts": 92,
+              "grouped_fa_per_day": 0.079,
+              "mean_lead_time_min": 6.76,
+              "median_lead_time_min": 0.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.1,
+              "threshold": 0.8636
+            },
+            {
+              "n_episodes": 1785,
+              "detected_episodes": 1450,
+              "grouped_sensitivity_pct": 81.23,
+              "grouped_false_alerts": 210,
+              "grouped_fa_per_day": 0.181,
+              "mean_lead_time_min": 8.58,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.25,
+              "threshold": 0.7891
+            },
+            {
+              "n_episodes": 1785,
+              "detected_episodes": 1622,
+              "grouped_sensitivity_pct": 90.87,
+              "grouped_false_alerts": 446,
+              "grouped_fa_per_day": 0.385,
+              "mean_lead_time_min": 11.61,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.5,
+              "threshold": 0.6937
+            },
+            {
+              "n_episodes": 1785,
+              "detected_episodes": 1745,
+              "grouped_sensitivity_pct": 97.76,
+              "grouped_false_alerts": 987,
+              "grouped_fa_per_day": 0.851,
+              "mean_lead_time_min": 14.91,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.0,
+              "threshold": 0.5785
+            },
+            {
+              "n_episodes": 1785,
+              "detected_episodes": 1769,
+              "grouped_sensitivity_pct": 99.1,
+              "grouped_false_alerts": 1366,
+              "grouped_fa_per_day": 1.178,
+              "mean_lead_time_min": 16.58,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.5,
+              "threshold": 0.5141
+            },
+            {
+              "n_episodes": 1785,
+              "detected_episodes": 1779,
+              "grouped_sensitivity_pct": 99.66,
+              "grouped_false_alerts": 1986,
+              "grouped_fa_per_day": 1.712,
+              "mean_lead_time_min": 18.53,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 2.0,
+              "threshold": 0.414
+            }
+          ],
+          "at_050_fa_target": {
+            "all": {
+              "n_episodes": 1785,
+              "detected_episodes": 1622,
+              "grouped_sensitivity_pct": 90.87,
+              "grouped_false_alerts": 446,
+              "grouped_fa_per_day": 0.385,
+              "mean_lead_time_min": 11.61,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "threshold": 0.6937
+            },
+            "basal_insulin": {
+              "n_episodes": 1045,
+              "detected_episodes": 956,
+              "grouped_sensitivity_pct": 91.48,
+              "grouped_false_alerts": 288,
+              "grouped_fa_per_day": 0.499,
+              "mean_lead_time_min": 11.34,
+              "median_lead_time_min": 15.0,
+              "patient_days": 577.21,
+              "threshold": 0.6937
+            },
+            "non_insulin": {
+              "n_episodes": 689,
+              "detected_episodes": 618,
+              "grouped_sensitivity_pct": 89.7,
+              "grouped_false_alerts": 151,
+              "grouped_fa_per_day": 0.271,
+              "mean_lead_time_min": 12.04,
+              "median_lead_time_min": 15.0,
+              "patient_days": 557.48,
+              "threshold": 0.6937
+            }
+          },
+          "persist_grouped_all": {
+            "n_episodes": 1785,
+            "detected_episodes": 1779,
+            "grouped_sensitivity_pct": 99.66,
+            "grouped_false_alerts": 175,
+            "grouped_fa_per_day": 0.151,
+            "mean_lead_time_min": 1.28,
+            "median_lead_time_min": 0.0,
+            "patient_days": 1159.94
+          }
+        },
+        "hyper250": {
+          "auroc_score": 0.995,
+          "pareto_frontier": [
+            {
+              "n_episodes": 500,
+              "detected_episodes": 311,
+              "grouped_sensitivity_pct": 62.2,
+              "grouped_false_alerts": 27,
+              "grouped_fa_per_day": 0.023,
+              "mean_lead_time_min": 7.09,
+              "median_lead_time_min": 0.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.1,
+              "threshold": 0.8309
+            },
+            {
+              "n_episodes": 500,
+              "detected_episodes": 453,
+              "grouped_sensitivity_pct": 90.6,
+              "grouped_false_alerts": 202,
+              "grouped_fa_per_day": 0.174,
+              "mean_lead_time_min": 14.34,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.25,
+              "threshold": 0.592
+            },
+            {
+              "n_episodes": 500,
+              "detected_episodes": 478,
+              "grouped_sensitivity_pct": 95.6,
+              "grouped_false_alerts": 378,
+              "grouped_fa_per_day": 0.326,
+              "mean_lead_time_min": 16.88,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.5,
+              "threshold": 0.5028
+            },
+            {
+              "n_episodes": 500,
+              "detected_episodes": 493,
+              "grouped_sensitivity_pct": 98.6,
+              "grouped_false_alerts": 608,
+              "grouped_fa_per_day": 0.524,
+              "mean_lead_time_min": 19.26,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.0,
+              "threshold": 0.419
+            },
+            {
+              "n_episodes": 500,
+              "detected_episodes": 500,
+              "grouped_sensitivity_pct": 100.0,
+              "grouped_false_alerts": 1021,
+              "grouped_fa_per_day": 0.88,
+              "mean_lead_time_min": 21.09,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.5,
+              "threshold": 0.3125
+            },
+            {
+              "n_episodes": 500,
+              "detected_episodes": 500,
+              "grouped_sensitivity_pct": 100.0,
+              "grouped_false_alerts": 1466,
+              "grouped_fa_per_day": 1.264,
+              "mean_lead_time_min": 23.13,
+              "median_lead_time_min": 30.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 2.0,
+              "threshold": 0.2417
+            }
+          ],
+          "at_050_fa_target": {
+            "all": {
+              "n_episodes": 500,
+              "detected_episodes": 478,
+              "grouped_sensitivity_pct": 95.6,
+              "grouped_false_alerts": 378,
+              "grouped_fa_per_day": 0.326,
+              "mean_lead_time_min": 16.88,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "threshold": 0.5028
+            },
+            "basal_insulin": {
+              "n_episodes": 377,
+              "detected_episodes": 364,
+              "grouped_sensitivity_pct": 96.55,
+              "grouped_false_alerts": 275,
+              "grouped_fa_per_day": 0.476,
+              "mean_lead_time_min": 16.65,
+              "median_lead_time_min": 15.0,
+              "patient_days": 577.21,
+              "threshold": 0.5028
+            },
+            "non_insulin": {
+              "n_episodes": 100,
+              "detected_episodes": 92,
+              "grouped_sensitivity_pct": 92.0,
+              "grouped_false_alerts": 99,
+              "grouped_fa_per_day": 0.178,
+              "mean_lead_time_min": 17.93,
+              "median_lead_time_min": 15.0,
+              "patient_days": 557.48,
+              "threshold": 0.5028
+            }
+          },
+          "persist_grouped_all": {
+            "n_episodes": 500,
+            "detected_episodes": 500,
+            "grouped_sensitivity_pct": 100.0,
+            "grouped_false_alerts": 67,
+            "grouped_fa_per_day": 0.058,
+            "mean_lead_time_min": 0.9,
+            "median_lead_time_min": 0.0,
+            "patient_days": 1159.94
+          }
+        }
+      }
+    },
+    "horizon_60min": {
+      "models": {
+        "persist": {
+          "all": {
+            "n": 111354,
+            "rmse": 29.426,
+            "mae": 20.201,
+            "wis": 11.035,
+            "cov90_pct": 90.23,
+            "parkes_A_pct": 80.53,
+            "parkes_B_pct": 18.14,
+            "parkes_AB_pct": 98.66
+          },
+          "basal_insulin": {
+            "n": 55412,
+            "rmse": 30.705,
+            "mae": 21.332,
+            "wis": 11.524,
+            "cov90_pct": 89.51,
+            "parkes_A_pct": 82.28,
+            "parkes_B_pct": 16.65,
+            "parkes_AB_pct": 98.92
+          },
+          "non_insulin": {
+            "n": 53518,
+            "rmse": 28.0,
+            "mae": 18.97,
+            "wis": 10.516,
+            "cov90_pct": 91.02,
+            "parkes_A_pct": 78.45,
+            "parkes_B_pct": 19.9,
+            "parkes_AB_pct": 98.35
+          }
+        },
+        "ridge": {
+          "all": {
+            "n": 111354,
+            "rmse": 25.29,
+            "mae": 17.789,
+            "wis": 9.501,
+            "cov90_pct": 89.97,
+            "parkes_A_pct": 85.99,
+            "parkes_B_pct": 13.16,
+            "parkes_AB_pct": 99.15
+          },
+          "basal_insulin": {
+            "n": 55412,
+            "rmse": 26.2,
+            "mae": 18.31,
+            "wis": 9.736,
+            "cov90_pct": 90.04,
+            "parkes_A_pct": 88.11,
+            "parkes_B_pct": 11.26,
+            "parkes_AB_pct": 99.37
+          },
+          "non_insulin": {
+            "n": 53518,
+            "rmse": 24.275,
+            "mae": 17.239,
+            "wis": 9.26,
+            "cov90_pct": 89.82,
+            "parkes_A_pct": 83.53,
+            "parkes_B_pct": 15.35,
+            "parkes_AB_pct": 98.88
+          }
+        },
+        "lgbm_cqr": {
+          "all": {
+            "n": 111354,
+            "rmse": 23.864,
+            "mae": 16.634,
+            "wis": 8.329,
+            "cov90_pct": 90.33,
+            "parkes_A_pct": 88.03,
+            "parkes_B_pct": 11.28,
+            "parkes_AB_pct": 99.31
+          },
+          "basal_insulin": {
+            "n": 55412,
+            "rmse": 25.1,
+            "mae": 17.45,
+            "wis": 8.797,
+            "cov90_pct": 90.03,
+            "parkes_A_pct": 89.18,
+            "parkes_B_pct": 10.29,
+            "parkes_AB_pct": 99.47
+          },
+          "non_insulin": {
+            "n": 53518,
+            "rmse": 22.434,
+            "mae": 15.743,
+            "wis": 7.826,
+            "cov90_pct": 90.66,
+            "parkes_A_pct": 86.58,
+            "parkes_B_pct": 12.53,
+            "parkes_AB_pct": 99.11
+          }
+        }
+      },
+      "effective_time_gain": {
+        "persist": {
+          "effective_time_gain_min": 0.01,
+          "peak_lag_vs_target_min": -59.99,
+          "peak_xcorr": 1.0
+        },
+        "ridge": {
+          "effective_time_gain_min": 15.28,
+          "peak_lag_vs_target_min": -44.72,
+          "peak_xcorr": 0.9745
+        },
+        "lgbm_cqr": {
+          "effective_time_gain_min": 18.89,
+          "peak_lag_vs_target_min": -41.11,
+          "peak_xcorr": 0.9472
+        }
+      },
+      "events_grouped": {
+        "hypo70": {
+          "auroc_score": 0.9632,
+          "pareto_frontier": [
+            {
+              "n_episodes": 362,
+              "detected_episodes": 14,
+              "grouped_sensitivity_pct": 3.87,
+              "grouped_false_alerts": 1,
+              "grouped_fa_per_day": 0.001,
+              "mean_lead_time_min": 31.07,
+              "median_lead_time_min": 37.5,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.1,
+              "threshold": 0.654
+            },
+            {
+              "n_episodes": 362,
+              "detected_episodes": 161,
+              "grouped_sensitivity_pct": 44.48,
+              "grouped_false_alerts": 201,
+              "grouped_fa_per_day": 0.173,
+              "mean_lead_time_min": 22.73,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.25,
+              "threshold": 0.4144
+            },
+            {
+              "n_episodes": 362,
+              "detected_episodes": 199,
+              "grouped_sensitivity_pct": 54.97,
+              "grouped_false_alerts": 340,
+              "grouped_fa_per_day": 0.293,
+              "mean_lead_time_min": 25.1,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.5,
+              "threshold": 0.3656
+            },
+            {
+              "n_episodes": 362,
+              "detected_episodes": 288,
+              "grouped_sensitivity_pct": 79.56,
+              "grouped_false_alerts": 830,
+              "grouped_fa_per_day": 0.716,
+              "mean_lead_time_min": 28.75,
+              "median_lead_time_min": 30.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.0,
+              "threshold": 0.2918
+            },
+            {
+              "n_episodes": 362,
+              "detected_episodes": 342,
+              "grouped_sensitivity_pct": 94.48,
+              "grouped_false_alerts": 1466,
+              "grouped_fa_per_day": 1.264,
+              "mean_lead_time_min": 31.93,
+              "median_lead_time_min": 30.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.5,
+              "threshold": 0.2466
+            },
+            {
+              "n_episodes": 362,
+              "detected_episodes": 355,
+              "grouped_sensitivity_pct": 98.07,
+              "grouped_false_alerts": 1972,
+              "grouped_fa_per_day": 1.7,
+              "mean_lead_time_min": 35.49,
+              "median_lead_time_min": 45.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 2.0,
+              "threshold": 0.2194
+            }
+          ],
+          "at_050_fa_target": {
+            "all": {
+              "n_episodes": 362,
+              "detected_episodes": 199,
+              "grouped_sensitivity_pct": 54.97,
+              "grouped_false_alerts": 340,
+              "grouped_fa_per_day": 0.293,
+              "mean_lead_time_min": 25.1,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "threshold": 0.3656
+            },
+            "basal_insulin": {
+              "n_episodes": 125,
+              "detected_episodes": 58,
+              "grouped_sensitivity_pct": 46.4,
+              "grouped_false_alerts": 80,
+              "grouped_fa_per_day": 0.139,
+              "mean_lead_time_min": 26.38,
+              "median_lead_time_min": 15.0,
+              "patient_days": 577.21,
+              "threshold": 0.3656
+            },
+            "non_insulin": {
+              "n_episodes": 236,
+              "detected_episodes": 141,
+              "grouped_sensitivity_pct": 59.75,
+              "grouped_false_alerts": 256,
+              "grouped_fa_per_day": 0.459,
+              "mean_lead_time_min": 24.57,
+              "median_lead_time_min": 15.0,
+              "patient_days": 557.48,
+              "threshold": 0.3656
+            }
+          },
+          "persist_grouped_all": {
+            "n_episodes": 362,
+            "detected_episodes": 362,
+            "grouped_sensitivity_pct": 100.0,
+            "grouped_false_alerts": 82,
+            "grouped_fa_per_day": 0.071,
+            "mean_lead_time_min": 6.63,
+            "median_lead_time_min": 0.0,
+            "patient_days": 1159.94
+          }
+        },
+        "hyper180": {
+          "auroc_score": 0.9459,
+          "pareto_frontier": [
+            {
+              "n_episodes": 1789,
+              "detected_episodes": 832,
+              "grouped_sensitivity_pct": 46.51,
+              "grouped_false_alerts": 93,
+              "grouped_fa_per_day": 0.08,
+              "mean_lead_time_min": 10.75,
+              "median_lead_time_min": 0.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.1,
+              "threshold": 0.8703
+            },
+            {
+              "n_episodes": 1789,
+              "detected_episodes": 1083,
+              "grouped_sensitivity_pct": 60.54,
+              "grouped_false_alerts": 224,
+              "grouped_fa_per_day": 0.193,
+              "mean_lead_time_min": 14.74,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.25,
+              "threshold": 0.8122
+            },
+            {
+              "n_episodes": 1789,
+              "detected_episodes": 1303,
+              "grouped_sensitivity_pct": 72.83,
+              "grouped_false_alerts": 601,
+              "grouped_fa_per_day": 0.518,
+              "mean_lead_time_min": 19.48,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.5,
+              "threshold": 0.7307
+            },
+            {
+              "n_episodes": 1789,
+              "detected_episodes": 1489,
+              "grouped_sensitivity_pct": 83.23,
+              "grouped_false_alerts": 1012,
+              "grouped_fa_per_day": 0.872,
+              "mean_lead_time_min": 23.52,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.0,
+              "threshold": 0.6478
+            },
+            {
+              "n_episodes": 1789,
+              "detected_episodes": 1605,
+              "grouped_sensitivity_pct": 89.71,
+              "grouped_false_alerts": 1687,
+              "grouped_fa_per_day": 1.454,
+              "mean_lead_time_min": 27.85,
+              "median_lead_time_min": 30.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.5,
+              "threshold": 0.5755
+            },
+            {
+              "n_episodes": 1789,
+              "detected_episodes": 1674,
+              "grouped_sensitivity_pct": 93.57,
+              "grouped_false_alerts": 2256,
+              "grouped_fa_per_day": 1.945,
+              "mean_lead_time_min": 31.01,
+              "median_lead_time_min": 30.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 2.0,
+              "threshold": 0.5244
+            }
+          ],
+          "at_050_fa_target": {
+            "all": {
+              "n_episodes": 1789,
+              "detected_episodes": 1303,
+              "grouped_sensitivity_pct": 72.83,
+              "grouped_false_alerts": 601,
+              "grouped_fa_per_day": 0.518,
+              "mean_lead_time_min": 19.48,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "threshold": 0.7307
+            },
+            "basal_insulin": {
+              "n_episodes": 1047,
+              "detected_episodes": 844,
+              "grouped_sensitivity_pct": 80.61,
+              "grouped_false_alerts": 461,
+              "grouped_fa_per_day": 0.799,
+              "mean_lead_time_min": 21.68,
+              "median_lead_time_min": 15.0,
+              "patient_days": 577.21,
+              "threshold": 0.7307
+            },
+            "non_insulin": {
+              "n_episodes": 692,
+              "detected_episodes": 420,
+              "grouped_sensitivity_pct": 60.69,
+              "grouped_false_alerts": 136,
+              "grouped_fa_per_day": 0.244,
+              "mean_lead_time_min": 15.32,
+              "median_lead_time_min": 15.0,
+              "patient_days": 557.48,
+              "threshold": 0.7307
+            }
+          },
+          "persist_grouped_all": {
+            "n_episodes": 1789,
+            "detected_episodes": 1777,
+            "grouped_sensitivity_pct": 99.33,
+            "grouped_false_alerts": 163,
+            "grouped_fa_per_day": 0.141,
+            "mean_lead_time_min": 6.24,
+            "median_lead_time_min": 0.0,
+            "patient_days": 1159.94
+          }
+        },
+        "hyper250": {
+          "auroc_score": 0.9724,
+          "pareto_frontier": [
+            {
+              "n_episodes": 502,
+              "detected_episodes": 253,
+              "grouped_sensitivity_pct": 50.4,
+              "grouped_false_alerts": 40,
+              "grouped_fa_per_day": 0.034,
+              "mean_lead_time_min": 13.7,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.1,
+              "threshold": 0.7428
+            },
+            {
+              "n_episodes": 502,
+              "detected_episodes": 318,
+              "grouped_sensitivity_pct": 63.35,
+              "grouped_false_alerts": 116,
+              "grouped_fa_per_day": 0.1,
+              "mean_lead_time_min": 16.51,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.25,
+              "threshold": 0.6501
+            },
+            {
+              "n_episodes": 502,
+              "detected_episodes": 401,
+              "grouped_sensitivity_pct": 79.88,
+              "grouped_false_alerts": 300,
+              "grouped_fa_per_day": 0.259,
+              "mean_lead_time_min": 21.21,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 0.5,
+              "threshold": 0.5379
+            },
+            {
+              "n_episodes": 502,
+              "detected_episodes": 445,
+              "grouped_sensitivity_pct": 88.65,
+              "grouped_false_alerts": 599,
+              "grouped_fa_per_day": 0.516,
+              "mean_lead_time_min": 26.39,
+              "median_lead_time_min": 30.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.0,
+              "threshold": 0.4399
+            },
+            {
+              "n_episodes": 502,
+              "detected_episodes": 472,
+              "grouped_sensitivity_pct": 94.02,
+              "grouped_false_alerts": 1019,
+              "grouped_fa_per_day": 0.878,
+              "mean_lead_time_min": 33.05,
+              "median_lead_time_min": 30.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 1.5,
+              "threshold": 0.3473
+            },
+            {
+              "n_episodes": 502,
+              "detected_episodes": 485,
+              "grouped_sensitivity_pct": 96.61,
+              "grouped_false_alerts": 1316,
+              "grouped_fa_per_day": 1.135,
+              "mean_lead_time_min": 35.72,
+              "median_lead_time_min": 30.0,
+              "patient_days": 1159.94,
+              "cal_fa_target": 2.0,
+              "threshold": 0.3042
+            }
+          ],
+          "at_050_fa_target": {
+            "all": {
+              "n_episodes": 502,
+              "detected_episodes": 401,
+              "grouped_sensitivity_pct": 79.88,
+              "grouped_false_alerts": 300,
+              "grouped_fa_per_day": 0.259,
+              "mean_lead_time_min": 21.21,
+              "median_lead_time_min": 15.0,
+              "patient_days": 1159.94,
+              "threshold": 0.5379
+            },
+            "basal_insulin": {
+              "n_episodes": 378,
+              "detected_episodes": 314,
+              "grouped_sensitivity_pct": 83.07,
+              "grouped_false_alerts": 247,
+              "grouped_fa_per_day": 0.428,
+              "mean_lead_time_min": 21.5,
+              "median_lead_time_min": 15.0,
+              "patient_days": 577.21,
+              "threshold": 0.5379
+            },
+            "non_insulin": {
+              "n_episodes": 101,
+              "detected_episodes": 68,
+              "grouped_sensitivity_pct": 67.33,
+              "grouped_false_alerts": 52,
+              "grouped_fa_per_day": 0.093,
+              "mean_lead_time_min": 20.07,
+              "median_lead_time_min": 15.0,
+              "patient_days": 557.48,
+              "threshold": 0.5379
+            }
+          },
+          "persist_grouped_all": {
+            "n_episodes": 502,
+            "detected_episodes": 500,
+            "grouped_sensitivity_pct": 99.6,
+            "grouped_false_alerts": 61,
+            "grouped_fa_per_day": 0.053,
+            "mean_lead_time_min": 4.5,
+            "median_lead_time_min": 0.0,
+            "patient_days": 1159.94
+          }
+        }
+      }
+    }
+  },
+  "t1d_zeroshot_results": {
+    "horizon_30min": {
+      "models": {
+        "persist": {
+          "n": 15561,
+          "rmse": 20.828,
+          "mae": 14.556,
+          "wis": 14.556,
+          "cov90_pct": 6.49,
+          "parkes_A_pct": 91.05,
+          "parkes_B_pct": 8.42,
+          "parkes_AB_pct": 99.47
+        },
+        "lgbm_cqr_zeroshot": {
+          "n": 15561,
+          "rmse": 15.571,
+          "mae": 11.298,
+          "wis": 5.703,
+          "cov90_pct": 86.49,
+          "parkes_A_pct": 95.65,
+          "parkes_B_pct": 4.15,
+          "parkes_AB_pct": 99.8
+        }
+      },
+      "effective_time_gain": {
+        "persist": {
+          "effective_time_gain_min": 0.01,
+          "peak_lag_vs_target_min": -29.99,
+          "peak_xcorr": 1.0
+        },
+        "lgbm_cqr_zeroshot": {
+          "effective_time_gain_min": 13.11,
+          "peak_lag_vs_target_min": -16.89,
+          "peak_xcorr": 0.9925
+        }
+      },
+      "events_grouped_zeroshot": {
+        "hypo70": {
+          "auroc_score": 0.9877,
+          "lgbm_dual_speed_at_t2d_050_thr": {
+            "n_episodes": 152,
+            "detected_episodes": 76,
+            "grouped_sensitivity_pct": 50.0,
+            "grouped_false_alerts": 10,
+            "grouped_fa_per_day": 0.062,
+            "mean_lead_time_min": 4.14,
+            "median_lead_time_min": 0.0,
+            "patient_days": 162.09,
+            "threshold_from_t2d_050": 0.416
+          },
+          "persist_grouped": {
+            "n_episodes": 152,
+            "detected_episodes": 151,
+            "grouped_sensitivity_pct": 99.34,
+            "grouped_false_alerts": 17,
+            "grouped_fa_per_day": 0.105,
+            "mean_lead_time_min": 0.99,
+            "median_lead_time_min": 0.0,
+            "patient_days": 162.09
+          }
+        },
+        "hyper180": {
+          "auroc_score": 0.9901,
+          "lgbm_dual_speed_at_t2d_050_thr": {
+            "n_episodes": 285,
+            "detected_episodes": 265,
+            "grouped_sensitivity_pct": 92.98,
+            "grouped_false_alerts": 44,
+            "grouped_fa_per_day": 0.271,
+            "mean_lead_time_min": 9.79,
+            "median_lead_time_min": 15.0,
+            "patient_days": 162.09,
+            "threshold_from_t2d_050": 0.6937
+          },
+          "persist_grouped": {
+            "n_episodes": 285,
+            "detected_episodes": 285,
+            "grouped_sensitivity_pct": 100.0,
+            "grouped_false_alerts": 18,
+            "grouped_fa_per_day": 0.111,
+            "mean_lead_time_min": 1.89,
+            "median_lead_time_min": 0.0,
+            "patient_days": 162.09
+          }
+        },
+        "hyper250": {
+          "auroc_score": 0.9905,
+          "lgbm_dual_speed_at_t2d_050_thr": {
+            "n_episodes": 172,
+            "detected_episodes": 160,
+            "grouped_sensitivity_pct": 93.02,
+            "grouped_false_alerts": 73,
+            "grouped_fa_per_day": 0.45,
+            "mean_lead_time_min": 13.78,
+            "median_lead_time_min": 15.0,
+            "patient_days": 162.09,
+            "threshold_from_t2d_050": 0.5028
+          },
+          "persist_grouped": {
+            "n_episodes": 172,
+            "detected_episodes": 172,
+            "grouped_sensitivity_pct": 100.0,
+            "grouped_false_alerts": 17,
+            "grouped_fa_per_day": 0.105,
+            "mean_lead_time_min": 1.92,
+            "median_lead_time_min": 0.0,
+            "patient_days": 162.09
+          }
+        }
+      }
+    },
+    "horizon_60min": {
+      "models": {
+        "persist": {
+          "n": 15561,
+          "rmse": 36.239,
+          "mae": 25.524,
+          "wis": 25.524,
+          "cov90_pct": 3.55,
+          "parkes_A_pct": 77.15,
+          "parkes_B_pct": 18.82,
+          "parkes_AB_pct": 95.97
+        },
+        "lgbm_cqr_zeroshot": {
+          "n": 15561,
+          "rmse": 30.408,
+          "mae": 22.309,
+          "wis": 11.296,
+          "cov90_pct": 82.42,
+          "parkes_A_pct": 83.11,
+          "parkes_B_pct": 13.29,
+          "parkes_AB_pct": 96.39
+        }
+      },
+      "effective_time_gain": {
+        "persist": {
+          "effective_time_gain_min": 0.01,
+          "peak_lag_vs_target_min": -59.99,
+          "peak_xcorr": 1.0
+        },
+        "lgbm_cqr_zeroshot": {
+          "effective_time_gain_min": 17.05,
+          "peak_lag_vs_target_min": -42.95,
+          "peak_xcorr": 0.9777
+        }
+      },
+      "events_grouped_zeroshot": {
+        "hypo70": {
+          "auroc_score": 0.9579,
+          "lgbm_dual_speed_at_t2d_050_thr": {
+            "n_episodes": 152,
+            "detected_episodes": 16,
+            "grouped_sensitivity_pct": 10.53,
+            "grouped_false_alerts": 2,
+            "grouped_fa_per_day": 0.012,
+            "mean_lead_time_min": 13.12,
+            "median_lead_time_min": 0.0,
+            "patient_days": 162.09,
+            "threshold_from_t2d_050": 0.3656
+          },
+          "persist_grouped": {
+            "n_episodes": 152,
+            "detected_episodes": 151,
+            "grouped_sensitivity_pct": 99.34,
+            "grouped_false_alerts": 13,
+            "grouped_fa_per_day": 0.08,
+            "mean_lead_time_min": 5.07,
+            "median_lead_time_min": 0.0,
+            "patient_days": 162.09
+          }
+        },
+        "hyper180": {
+          "auroc_score": 0.9601,
+          "lgbm_dual_speed_at_t2d_050_thr": {
+            "n_episodes": 286,
+            "detected_episodes": 236,
+            "grouped_sensitivity_pct": 82.52,
+            "grouped_false_alerts": 56,
+            "grouped_fa_per_day": 0.345,
+            "mean_lead_time_min": 17.35,
+            "median_lead_time_min": 15.0,
+            "patient_days": 162.09,
+            "threshold_from_t2d_050": 0.7307
+          },
+          "persist_grouped": {
+            "n_episodes": 286,
+            "detected_episodes": 285,
+            "grouped_sensitivity_pct": 99.65,
+            "grouped_false_alerts": 14,
+            "grouped_fa_per_day": 0.086,
+            "mean_lead_time_min": 9.16,
+            "median_lead_time_min": 0.0,
+            "patient_days": 162.09
+          }
+        },
+        "hyper250": {
+          "auroc_score": 0.9629,
+          "lgbm_dual_speed_at_t2d_050_thr": {
+            "n_episodes": 171,
+            "detected_episodes": 130,
+            "grouped_sensitivity_pct": 76.02,
+            "grouped_false_alerts": 44,
+            "grouped_fa_per_day": 0.271,
+            "mean_lead_time_min": 17.54,
+            "median_lead_time_min": 15.0,
+            "patient_days": 162.09,
+            "threshold_from_t2d_050": 0.5379
+          },
+          "persist_grouped": {
+            "n_episodes": 171,
+            "detected_episodes": 171,
+            "grouped_sensitivity_pct": 100.0,
+            "grouped_false_alerts": 17,
+            "grouped_fa_per_day": 0.105,
+            "mean_lead_time_min": 6.4,
+            "median_lead_time_min": 0.0,
+            "patient_days": 162.09
+          }
+        }
+      }
+    }
+  }
+}

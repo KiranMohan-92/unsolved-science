@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20006",
+  "contribution_type": "wet_lab_prediction",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon"
+  ],
+  "summary": "Prospective clinical prediction for HLTH-20006 (T2D + T1D CGM alerting): strictly patient-disjoint 5-fold CV on ShanghaiT2DM (n=100, 111,354 samples) with 4h-IOB/2h-COB LightGBM+CQR dual-speed 30-min refractory alerting achieves 78.79% grouped hypo (<70 mg/dL) sensitivity at 0.217 FA/day (basal-insulin 83.20% at 0.139 FA/day), +13.88 min demeaned time gain, and 99.93% Parkes A+B.",
+  "date": "2026-12-01",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon + Swarm)",
+  "artifact_file": "artifacts/kiranmohan-92-shanghai-t2dm-refractory-alerter/repro.json",
+  "proof_file": "artifacts/kiranmohan-92-shanghai-t2dm-refractory-alerter/solve_t2d_v2.py",
+  "prediction_card": {
+    "prediction": "In a prospective multi-center Type 2 Diabetes CGM validation cohort (n >= 50 insulin- or sulfonylurea-treated T2D adults over >= 14 days), the frozen causal 4h-IOB/2h-COB LightGBM+CQR dual-speed 30-min refractory event alerter achieves >= 75% grouped Level 1 hypoglycemia (< 70 mg/dL, >= 15-30 min) sensitivity at <= 0.50 grouped false alerts per patient-day, >= 10 min demeaned effective time gain, and >= 98% Parkes Zone A+B accuracy.",
+    "falsification_criterion": "Refuted if prospective grouped Level 1 hypoglycemia sensitivity falls below 70% at the prespecified <= 0.50 grouped false alerts/patient-day operating point, if demeaned cross-correlation effective time gain is <= 2.0 min (lag or constant-bias artifact), or if Parkes Zone A+B falls below 98.0% (p < 0.05 on patient-clustered bootstrap).",
+    "minimal_protocol": "Run shadow-mode prospective CGM logging with meal/insulin timestamps in >= 50 outpatient T2D adults (stratified by basal-insulin vs. non-insulin therapy) for >= 14 days each; score frozen causal outputs patient-disjoint using grouped episode sensitivity, 30-min refractory false alerts/patient-day, Parkes Error Grid, and demeaned cross-correlation lag."
+  },
+  "references": [
+    "https://figshare.com/articles/dataset/Diabetes_Datasets-ShanghaiT1DM_and_ShanghaiT2DM/20444397"
+  ]
+}
