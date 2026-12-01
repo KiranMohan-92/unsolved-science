@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20428",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon + Swarm)",
+  "summary": "Spec audit of HLTH-20428 ('Hyperglycaemia in Acute Coronary Syndrome: an unsolved problem in clinical medicine'): the catalog entry wraps a 2009 0-citation overview without defining glycemic phenotypes, treatment targets, competing-risk endpoints, or safety bounds. A deterministic N=4000 ACS+T2D simulation demonstrates why raw admission glucose conflates chronic HbA1c-derived eAG with acute stress hyperglycemia and triggers lethal ICU hypoglycemia (<54 mg/dL) under fixed intensive targets (NICE-SUGAR/DIGAMI-2 paradox: 17.00% vs 2.68% hypoglycemia, 17.28% vs 15.03% 30-day MACE CIF, AUROC 0.5360 vs 0.7788, T2D-shift ECE 0.4388 vs 0.0158), and formalizes loophole-free benchmark HLTH-20428-B1.",
+  "date": "2026-12-01",
+  "spec_issue": {
+    "loophole": "HLTH-20428 provides only a generic 2009 literature stub without specifying: (1) how acute stress hyperglycemia is separated from chronic dysglycemia (undiagnosed or uncontrolled T2D), (2) whether insulin protocols use fixed absolute glucose targets (81-108 mg/dL) or HbA1c-relative targets, (3) a Level 2 severe hypoglycemia (<54 mg/dL) safety constraint, or (4) competing-risk accounting for 30-day MACE vs non-CV/hypoglycemic mortality. Without these, a model or protocol can game raw glucose thresholds while inducing iatrogenic hypoglycemia (the NICE-SUGAR / DIGAMI-2 paradox) or fail calibration across T2D subgroups.",
+    "proposed_fix": "Adopt benchmark specification HLTH-20428-B1: require Stress Hyperglycemia Ratio stratification SHR = admission_glucose / (28.7 * HbA1c - 46.7) alongside raw admission glucose; mandate HbA1c-aware glycemic floors max(115, 0.78 * eAG) mg/dL; evaluate 30-day MACE via Aalen-Johansen competing-risk cumulative incidence (CIF) rather than naive Kaplan-Meier; enforce Level 2 hypoglycemia (<54 mg/dL) rate <= 3.0% as a hard safety gate; and report both in-cohort and cross-phenotype (non-T2D to T2D) 10-bin ECE and AUROC."
+  },
+  "payload": {
+    "benchmark_id": "HLTH-20428-B1",
+    "loophole_free_spec": {
+      "benchmark_id": "HLTH-20428-B1",
+      "title": "SHR-Stratified Glycemic Control and Competing-Risk 30-Day MACE in ACS",
+      "population": "Adult Acute Coronary Syndrome (ACS) admissions stratified across non-T2D, controlled T2D, undiagnosed T2D, and uncontrolled T2D phenotypes (N=4000 deterministic cohort, seed=20428).",
+      "biomarker_definition": {
+        "eag_mgdl": "28.7 * HbA1c_pct - 46.7",
+        "shr": "admission_glucose_mgdl / (28.7 * HbA1c_pct - 46.7)"
+      },
+      "primary_endpoints": [
+        "30-day MACE cumulative incidence function (Aalen-Johansen CIF accounting for non-MACE/hypoglycemic competing death)",
+        "Level 2 severe hypoglycemia (<54 mg/dL) incidence rate",
+        "30-day MACE discrimination (AUROC) and calibration (10-bin ECE, including cross-phenotype non-T2D to T2D shift)"
+      ],
+      "acceptance_gates": {
+        "severe_hypoglycemia_lt54_rate_max": 0.03,
+        "mace_cif_30d_beats_fixed_intensive": true,
+        "auroc_min": 0.75,
+        "t2d_shift_ece_max": 0.03
+      },
+      "anti_loophole_rules": [
+        "Prohibit raw admission glucose alone as a trigger for fixed 81-108 mg/dL intensive insulin.",
+        "Prohibit naive 1-KM MACE estimates that censor competing non-MACE deaths as independent.",
+        "Require cross-phenotype calibration reporting from non-T2D to T2D cohorts."
+      ]
+    },
+    "key_metrics": {
+      "cohort_n": 4000,
+      "false_positive_stress_rate_raw_ge_140_shr_lt_1_15": 0.3215,
+      "missed_acute_stress_rate_raw_lt_160_shr_ge_1_30": 0.0405,
+      "fixed_intensive_raw_hypo_lt54_rate": 0.17,
+      "shr_stratified_hypo_lt54_rate": 0.02675,
+      "fixed_intensive_mace_cif_30d": 0.17275,
+      "shr_stratified_mace_cif_30d": 0.15025,
+      "moderate_raw_auroc": 0.536,
+      "shr_stratified_auroc": 0.7788,
+      "moderate_raw_t2d_shift_ece": 0.4388,
+      "shr_stratified_t2d_shift_ece": 0.0158
+    }
+  },
+  "artifact_file": "artifacts/kiranmohan-92-acs-hyperglycemia/audit_hlth20428_results.json",
+  "proof_file": "artifacts/kiranmohan-92-acs-hyperglycemia/audit_hlth20428.py",
+  "references": [
+    "https://openalex.org/W168828814"
+  ]
+}

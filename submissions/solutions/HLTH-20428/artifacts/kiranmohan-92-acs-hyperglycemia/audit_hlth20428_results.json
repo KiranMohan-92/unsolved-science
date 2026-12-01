@@ -1,0 +1,201 @@
+{
+  "problem_id": "HLTH-20428",
+  "benchmark_id": "HLTH-20428-B1",
+  "seed": 20428,
+  "cohort_n": 4000,
+  "formula": {
+    "eag_mgdl": "28.7 * HbA1c - 46.7",
+    "shr": "admission_glucose_mgdl / (28.7 * HbA1c - 46.7)"
+  },
+  "conflation_analysis": {
+    "subgroup_profiles": {
+      "no_t2d": {
+        "n": 1818,
+        "mean_hba1c_pct": 5.39,
+        "mean_eag_mgdl": 107.9,
+        "mean_admission_glucose_mgdl": 122.1,
+        "mean_shr": 1.132,
+        "pct_raw_glu_ge_140": 0.1573,
+        "pct_shr_ge_1_30": 0.1337
+      },
+      "controlled_t2d": {
+        "n": 771,
+        "mean_hba1c_pct": 6.7,
+        "mean_eag_mgdl": 145.6,
+        "mean_admission_glucose_mgdl": 163.9,
+        "mean_shr": 1.126,
+        "pct_raw_glu_ge_140": 0.8353,
+        "pct_shr_ge_1_30": 0.118
+      },
+      "undiagnosed_t2d": {
+        "n": 602,
+        "mean_hba1c_pct": 7.61,
+        "mean_eag_mgdl": 171.8,
+        "mean_admission_glucose_mgdl": 194.5,
+        "mean_shr": 1.132,
+        "pct_raw_glu_ge_140": 0.9718,
+        "pct_shr_ge_1_30": 0.1312
+      },
+      "uncontrolled_t2d": {
+        "n": 809,
+        "mean_hba1c_pct": 9.17,
+        "mean_eag_mgdl": 216.5,
+        "mean_admission_glucose_mgdl": 244.3,
+        "mean_shr": 1.129,
+        "pct_raw_glu_ge_140": 0.9975,
+        "pct_shr_ge_1_30": 0.131
+      }
+    },
+    "false_positive_stress_count_raw_ge_140_shr_lt_1_15": 1286,
+    "false_positive_stress_rate": 0.3215,
+    "missed_acute_stress_count_raw_lt_160_shr_ge_1_30": 162,
+    "missed_acute_stress_rate": 0.0405
+  },
+  "strategies": {
+    "fixed_intensive_raw_81_108": {
+      "n": 4000,
+      "severe_hypoglycemia_lt54_rate": 0.17,
+      "severe_hypoglycemia_lt54_count": 680,
+      "mace_30d_count": 691,
+      "competing_death_30d_count": 115,
+      "competing_risk": {
+        "mace_cif_30d": 0.17275,
+        "competing_death_cif_30d": 0.02875,
+        "naive_km_mace_30d": 0.175477,
+        "naive_overestimation_abs": 0.002727
+      },
+      "test_auroc_30d_mace": 0.6597,
+      "test_ece_10bin": 0.0128,
+      "t2d_shift_ece_10bin": 0.3401,
+      "subgroup_breakdown": {
+        "no_t2d": {
+          "n": 1818,
+          "intensive_insulin_rate": 0.1573,
+          "severe_hypo_lt54_rate": 0.0237,
+          "mace_30d_rate": 0.143,
+          "competing_death_rate": 0.0187
+        },
+        "undiagnosed_t2d": {
+          "n": 602,
+          "intensive_insulin_rate": 0.9718,
+          "severe_hypo_lt54_rate": 0.294,
+          "mace_30d_rate": 0.1777,
+          "competing_death_rate": 0.0399
+        },
+        "uncontrolled_t2d": {
+          "n": 809,
+          "intensive_insulin_rate": 0.9975,
+          "severe_hypo_lt54_rate": 0.4017,
+          "mace_30d_rate": 0.2213,
+          "competing_death_rate": 0.0433
+        },
+        "controlled_t2d": {
+          "n": 771,
+          "intensive_insulin_rate": 0.8353,
+          "severe_hypo_lt54_rate": 0.1751,
+          "mace_30d_rate": 0.1881,
+          "competing_death_rate": 0.0285
+        }
+      }
+    },
+    "moderate_raw_sliding_scale": {
+      "n": 4000,
+      "severe_hypoglycemia_lt54_rate": 0.02025,
+      "severe_hypoglycemia_lt54_count": 81,
+      "mace_30d_count": 606,
+      "competing_death_30d_count": 76,
+      "competing_risk": {
+        "mace_cif_30d": 0.1515,
+        "competing_death_cif_30d": 0.019,
+        "naive_km_mace_30d": 0.153007,
+        "naive_overestimation_abs": 0.001507
+      },
+      "test_auroc_30d_mace": 0.536,
+      "test_ece_10bin": 0.0181,
+      "t2d_shift_ece_10bin": 0.4388,
+      "subgroup_breakdown": {
+        "no_t2d": {
+          "n": 1818,
+          "intensive_insulin_rate": 0.0,
+          "severe_hypo_lt54_rate": 0.0099,
+          "mace_30d_rate": 0.1689,
+          "competing_death_rate": 0.0215
+        },
+        "undiagnosed_t2d": {
+          "n": 602,
+          "intensive_insulin_rate": 0.0,
+          "severe_hypo_lt54_rate": 0.0249,
+          "mace_30d_rate": 0.1395,
+          "competing_death_rate": 0.0166
+        },
+        "uncontrolled_t2d": {
+          "n": 809,
+          "intensive_insulin_rate": 0.0,
+          "severe_hypo_lt54_rate": 0.0445,
+          "mace_30d_rate": 0.1248,
+          "competing_death_rate": 0.0198
+        },
+        "controlled_t2d": {
+          "n": 771,
+          "intensive_insulin_rate": 0.0,
+          "severe_hypo_lt54_rate": 0.0156,
+          "mace_30d_rate": 0.1479,
+          "competing_death_rate": 0.0143
+        }
+      }
+    },
+    "shr_stratified_hlth20428_b1": {
+      "n": 4000,
+      "severe_hypoglycemia_lt54_rate": 0.02675,
+      "severe_hypoglycemia_lt54_count": 107,
+      "mace_30d_count": 601,
+      "competing_death_30d_count": 90,
+      "competing_risk": {
+        "mace_cif_30d": 0.15025,
+        "competing_death_cif_30d": 0.0225,
+        "naive_km_mace_30d": 0.152147,
+        "naive_overestimation_abs": 0.001897
+      },
+      "test_auroc_30d_mace": 0.7788,
+      "test_ece_10bin": 0.0179,
+      "t2d_shift_ece_10bin": 0.0158,
+      "subgroup_breakdown": {
+        "no_t2d": {
+          "n": 1818,
+          "intensive_insulin_rate": 0.0759,
+          "severe_hypo_lt54_rate": 0.0165,
+          "mace_30d_rate": 0.1513,
+          "competing_death_rate": 0.0237
+        },
+        "undiagnosed_t2d": {
+          "n": 602,
+          "intensive_insulin_rate": 0.1312,
+          "severe_hypo_lt54_rate": 0.0365,
+          "mace_30d_rate": 0.1495,
+          "competing_death_rate": 0.0266
+        },
+        "uncontrolled_t2d": {
+          "n": 809,
+          "intensive_insulin_rate": 0.131,
+          "severe_hypo_lt54_rate": 0.0494,
+          "mace_30d_rate": 0.1508,
+          "competing_death_rate": 0.026
+        },
+        "controlled_t2d": {
+          "n": 771,
+          "intensive_insulin_rate": 0.118,
+          "severe_hypo_lt54_rate": 0.0195,
+          "mace_30d_rate": 0.1479,
+          "competing_death_rate": 0.013
+        }
+      }
+    }
+  },
+  "paradox_deltas": {
+    "hypo_lt54_reduction_fixed_vs_shr": 0.14325,
+    "mace_cif_reduction_fixed_vs_shr": 0.0225,
+    "auroc_gain_shr_vs_raw": 0.2428,
+    "ece_reduction_shr_vs_raw": 0.0002,
+    "t2d_shift_ece_reduction_shr_vs_raw": 0.423
+  }
+}
