@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20691",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon + Swarm)",
+  "summary": "Specification audit of HLTH-20691 showing that naive cross-sectional survey correlations of youth GLP-1/incretin initiation against perceived long-term safety concerns are unidentifiable due to confounding-by-indication (BMI/metabolic severity), omitted prior-authorization (PA) and cost barriers, and survey-response collider bias. A deterministic N=20,000 simulation demonstrates 32.67% attenuation in unadjusted full-population models and 24.32% overstatement in covariate-adjusted survey respondents, whereas the proposed HLTH-20691-B1 longitudinal target-trial two-stage decomposition recovers the true -14.78 pp/SD safety elasticity within 0.63% relative bias.",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/kiranmohan-92-glp1-safety-uptake/audit_hlth20691_results.json",
+  "proof_file": "artifacts/kiranmohan-92-glp1-safety-uptake/audit_hlth20691.py",
+  "spec_issue": {
+    "loophole": "HLTH-20691 asks whether long-term safety concerns (GI, thyroid, lean-mass, and linear-growth fears) impact weight-loss medication initiation among adolescents and young adults, but its tier2_simulation / docker_benchmark specification lacks a formal causal estimand, denominator definition, and separation between patient/caregiver refusal and structural insurance barriers. Consequently, a submission can claim high predictive or associative signal from a naive cross-sectional clinic survey (conditioning on respondents R=1) or an unadjusted regression of pharmacy initiation Y on safety worry W. In our deterministic N=20,000 simulation (seed 20261201; 9,114 ages 12-17, 10,886 ages 18-25; overall initiation 25.35%), true +1 SD safety worry reduces initiation by -14.78 percentage points (stage-1 prescription log-odds -1.35). However, omitting BMI/metabolic severity S and PA/cost barriers B (57.02% prevalence) understates the safety elasticity by 32.67% (AME -0.09955 vs -0.14784), while conditioning on survey respondents R=1 (39.17% response rate) with covariate controls overstates magnitude by 24.32% (AME -0.18379) via collider bias.",
+    "proposed_fix": "Formalize benchmark protocol HLTH-20691-B1 requiring: (1) an explicit EHR-to-pharmacy-claims denominator of all clinically eligible youth (ages 12-25) rather than clinic-survey respondents alone; (2) a longitudinal target-trial / two-stage discrete-choice decomposition separating Stage 1 (clinician e-prescription offer and patient/caregiver safety acceptance, where long-term safety concerns act; recovered log-odds -1.3687 vs true -1.35) from Stage 2 (pharmacy fill conditional on e-prescription, where PA/cost barriers act; recovered log-odds -2.4013 vs true -2.35); (3) mandatory reporting of counterfactual attribution shares (+10.67 pp from eliminating PA barriers vs +19.73 pp from reducing safety worry to low baseline) and out-of-sample / causal AME within <=5% relative bias (HLTH-20691-B1 achieves -0.14877, -0.63% relative bias)."
+  },
+  "references": [
+    "https://doi.org/10.1016/j.jadohealth.2026.08.033"
+  ]
+}

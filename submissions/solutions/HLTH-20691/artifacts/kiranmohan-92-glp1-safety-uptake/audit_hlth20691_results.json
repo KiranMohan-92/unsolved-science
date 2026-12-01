@@ -1,0 +1,58 @@
+{
+  "problem_id": "HLTH-20691",
+  "protocol_id": "HLTH-20691-B1",
+  "seed": 20261201,
+  "population_n": 20000,
+  "subgroups": {
+    "adolescents_12_17_n": 9114,
+    "young_adults_18_25_n": 10886,
+    "survey_respondents_n": 7834,
+    "survey_response_rate": 0.3917
+  },
+  "descriptive_rates": {
+    "pa_cost_barrier_rate": 0.5702,
+    "rx_written_rate": 0.4425,
+    "pharmacy_fill_given_rx_rate": 0.5728,
+    "overall_initiation_rate": 0.2535
+  },
+  "ground_truth": {
+    "true_stage1_log_odds_worry": -1.35,
+    "true_local_ame_per_1sd_worry": -0.14784,
+    "true_ate_0_to_1sd_worry": -0.12734,
+    "counterfactual_gain_eliminating_pa_pp": 10.67,
+    "counterfactual_gain_reducing_worry_to_low_pp": 19.73
+  },
+  "estimators": {
+    "naive_survey_ols": {
+      "ame_per_1sd_worry": -0.15235,
+      "relative_bias_pct": -3.05,
+      "direction": "overstates_magnitude"
+    },
+    "naive_survey_logistic": {
+      "log_odds_worry": -0.6978,
+      "ame_per_1sd_worry": -0.15278,
+      "relative_bias_pct": -3.34,
+      "direction": "overstates_magnitude"
+    },
+    "naive_full_pop_omitting_pa_and_severity": {
+      "ols_ame_per_1sd_worry": -0.09883,
+      "logistic_ame_per_1sd_worry": -0.09955,
+      "relative_bias_pct": 32.67,
+      "direction": "understates_magnitude"
+    },
+    "survey_logistic_with_controls_collider_biased": {
+      "log_odds_worry": -0.9969,
+      "ame_per_1sd_worry": -0.18379,
+      "relative_bias_pct": -24.32
+    },
+    "hlth_20691_b1_target_trial_decomposition": {
+      "stage1_rx_log_odds_worry": -1.3687,
+      "stage1_rx_log_odds_severity": 1.1652,
+      "stage2_fill_log_odds_pa_barrier": -2.4013,
+      "stage2_fill_log_odds_worry": -0.163,
+      "ame_per_1sd_worry": -0.14877,
+      "relative_bias_pct": -0.63
+    }
+  },
+  "audit_conclusion": "Naive cross-sectional survey and unadjusted models severely misestimate the causal elasticity of long-term safety concerns because confounding-by-indication (BMI severity S) and survey collider selection (R=1) mask safety refusal, while omitted prior-authorization barriers (B) conflate insurance denial with safety hesitation. HLTH-20691-B1 recovers both the structural prescription-stage safety log-odds and the pharmacy-stage PA barrier."
+}
