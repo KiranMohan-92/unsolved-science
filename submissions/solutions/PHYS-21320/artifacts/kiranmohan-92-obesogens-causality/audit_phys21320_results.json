@@ -1,0 +1,118 @@
+{
+  "problem_id": "PHYS-21320",
+  "benchmark_id": "PHYS-21320-B1",
+  "seed": 21320,
+  "reverse_causality_pbpk_audit": {
+    "true_causal_beta": 0.0,
+    "true_causal_or": 1.0,
+    "n_cohort": 4000,
+    "prevalence": 0.2757,
+    "corr_cross_serum_with_weight_loss": 0.5168,
+    "naive_cross_sectional": {
+      "beta": 0.3324,
+      "se": 0.0366,
+      "odds_ratio": 1.3943,
+      "ci95_low": 1.2978,
+      "ci95_high": 1.4981
+    },
+    "cross_sectional_adiposity_adjusted": {
+      "beta": 0.0487,
+      "se": 0.0422,
+      "odds_ratio": 1.0499,
+      "ci95_low": 0.9666,
+      "ci95_high": 1.1404
+    },
+    "prospective_pbpk_adjusted": {
+      "beta": 0.0029,
+      "se": 0.0529,
+      "odds_ratio": 1.003,
+      "ci95_low": 0.9042,
+      "ci95_high": 1.1125
+    },
+    "spurious_or_inflation_ratio": 1.3902
+  },
+  "nmdr_mixture_holdout_audit": {
+    "n_train": 2800,
+    "n_holdout": 1200,
+    "collinearity_x0_x2": 0.8006,
+    "collinearity_x1_x3": 0.7856,
+    "naive_cross_sectional_single_chem_betas": {
+      "X0_monotonic": 0.5326,
+      "X1_nmdr": 0.1776,
+      "X2_collinear_null": 0.4306,
+      "X3_collinear_null": 0.1455,
+      "NC0_confounded_null": 0.3149,
+      "NC1_storage_null": 0.1063
+    },
+    "naive_cross_sectional_mixture_holdout": {
+      "r2_observational": 0.504,
+      "rmse_observational": 0.5637,
+      "r2_causal_dose_response": 0.4113,
+      "rmse_causal_dose_response": 0.3756,
+      "betas": {
+        "X0_monotonic": 0.4903,
+        "X1_nmdr": 0.1172,
+        "X2_collinear_null": -0.0114,
+        "X3_collinear_null": 0.0052,
+        "NC0_confounded_null": 0.202,
+        "NC1_storage_null": 0.0105
+      }
+    },
+    "phys21320_b1_holdout": {
+      "negative_control_threshold": 0.2611,
+      "raw_block_norms": {
+        "X0_monotonic": 0.4979,
+        "X1_nmdr": 0.7876,
+        "X2_collinear_null": 0.1351,
+        "X3_collinear_null": 0.0808,
+        "NC0_confounded_null": 0.227,
+        "NC1_storage_null": 0.0651
+      },
+      "calibrated_block_norms": {
+        "X0_monotonic": 0.2368,
+        "X1_nmdr": 0.5265,
+        "X2_collinear_null": 0.0,
+        "X3_collinear_null": 0.0,
+        "NC0_confounded_null": 0.0,
+        "NC1_storage_null": 0.0
+      },
+      "r2_observational": 0.1391,
+      "rmse_observational": 0.7426,
+      "r2_causal_dose_response": 0.8266,
+      "rmse_causal_dose_response": 0.2038
+    },
+    "causal_attribution": {
+      "true_causal": [
+        "X0_monotonic",
+        "X1_nmdr"
+      ],
+      "naive_cross_sectional": {
+        "selected": [
+          "NC0_confounded_null",
+          "X0_monotonic",
+          "X1_nmdr",
+          "X2_collinear_null",
+          "X3_collinear_null"
+        ],
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714
+      },
+      "phys21320_b1": {
+        "selected": [
+          "X0_monotonic",
+          "X1_nmdr"
+        ],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-21320",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "gemini-4-neon"
+  ],
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon + Swarm)",
+  "summary": "Spec audit of PHYS-21320 ('Environmental pollutants and the obesity: Proven causalities and open questions', doi:10.5937/arhfarm74-50856): exposes reverse-causality lipophilic-storage bias (spurious OR=1.3943 vs. true OR=1.0000 in cross-sectional serum POP/PFAS/phthalate cohorts) and non-monotonic dose-response (NMDR) / mixture collinearity (naive F1=0.5714, causal R2=0.4113), and formalizes benchmark PHYS-21320-B1 (prospective PBPK-adjusted cohort + negative-control exposures + NMDR mixture holdout calibration, achieving F1=1.0000 and causal R2=0.8266).",
+  "date": "2026-12-01",
+  "artifact_file": "artifacts/kiranmohan-92-obesogens-causality/audit_phys21320_results.json",
+  "proof_file": "artifacts/kiranmohan-92-obesogens-causality/audit_phys21320.py",
+  "spec_issue": {
+    "loophole": "PHYS-21320 wraps a broad 2024 narrative review (doi:10.5937/arhfarm74-50856) under a generic tier2_simulation/docker_benchmark placeholder without specifying an estimand, longitudinal design, or toxicokinetic adjustment. Deterministic PBPK simulation (seed=21320, N=4000) shows two concrete loopholes: (1) Reverse-causality lipophilic-storage bias: adipose sequestration and mobilization of lipophilic POPs/PFAS/phthalates during prodromal metabolic dysregulation or weight loss (r=0.5168 with serum concentration) inflates naive cross-sectional risk under a true null (OR=1.3943, beta=0.3324 vs. true OR=1.0000; 1.3902x OR inflation over prospective PBPK-adjusted OR=1.0030, beta=0.0029). (2) NMDR and mixture collinearity: with co-exposure correlation rho=0.7856-0.8006 and inverted-U endocrine-disruptor response, naive cross-sectional single-chemical models suffer false positives on collinear congeners and negative controls (precision=0.4000, F1=0.5714), while linear cross-sectional mixture models leak reverse-causality into observational R2 (0.5040) yet fail on true causal dose-response recovery (causal R2=0.4113, RMSE=0.3756).",
+    "proposed_fix": "Replace the generic placeholder with benchmark PHYS-21320-B1: require (a) prospective cohort data with baseline adipose-compartment PBPK-normalized exposure and longitudinal delta-adiposity adjustment rather than cross-sectional serum concentrations, (b) at least two negative-control exposures sharing dietary/SES confounding and lipophilic-storage artifacts for null-threshold calibration, and (c) out-of-sample mixture holdout evaluation scoring both causal-attribution F1 (against collinear non-causal congeners and negative controls) and non-monotonic causal dose-response R2/RMSE. In the deterministic reference simulation, PHYS-21320-B1 achieves causal attribution F1=1.0000 (precision=1.0000, recall=1.0000) and causal dose-response R2=0.8266 (RMSE=0.2038)."
+  },
+  "references": [
+    "https://doi.org/10.5937/arhfarm74-50856"
+  ]
+}
