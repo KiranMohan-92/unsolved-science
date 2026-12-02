@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "problem_id": "BIO-0003",
-  "title": "Allosteric PTP1B vs. TCPTP Selectivity Optimization & 3D 1T48 Docking for T2D Insulin Resistance",
+  "title": "Allosteric PTP1B vs. TCPTP Selectivity v3 Multi-Objective Pareto Optimization & 3D 1T48 Docking",
   "entrypoint": {
-    "script": "optimize_and_dock_v2.py",
-    "command": "python optimize_and_dock_v2.py",
-    "expected_runtime_minutes": 4.0
+    "script": "optimize_and_dock_v3.py",
+    "command": "python optimize_and_dock_v3.py",
+    "expected_runtime_minutes": 5.0
   },
   "environment": {
     "python": "3.12.11",
@@ -13,7 +13,7 @@
     "hardware": "16-core CPU / 4 GB GPU"
   },
   "random_seed": 42,
-  "deterministic_notes": "All Bemis-Murcko scaffold splits, LightGBM/RF/Ridge ensembles, ETKDGv3/MMFF94 conformer generation, and 1T48/1L8K rigid pocket docking use fixed seed 42.",
+  "deterministic_notes": "All Bemis-Murcko scaffold splits, LightGBM/RF/Ridge ensembles, ESOL/hERG ADMET filtering, 25-conformer ETKDGv3/MMFF94 generation, and 1T48/1L8K rigid pocket docking use fixed seed 42.",
   "datasets": [
     {
       "name": "ChEMBL Human PTP1B (CHEMBL335)",
@@ -48,64 +48,69 @@
   ],
   "files": [
     {
-      "path": "optimize_and_dock_v2.py",
-      "sha256": "3d3d200d6d51af7ae749ac82c23905bcb295513c3ef41b3819a925f5d67283f1"
+      "path": "optimize_and_dock_v3.py",
+      "sha256": "6a4041725e1a69da7343e1249035a67c32a0a9c31869b5a7bdd57338d7e9f95d"
     },
     {
-      "path": "candidates_v2.smi",
-      "sha256": "7a2f19ed857746f58b043be45f983c05f04e8c3ae929607e3904e54ade464923"
+      "path": "candidates_v3.smi",
+      "sha256": "a7cfd7d53115dc6e774bacd0ebb58c9d0f1aee1c57ff51646727329d8eda531a"
     },
     {
-      "path": "top_candidates_v2.sdf",
-      "sha256": "7c415ba2564ed3ca5f587a069be45702169ebc85268d161557715aeb3dc06d78"
+      "path": "top_candidates_v3.sdf",
+      "sha256": "69ba5c95c7ad0c557f6fd3a581320bde64ea102c8f14440a5647ac895af483ae"
     },
     {
-      "path": "ptp1b_1t48_top_lead.pdb",
-      "sha256": "1b7b81271c6570a1a09a5795c6ba065c71963df0542558fb416171598c646551"
+      "path": "ptp1b_1t48_top_pareto_lead.pdb",
+      "sha256": "518d1b1815d8cd0fc379a1b5935a3857af7c730202bf2bf3c5f0b6e59f1d7089"
     },
     {
-      "path": "results_summary_v2.json",
-      "sha256": "7e0c4b405b7f93324ad0878139e9465d076527476eaf363f49287c9206b2823c"
+      "path": "results_summary_v3.json",
+      "sha256": "7e7e34c36417a397cfc742d47c7f4f484e32840a260826ab79d0340ca918142a"
     },
     {
-      "path": "REPORT_V2.md",
-      "sha256": "56b11d9254e257cadaff76adb3d56c2b0afc281dd62a3be47ecb053d0697f57a"
+      "path": "REPORT_V3.md",
+      "sha256": "11a67cc4cfa5eb29eb1b54a96c2578a4f6609fd2387e4b0640f2770603a5c12d"
     },
     {
       "path": "requirements.txt",
-      "sha256": "89980ddc115789f0c424ee1d20a5cd7463814a6ffcdc0e877cdc5135edb28dc0"
+      "sha256": "8a4628dd81a6005c284af41bc0b83f070a6dfeb4b5631d47316d65c36da6dce3"
     }
   ],
   "claimed_results": [
     {
-      "metric": "ptp1b_v2_scaffold_split_ensemble_r2",
+      "metric": "ptp1b_v3_scaffold_split_ensemble_r2",
       "value": 0.5171,
-      "output_file": "results_summary_v2.json"
+      "output_file": "results_summary_v3.json"
     },
     {
-      "metric": "ptp1b_v2_scaffold_split_ensemble_rmse",
+      "metric": "ptp1b_v3_scaffold_split_ensemble_rmse",
       "value": 0.8104,
-      "output_file": "results_summary_v2.json"
+      "output_file": "results_summary_v3.json"
     },
     {
-      "metric": "ptp1b_v2_scaffold_split_ensemble_spearman",
+      "metric": "ptp1b_v3_scaffold_split_ensemble_spearman",
       "value": 0.7457,
-      "output_file": "results_summary_v2.json"
+      "output_file": "results_summary_v3.json"
     },
     {
-      "metric": "selectivity_delta_pIC50_v2_lightgbm_r2",
+      "metric": "selectivity_delta_pIC50_v3_lightgbm_r2",
       "value": 0.4075,
-      "output_file": "results_summary_v2.json"
+      "output_file": "results_summary_v3.json"
     },
     {
-      "metric": "top1_v2_pred_pIC50_PTP1B",
-      "value": 8.0711,
-      "output_file": "results_summary_v2.json"
+      "metric": "top1_pareto_pred_pIC50_PTP1B",
+      "value": 6.5104,
+      "output_file": "results_summary_v3.json"
     },
     {
-      "metric": "top1_v2_E_1T48_total",
-      "value": -34.926,
-      "output_file": "results_summary_v2.json"
+      "metric": "top1_pareto_pred_delta_pIC50",
+      "value": 0.6536,
+      "output_file": "results_summary_v3.json"
+    },
+    {
+      "metric": "top1_pareto_E_1T48_total",
+      "value": -45.011,
+      "output_file": "results_summary_v3.json"
     }
   ]
 }

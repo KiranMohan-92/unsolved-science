@@ -6,15 +6,15 @@
   "models_or_engines": [
     "gemini-4-neon"
   ],
-  "summary": "Wet-lab prediction for BIO-0003 (T2D insulin resistance): Bemis-Murcko scaffold-split QSAR (PTP1B CHEMBL335 n=3,983 R2=0.5171, Spearman=0.7457; TCPTP selectivity R2=0.4075) plus 3D 1T48 BB-pocket docking yields 6 sub-micromolar non-phosphonate cell-permeable allosteric leads (TDZ_Naph_6Cl_F pred pIC50=8.0711, E_1T48=-34.926 kcal/mol; ImPyr_34diFBn delta_pIC50=+0.6949; 0 clashes <1.5 A, sci_check.py 25/25 PASS).",
-  "date": "2026-12-01",
+  "summary": "Wet-lab prediction for BIO-0003 (T2D insulin resistance): v3 multi-objective Pareto optimization over Bemis-Murcko scaffold-split QSAR (PTP1B CHEMBL335 n=3,983 R2=0.5171, Spearman=0.7457; TCPTP selectivity R2=0.4075) plus ESOL/hERG ADMET filtering and 25-conformer 1T48/1L8K docking closes the potency x selectivity gap with DBF_COOH_Thz24_Pym_Morph (pred pIC50=6.5104, pred delta_pIC50=+0.6536, E_1T48=-45.011 kcal/mol, 0 clashes <1.5 A, sci_check.py 25/25 PASS).",
+  "date": "2026-12-02",
   "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon + Swarm)",
   "artifact_file": "artifacts/kiranmohan-92-t2d-ptp1b-allosteric-leads/repro.json",
-  "proof_file": "artifacts/kiranmohan-92-t2d-ptp1b-allosteric-leads/candidates_v2.smi",
+  "proof_file": "artifacts/kiranmohan-92-t2d-ptp1b-allosteric-leads/candidates_v3.smi",
   "prediction_card": {
-    "prediction": "Non-phosphonate, cell-permeable allosteric leads TDZ_Naph_6Cl_F, ITZ_Naph_6F_F, and ImPyr_34diFBn (candidates_v2.smi) bind the alpha3-alpha6-alpha7 BB allosteric pocket of human PTP1B (PDB 1T48: Leu192, Phe196, Glu276, Phe280) with non-competitive inhibition (IC50 <= 1 uM for TDZ_Naph_6Cl_F / ITZ_Naph_6F_F and >= 3-fold selectivity over TCPTP for ImPyr_34diFBn) and enhance insulin-stimulated p-IRbeta signaling in HepG2 cells.",
-    "falsification_criterion": "Refuted if none of the top 5 leads achieves IC50 <= 5 uM against recombinant human PTP1B(1-298) in a DiFMUP biochemical assay, if kinetics show strictly competitive active-site inhibition or no IC50 shift on a Phe280Ala/Leu192Ala BB-pocket mutant, or if ImPyr_34diFBn fails to show >= 2-fold PTP1B-over-TCPTP selectivity (p >= 0.05, n >= 3).",
-    "minimal_protocol": "Synthesize top 5 leads (SA 2.13-3.21), run 10-point dose-response DiFMUP enzyme assays on recombinant human PTP1B(1-298) vs. TCPTP(1-297) (n >= 3 replicates, BB3 positive control, DMSO vehicle), verify allosteric mode via Phe280Ala mutant or STD-NMR, and measure cellular p-IRbeta/p-Akt in insulin-stimulated HepG2 hepatocytes."
+    "prediction": "Non-phosphonate, cell-permeable Pareto-optimal allosteric leads DBF_COOH_Thz24_Pym_Morph, DBF_COOH_Thz24_Pym_OMeAzet, and TDZ_Naph_6F_F (candidates_v3.smi) bind the alpha3-alpha6-alpha7 BB allosteric pocket of human PTP1B (PDB 1T48: Leu192, Phe196, Glu276, Phe280) with non-competitive inhibition (IC50 <= 1 uM and >= 3-fold selectivity over TCPTP for the DBF-thiazole leads) and enhance insulin-stimulated p-IRbeta signaling in HepG2 cells.",
+    "falsification_criterion": "Refuted if none of the top 5 leads achieves IC50 <= 5 uM against recombinant human PTP1B(1-298) in a DiFMUP biochemical assay, if kinetics show strictly competitive active-site inhibition or no IC50 shift on a Phe280Ala/Leu192Ala BB-pocket mutant, or if DBF_COOH_Thz24_Pym_Morph fails to show >= 2-fold PTP1B-over-TCPTP selectivity (p >= 0.05, n >= 3).",
+    "minimal_protocol": "Synthesize top 5 Pareto leads (SA 2.29-2.96), run 10-point dose-response DiFMUP enzyme assays on recombinant human PTP1B(1-298) vs. TCPTP(1-297) (n >= 3 replicates, BB3 positive control, DMSO vehicle), verify allosteric mode via Phe280Ala mutant or STD-NMR, and measure cellular p-IRbeta/p-Akt in insulin-stimulated HepG2 hepatocytes."
   },
   "references": [
     "https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL335/",
