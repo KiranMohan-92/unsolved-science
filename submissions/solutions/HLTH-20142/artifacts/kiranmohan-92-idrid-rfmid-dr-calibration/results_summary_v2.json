@@ -1,0 +1,192 @@
+{
+  "version": "v2",
+  "seed": 42,
+  "device": "Quadro T2000 with Max-Q Design",
+  "datasets": {
+    "IDRiD": {
+      "n_images": 516,
+      "referable_dr": 323,
+      "stdr": 155,
+      "dme": 294,
+      "zip_sha256": "8a9f4752b35d74cc35ff48b21ad44f295a6f800110ec218fc2d1c264803e4d8c"
+    },
+    "RFMiD2_0": {
+      "n_images": 857,
+      "dr": 70,
+      "mh": 41,
+      "zip_sha256": "f979241706e334e1db1a56635c2d0c0e08ecdcc44a2b19cd7b614a133ea00f74"
+    }
+  },
+  "idrid_5fold_cv": {
+    "referable_dr": {
+      "n_total": 516,
+      "n_pos": 323,
+      "quality_only": {
+        "auroc": 0.753,
+        "ece_10bin": 0.0564,
+        "brier": 0.1897,
+        "sens_at_80spec": 0.5604,
+        "spec_at_90sens": 0.3575
+      },
+      "resnet18_bg384_uncalibrated": {
+        "auroc": 0.9752,
+        "ece_10bin": 0.0246,
+        "brier": 0.0552,
+        "sens_at_80spec": 0.9628,
+        "spec_at_90sens": 0.9689
+      },
+      "resnet18_bg384_temp_scaled": {
+        "auroc": 0.9747,
+        "ece_10bin": 0.0285,
+        "brier": 0.0556,
+        "sens_at_80spec": 0.9628,
+        "spec_at_90sens": 0.9689
+      },
+      "mean_temperature": 1.0716
+    },
+    "stdr": {
+      "n_total": 516,
+      "n_pos": 155,
+      "quality_only": {
+        "auroc": 0.6717,
+        "ece_10bin": 0.0417,
+        "brier": 0.1954,
+        "sens_at_80spec": 0.4258,
+        "spec_at_90sens": 0.2133
+      },
+      "resnet18_bg384_uncalibrated": {
+        "auroc": 0.926,
+        "ece_10bin": 0.0568,
+        "brier": 0.1045,
+        "sens_at_80spec": 0.8774,
+        "spec_at_90sens": 0.7922
+      },
+      "resnet18_bg384_temp_scaled": {
+        "auroc": 0.9232,
+        "ece_10bin": 0.0356,
+        "brier": 0.1021,
+        "sens_at_80spec": 0.8903,
+        "spec_at_90sens": 0.795
+      },
+      "mean_temperature": 1.3796
+    },
+    "dme": {
+      "n_total": 516,
+      "n_pos": 294,
+      "quality_only": {
+        "auroc": 0.7411,
+        "ece_10bin": 0.0451,
+        "brier": 0.2026,
+        "sens_at_80spec": 0.5578,
+        "spec_at_90sens": 0.3423
+      },
+      "resnet18_bg384_uncalibrated": {
+        "auroc": 0.9706,
+        "ece_10bin": 0.0245,
+        "brier": 0.0658,
+        "sens_at_80spec": 0.9762,
+        "spec_at_90sens": 0.9279
+      },
+      "resnet18_bg384_temp_scaled": {
+        "auroc": 0.97,
+        "ece_10bin": 0.0247,
+        "brier": 0.0661,
+        "sens_at_80spec": 0.966,
+        "spec_at_90sens": 0.9279
+      },
+      "mean_temperature": 1.0803
+    }
+  },
+  "rfmid2_5fold_cv": {
+    "n_total": 857,
+    "n_dr": 70,
+    "n_mh": 41,
+    "dr_end_to_end": {
+      "auroc": 0.9995,
+      "ece_10bin": 0.007,
+      "brier": 0.0048,
+      "sens_at_80spec": 1.0,
+      "spec_at_90sens": 1.0
+    },
+    "dr_complete_case_non_mh_auroc": 0.9995,
+    "media_haze_detector": {
+      "auroc": 0.7984,
+      "ece_10bin": 0.047,
+      "brier": 0.0581,
+      "sens_at_80spec": 0.6585,
+      "spec_at_90sens": 0.5355
+    },
+    "triage_comparison": {
+      "dr_only_ignores_mh": {
+        "dr_sensitivity": 0.9286,
+        "mh_referred_rate": 0.0,
+        "non_mh_neg_specificity": 1.0
+      },
+      "hlth20142_b1_quality_triage": {
+        "dr_sensitivity": 0.9571,
+        "mh_referred_rate": 0.8537,
+        "non_mh_neg_specificity": 0.5777
+      }
+    }
+  },
+  "cross_cohort_transfer": {
+    "IDRiD_to_RFMiD2": {
+      "n_source": 516,
+      "n_target": 857,
+      "zero_shot_full_target": {
+        "auroc": 0.9779,
+        "ece_10bin": 0.4954,
+        "brier": 0.3863,
+        "sens_at_80spec": 0.9571,
+        "spec_at_90sens": 0.9466
+      },
+      "zero_shot_80pct_holdout_mean": {
+        "ece_10bin": 0.4973,
+        "brier": 0.3894
+      },
+      "bounded_20pct_temp_only_80pct_holdout": {
+        "ece_10bin_mean": 0.4531,
+        "ece_10bin_sd": 0.0012,
+        "brier_mean": 0.2563,
+        "brier_sd": 0.0007
+      },
+      "bounded_20pct_site_recalibrated_80pct_holdout": {
+        "auroc_mean": 0.9777,
+        "ece_10bin_mean": 0.0215,
+        "ece_10bin_sd": 0.0026,
+        "brier_mean": 0.022,
+        "brier_sd": 0.001,
+        "sens_at_80spec_mean": 0.9571
+      }
+    },
+    "RFMiD2_to_IDRiD": {
+      "n_source": 857,
+      "n_target": 516,
+      "zero_shot_full_target": {
+        "auroc": 0.772,
+        "ece_10bin": 0.502,
+        "brier": 0.4682,
+        "sens_at_80spec": 0.6068,
+        "spec_at_90sens": 0.3575
+      },
+      "zero_shot_80pct_holdout_mean": {
+        "ece_10bin": 0.504,
+        "brier": 0.4689
+      },
+      "bounded_20pct_temp_only_80pct_holdout": {
+        "ece_10bin_mean": 0.1893,
+        "ece_10bin_sd": 0.0049,
+        "brier_mean": 0.2519,
+        "brier_sd": 0.0002
+      },
+      "bounded_20pct_site_recalibrated_80pct_holdout": {
+        "auroc_mean": 0.7766,
+        "ece_10bin_mean": 0.071,
+        "ece_10bin_sd": 0.005,
+        "brier_mean": 0.1866,
+        "brier_sd": 0.0013,
+        "sens_at_80spec_mean": 0.6394
+      }
+    }
+  }
+}

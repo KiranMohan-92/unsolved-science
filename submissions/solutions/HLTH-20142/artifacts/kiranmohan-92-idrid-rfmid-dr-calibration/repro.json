@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
   "problem_id": "HLTH-20142",
-  "title": "Real-Human IDRiD + RFMiD 2.0 Diabetic Retinopathy Cross-Cohort Calibration & Media-Haze Triage",
+  "title": "Real-Human IDRiD + RFMiD 2.0 Diabetic Retinopathy GPU Fine-Tuning, Cross-Cohort Calibration & Media-Haze Triage (v2)",
   "entrypoint": {
-    "script": "solve_dr_eye.py",
-    "command": "python solve_dr_eye.py",
-    "expected_runtime_minutes": 4.0
+    "script": "solve_dr_eye_v2.py",
+    "command": "python solve_dr_eye_v2.py",
+    "expected_runtime_minutes": 8.0
   },
   "environment": {
     "python": "3.12.11",
     "requirements": "requirements.txt",
-    "hardware": "16-core CPU"
+    "hardware": "16-core CPU / NVIDIA Quadro T2000 (4 GB VRAM)"
   },
   "random_seed": 42,
-  "deterministic_notes": "Fixed seed 42 across StratifiedKFold, StratifiedShuffleSplit, PCA, LogisticRegression, and LightGBM on IDRiD (n=516) and RFMiD 2.0 (n=857).",
+  "deterministic_notes": "Fixed seed 42 across StratifiedKFold, StratifiedShuffleSplit, fp32 GPU ResNet18 fine-tuning (384x384 Ben-Graham for DR/STDR/DME, 256x256 raw + 16 biomarkers for MH), and OOF temperature/shift scaling on IDRiD (n=516) and RFMiD 2.0 (n=857).",
   "datasets": [
     {
       "name": "IDRiD Disease Grading (Zenodo 17219542)",
@@ -30,52 +30,52 @@
   ],
   "files": [
     {
-      "path": "solve_dr_eye.py",
-      "sha256": "2bb84f7aa965260168a49ded91d55044f574bcef87f39cffb996d973c8ff1485"
+      "path": "solve_dr_eye_v2.py",
+      "sha256": "ea5a679887a78d2d0379b6b6529d65d179842fd4f7396ddfd44f9ed904c8f8c2"
     },
     {
       "path": "requirements.txt",
-      "sha256": "4e24dd3db81418faae7e3a90256a0259040437039a57eceefa80b1cb3149f098"
+      "sha256": "06e9cb3ef717a125726894f35d305fc990b0d7b20f160fb68e45ad2f9fc1b5ae"
     },
     {
-      "path": "results_summary.json",
-      "sha256": "aa810622c228e9727deec454f4bdfa3ed3ed0ca417a7fb162fab535eb9fc4d4d"
+      "path": "results_summary_v2.json",
+      "sha256": "973270b7b66ec381b702b515d8052950064c0e2340f44bd56db1c409d3133373"
     },
     {
-      "path": "REPORT.md",
-      "sha256": "d58699c1c07f8df42acbd1055b85cae3a3eca4118a735e5bde7e8edd47458baf"
+      "path": "REPORT_V2.md",
+      "sha256": "303cb41cec7915789818ff28e96d415d22e586dea09f41e23619252560a3f517"
     }
   ],
   "claimed_results": [
     {
-      "metric": "idrid_referable_dr_fusion_auroc",
-      "value": 0.9431,
-      "output_file": "results_summary.json"
+      "metric": "idrid_referable_dr_v2_auroc",
+      "value": 0.9747,
+      "output_file": "results_summary_v2.json"
     },
     {
-      "metric": "idrid_referable_dr_fusion_ece",
-      "value": 0.0381,
-      "output_file": "results_summary.json"
+      "metric": "idrid_referable_dr_v2_ece",
+      "value": 0.0285,
+      "output_file": "results_summary_v2.json"
     },
     {
-      "metric": "idrid_dme_fusion_auroc",
-      "value": 0.9495,
-      "output_file": "results_summary.json"
+      "metric": "idrid_dme_v2_auroc",
+      "value": 0.97,
+      "output_file": "results_summary_v2.json"
     },
     {
-      "metric": "rfmid2_dr_end_to_end_auroc",
-      "value": 0.9936,
-      "output_file": "results_summary.json"
+      "metric": "rfmid2_dr_end_to_end_v2_auroc",
+      "value": 0.9995,
+      "output_file": "results_summary_v2.json"
     },
     {
-      "metric": "xfer_idrid_to_rfmid2_zero_shot_ece",
-      "value": 0.2171,
-      "output_file": "results_summary.json"
+      "metric": "rfmid2_mh_triage_referred_rate",
+      "value": 0.8537,
+      "output_file": "results_summary_v2.json"
     },
     {
       "metric": "xfer_idrid_to_rfmid2_recal_ece",
-      "value": 0.0259,
-      "output_file": "results_summary.json"
+      "value": 0.0215,
+      "output_file": "results_summary_v2.json"
     }
   ]
 }

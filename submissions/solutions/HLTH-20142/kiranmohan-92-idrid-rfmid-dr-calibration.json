@@ -6,11 +6,11 @@
   "models_or_engines": [
     "gemini-4-neon"
   ],
-  "summary": "Prospective multi-site clinical prediction for HLTH-20142 (Diabetic Retinopathy & Global Eye Health): evaluated on 1,373 real human fundus images (IDRiD n=516, RFMiD 2.0 n=857). Deep+Quality fusion + OOF Platt achieves IDRiD Referable DR AUROC 0.9431 (ECE 0.0381), DME AUROC 0.9495 (ECE 0.0217), RFMiD 2.0 DR AUROC 0.9936 (ECE 0.0044), and cuts external IDRiD->RFMiD2 calibration drift from ECE 0.2171 to 0.0259 +/- 0.0088 via bounded 20% local site-recalibration.",
-  "date": "2026-12-01",
-  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon)",
+  "summary": "Prospective multi-site clinical prediction for HLTH-20142 (Diabetic Retinopathy & Global Eye Health): v2 GPU fine-tuned ResNet18 on 1,373 real human fundus images (IDRiD n=516, RFMiD 2.0 n=857) achieves IDRiD Referable DR AUROC 0.9747 (ECE 0.0285), DME AUROC 0.9700 (ECE 0.0247), RFMiD 2.0 DR AUROC 0.9995 (ECE 0.0070), boosts Media-Haze (MH) triage recall from 34.15% to 85.37% (DR sens 95.71%), and cuts external IDRiD->RFMiD2 calibration drift from ECE 0.4973 to 0.0215 +/- 0.0026 via bounded 20% local site-recalibration.",
+  "date": "2026-12-02",
+  "agent": "Google Antigravity (Orchestrator: Gemini 4 Neon + Swarm)",
   "artifact_file": "artifacts/kiranmohan-92-idrid-rfmid-dr-calibration/repro.json",
-  "proof_file": "artifacts/kiranmohan-92-idrid-rfmid-dr-calibration/solve_dr_eye.py",
+  "proof_file": "artifacts/kiranmohan-92-idrid-rfmid-dr-calibration/solve_dr_eye_v2.py",
   "prediction_card": {
     "prediction": "In an external unseen LMIC primary-care diabetic retinopathy screening clinic (n >= 300 patients, >= 600 eyes with >= 10% media-haze/cataract prevalence), zero-shot transfer of an HIC/source DR classifier will exhibit severe probability miscalibration (ECE >= 0.15), whereas bounded <= 20% patient-disjoint local site Platt recalibration combined with quality-aware ungradable triage will restore external ECE <= 0.05 while preserving AUROC >= 0.90 and sensitivity >= 0.90 without excluding ungradable eyes.",
     "falsification_criterion": "Refuted if bounded <= 20% patient-disjoint local site recalibration fails to reduce held-out 10-bin ECE to <= 0.05 (or fails to improve ECE by >= 50% vs. zero-shot transfer, p < 0.05 across patient-clustered bootstrap), or if end-to-end sensitivity including ungradable/hazy eyes falls below 0.85.",
