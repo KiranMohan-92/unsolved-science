@@ -18,12 +18,22 @@ import os
 import pathlib
 import subprocess
 import sys
+from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from triage.decision_gate import DecisionGate  # noqa: E402
 from verifiers.runner import run_pipeline  # noqa: E402
+
+NON_SOLVING_CONTRIBUTION_TYPES = frozenset({
+    "wet_lab_prediction",
+    "cell_response_prediction",
+    "lab_confirmation",
+    "spec_audit",
+    "reduction",
+})
 
 GRADER_PROTECTED_PREFIXES = (
     "verifiers/",
@@ -88,6 +98,148 @@ def discover_changed_submission_targets(files: list[str]) -> list[tuple[str, pat
     return sorted(targets.items())
 
 
+def _read_submission_manifest(path: pathlib.Path) -> dict[str, Any] | None:
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def discover_changed_submission_items(
+    files: list[str],
+    *,
+    root: pathlib.Path = ROOT,
+) -> list[tuple[str, pathlib.Path, list[pathlib.Path]]]:
+    """Discover changed submission manifests (or fallback problem dirs) with changed artifacts."""
+    grouped: dict[str, dict[str, Any]] = {}
+    for rel in files:
+        if not rel.startswith("submissions/solutions/"):
+            continue
+        parts = rel.split("/")
+        if len(parts) < 3:
+            continue
+        pid_dir = parts[2]
+        pid = pid_dir.upper()
+        entry = grouped.setdefault(pid, {"dir_name": pid_dir, "manifests": [], "artifacts": []})
+        if len(parts) == 4 and parts[3].endswith(".json"):
+            m_path = root / "submissions" / "solutions" / pid_dir / parts[3]
+            if m_path.is_file() and m_path not in entry["manifests"]:
+                entry["manifests"].append(m_path)
+        elif len(parts) >= 5 and parts[3] == "artifacts":
+            a_path = root / pathlib.PurePosixPath(rel)
+            if a_path.exists() and a_path not in entry["artifacts"]:
+                entry["artifacts"].append(a_path)
+
+    items: list[tuple[str, pathlib.Path, list[pathlib.Path]]] = []
+    for pid in sorted(grouped):
+        entry = grouped[pid]
+        manifests = sorted(entry["manifests"])
+        artifacts = sorted(entry["artifacts"])
+        if manifests:
+            for m_path in manifests:
+                items.append((pid, m_path, artifacts))
+        else:
+            sub_dir = root / "submissions" / "solutions" / entry["dir_name"]
+            if sub_dir.exists():
+                items.append((pid, sub_dir, []))
+    return items
+
+
+def _collect_non_solving_scan_paths(
+    manifest_path: pathlib.Path,
+    manifest: dict[str, Any],
+    artifact_paths: list[pathlib.Path] | None,
+) -> list[pathlib.Path]:
+    scan_paths: list[pathlib.Path] = [manifest_path]
+    sub_root = manifest_path.parent.resolve()
+    artifacts_root = (sub_root / "artifacts").resolve()
+
+    for key in ("artifact_file", "proof_file", "paper"):
+        rel = manifest.get(key)
+        if not isinstance(rel, str) or not rel.strip():
+            continue
+        candidate = (sub_root / rel).resolve()
+        if not (candidate == artifacts_root or candidate.is_relative_to(artifacts_root)):
+            continue
+        if candidate.exists():
+            scan_target = candidate.parent if candidate.parent != artifacts_root else candidate
+            if scan_target not in scan_paths:
+                scan_paths.append(scan_target)
+
+    for a_path in artifact_paths or []:
+        resolved = a_path.resolve()
+        if resolved.exists() and resolved not in scan_paths:
+            scan_paths.append(resolved)
+    return scan_paths
+
+
+def evaluate_changed_submission(
+    problem_id: str,
+    target_path: pathlib.Path,
+    *,
+    artifact_paths: list[pathlib.Path] | None = None,
+    timeout_seconds: int = 120,
+    triage_backend: str | None = None,
+    root: pathlib.Path = ROOT,
+) -> tuple[dict[str, Any], bool]:
+    """Run triage-only gate on non-solving manifests; full domain verifier on solving payloads."""
+    manifest = _read_submission_manifest(target_path)
+    ctype = manifest.get("contribution_type") if manifest is not None else None
+    if manifest is not None and isinstance(ctype, str) and ctype in NON_SOLVING_CONTRIBUTION_TYPES:
+        gate = DecisionGate(backend=triage_backend)
+        scan_paths = _collect_non_solving_scan_paths(target_path, manifest, artifact_paths)
+        first_dec = None
+        rel_target = str(target_path.relative_to(root)) if target_path.is_relative_to(root) else str(target_path)
+        for scan_path in scan_paths:
+            dec = gate.evaluate(problem_id=problem_id, submission_dir=scan_path)
+            if first_dec is None:
+                first_dec = dec
+            if dec.verdict != "PASS_TO_VERIFIER":
+                return (
+                    {
+                        "stage": "triage",
+                        "problem_id": problem_id,
+                        "target": rel_target,
+                        "contribution_type": ctype,
+                        "triage": dec.to_dict(),
+                        "verification": None,
+                        "can_mark_solved": False,
+                        "points_eligible": False,
+                    },
+                    False,
+                )
+        assert first_dec is not None
+        return (
+            {
+                "stage": "triage_only_non_solving",
+                "problem_id": problem_id,
+                "target": rel_target,
+                "contribution_type": ctype,
+                "triage": first_dec.to_dict(),
+                "verification": None,
+                "can_mark_solved": False,
+                "points_eligible": False,
+                "note": "Non-solving contribution_type validated by validate-and-verify / chem-bio-verify; domain solver verifier skipped (cannot mark problem Solved).",
+            },
+            True,
+        )
+
+    res = run_pipeline(
+        problem_id=problem_id,
+        submission_dir=target_path,
+        triage_backend=triage_backend,
+        timeout_seconds=timeout_seconds,
+    )
+    passed = (
+        res["triage"]["verdict"] == "PASS_TO_VERIFIER"
+        and bool(res["verification"] and res["verification"]["verdict"] == "PASS")
+    )
+    return res, passed
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="CI System-1 Triage & Universal Verifier Dispatcher")
     parser.add_argument("--base", default=None, help="Git base ref (e.g. origin/main)")
@@ -107,18 +259,21 @@ def main(argv: list[str] | None = None) -> int:
             print(e, file=sys.stderr)
         return 1
 
-    targets = discover_changed_submission_targets(files)
-    if not targets:
+    items = discover_changed_submission_items(files)
+    if not items:
         print("No changed submissions under submissions/solutions/ — triage & verifier dispatch skipped cleanly.")
         return 0
 
     failed = False
-    for pid, sub_dir in targets:
-        res = run_pipeline(problem_id=pid, submission_dir=sub_dir, timeout_seconds=args.timeout)
+    for pid, target_path, art_paths in items:
+        res, passed = evaluate_changed_submission(
+            pid,
+            target_path,
+            artifact_paths=art_paths,
+            timeout_seconds=args.timeout,
+        )
         print(json.dumps(res, indent=2, ensure_ascii=False))
-        if res["triage"]["verdict"] != "PASS_TO_VERIFIER":
-            failed = True
-        elif res["verification"] and res["verification"]["verdict"] != "PASS":
+        if not passed:
             failed = True
 
     return 1 if failed else 0

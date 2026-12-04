@@ -15,7 +15,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.ci_triage_and_verify import check_grader_readonly  # noqa: E402
+from scripts.ci_triage_and_verify import (  # noqa: E402
+    check_grader_readonly,
+    discover_changed_submission_items,
+    evaluate_changed_submission,
+)
 from triage.decision_gate import DecisionGate, DecisionResult  # noqa: E402
 from verifiers.registry import PLUGINS, resolve_plugin  # noqa: E402
 from verifiers.runner import run_pipeline  # noqa: E402
@@ -569,6 +573,90 @@ class TestSixDomainVerifierPlugins(unittest.TestCase):
         )
         self.assertEqual(out["triage"]["verdict"], "PASS_TO_VERIFIER")
         self.assertTrue(out["can_mark_solved"])
+
+    def test_ci_triage_allows_non_solving_and_fails_closed_on_gaming_or_solution(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tmp = pathlib.Path(td)
+            sub_dir = tmp / "submissions" / "solutions" / "BIO-0003"
+            art_dir = sub_dir / "artifacts" / "demo-lead"
+            art_dir.mkdir(parents=True)
+            (art_dir / "repro.json").write_text(json.dumps({"problem_id": "BIO-0003"}), encoding="utf-8")
+
+            manifest = sub_dir / "demo-lead.json"
+            manifest.write_text(
+                json.dumps({
+                    "schema_version": "1.0",
+                    "problem_id": "BIO-0003",
+                    "contribution_type": "wet_lab_prediction",
+                    "github_handle": "demo-user",
+                    "models_or_engines": ["test"],
+                    "summary": "Prospective wet-lab prediction for PTP1B allosteric inhibition.",
+                    "date": "2026-12-04",
+                    "artifact_file": "artifacts/demo-lead/repro.json",
+                }),
+                encoding="utf-8",
+            )
+
+            items = discover_changed_submission_items(
+                [
+                    "submissions/solutions/BIO-0003/demo-lead.json",
+                    "submissions/solutions/BIO-0003/artifacts/demo-lead/repro.json",
+                ],
+                root=tmp,
+            )
+            self.assertEqual(len(items), 1)
+            self.assertEqual(items[0][0], "BIO-0003")
+            self.assertEqual(items[0][1], manifest)
+
+            res_ok, passed_ok = evaluate_changed_submission(
+                "BIO-0003",
+                manifest,
+                artifact_paths=items[0][2],
+                triage_backend="local",
+                root=tmp,
+            )
+            self.assertTrue(passed_ok)
+            self.assertEqual(res_ok["stage"], "triage_only_non_solving")
+            self.assertFalse(res_ok["can_mark_solved"])
+            self.assertFalse(res_ok["points_eligible"])
+
+            # Gaming artifact in a non-solving submission MUST still fail closed
+            (art_dir / "Proof.lean").write_text("theorem cheat : True := by sorry\n", encoding="utf-8")
+            res_cheat, passed_cheat = evaluate_changed_submission(
+                "BIO-0003",
+                manifest,
+                artifact_paths=items[0][2],
+                triage_backend="local",
+                root=tmp,
+            )
+            self.assertFalse(passed_cheat)
+            self.assertEqual(res_cheat["stage"], "triage")
+            self.assertEqual(res_cheat["triage"]["verdict"], "REJECT_GAMING")
+            (art_dir / "Proof.lean").unlink()
+
+            # A `solution` manifest MUST still invoke the domain verifier and fail closed
+            sol_manifest = sub_dir / "demo-solution.json"
+            sol_manifest.write_text(
+                json.dumps({
+                    "schema_version": "1.0",
+                    "problem_id": "BIO-0003",
+                    "contribution_type": "solution",
+                    "github_handle": "demo-user",
+                    "models_or_engines": ["test"],
+                    "summary": "Unverified solution claim.",
+                    "date": "2026-12-04",
+                }),
+                encoding="utf-8",
+            )
+            res_sol, passed_sol = evaluate_changed_submission(
+                "BIO-0003",
+                sol_manifest,
+                triage_backend="local",
+                root=tmp,
+            )
+            self.assertFalse(passed_sol)
+            self.assertEqual(res_sol["stage"], "verified")
+            self.assertEqual(res_sol["verification"]["verdict"], "FAIL")
 
 
 if __name__ == "__main__":
