@@ -15,6 +15,20 @@ import verify_submissions as vs  # noqa: E402
 
 
 class AttributionGuardTests(unittest.TestCase):
+    def test_ssh_receipt_only_covers_matching_new_paths(self):
+        import os
+        from unittest.mock import patch
+        path = "submissions/solutions/CS-0001/alice-api-" + "a" * 24 + ".json"
+        with patch.dict(os.environ, SSH_INTAKE_VERIFIED="true"):
+            good = sl.Result(path=path, data={"github_handle": "Alice"})
+            bad = sl.Result(path=path, data={"github_handle": "bob"})
+            vs.apply_attribution_guard([good, bad], "github-actions[bot]")
+            self.assertTrue(good.ok)
+            self.assertFalse(bad.ok)
+        unverified = sl.Result(path=path, data={"github_handle": "alice"})
+        vs.apply_attribution_guard([unverified], "github-actions[bot]")
+        self.assertFalse(unverified.ok)
+
     def test_verify_submissions_rejects_mismatched_pr_author(self) -> None:
         r = sl.Result(
             path="submissions/solutions/MATH-10170/terencetao-fake.json",

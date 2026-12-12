@@ -1,12 +1,6 @@
 name: Ingest SSH-signed submissions
 
-# Scheduled batch verifier for the SSH-signed submissions API (submit-api/).
-# Pulls `pending` items from the Cloudflare Worker, runs each through the existing
-# repository verifiers, commits all passing submissions in ONE grouped commit on
-# `main` with a `Co-authored-by:` trailer per distinct author, and marks failures
-# `rejected` with their exact reason.
-#
-# Classic pull requests remain 100% compatible and unaffected.
+# Only scheduled or manual runs on main may prepare a review branch.
 on:
   schedule:
     - cron: "*/30 * * * *"
@@ -16,6 +10,7 @@ on:
     paths:
       - "submit-api/**"
       - "scripts/ingest_submissions.py"
+      - "tools/intake_provenance.py"
       - "scripts/submit.sh"
       - "tests/test_ingest_submissions.py"
       - ".github/workflows/ingest.yml"
@@ -35,6 +30,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -44,33 +41,66 @@ jobs:
       - name: Run Cloudflare Worker unit tests (real ssh-keygen Ed25519 + RSA)
         run: node --test submit-api/test/*.test.mjs
 
-      - name: Run batch ingestion unit tests (grouped commit + Co-authored-by)
+      - name: Test queued SSH review and publication
         run: python tests/test_ingest_submissions.py
 
       - name: Check bash syntax of client helper scripts/submit.sh
         run: bash -n scripts/submit.sh
 
   ingest-batch:
-    name: Verify and commit pending signed submissions
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    name: Validate pending signed submissions for review
+    needs: test-submit-api
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: write
+      pull-requests: write
+      actions: read
+    outputs:
+      sha: ${{ steps.prepare.outputs.sha }}
+      branch: ${{ steps.prepare.outputs.branch }}
     steps:
-      - name: Checkout main
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: main
-          token: ${{ secrets.INGEST_GITHUB_TOKEN || github.token }}
-
-      - name: Set up Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
-
-      - name: Run batch ingestion (verify pending items, single grouped commit, report status)
+      - name: Reconcile previous PRs and verify queued submissions
+        id: prepare
         env:
           INGEST_API_URL: ${{ secrets.INGEST_API_URL }}
           INGEST_API_TOKEN: ${{ secrets.INGEST_API_TOKEN }}
-        run: python scripts/ingest_submissions.py --commit --push
+          GH_TOKEN: ${{ secrets.INGEST_GITHUB_TOKEN || github.token }}
+        run: python scripts/ingest_submissions.py
+
+  receipt:
+    needs: ingest-batch
+    if: needs.ingest-batch.outputs.sha != ''
+    name: SSH batch ${{ needs.ingest-batch.outputs.sha }} ${{ needs.ingest-batch.outputs.branch }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo "Batch prepared by the main branch workflow"
+
+  publish:
+    name: Open signed intake pull request
+    needs: [ingest-batch, receipt]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Publish the recorded SHA for standard PR checks
+        env:
+          GH_TOKEN: ${{ secrets.INGEST_GITHUB_TOKEN || github.token }}
+          BATCH_BRANCH: ${{ needs.ingest-batch.outputs.branch }}
+          BATCH_SHA: ${{ needs.ingest-batch.outputs.sha }}
+        run: python3 scripts/ingest_submissions.py --publish

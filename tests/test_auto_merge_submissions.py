@@ -833,6 +833,23 @@ class RateLimitGuardTests(unittest.TestCase):
 
 
 class AttributionRateLimitAndClaimGuardTests(unittest.TestCase):
+    def test_ssh_intake_requires_exact_receipt_and_obeys_shared_limit(self):
+        from unittest.mock import patch
+        client = _FakeClient()
+        client.repo = "owner/repo"
+        sha, key = "a" * 40, "b" * 24
+        _ready_submission(client, 1, sha)
+        pr = client.prs[1]
+        pr["user"] = {"login": "github-actions[bot]"}
+        pr["head"].update(ref="ssh-intake/23/" + key, repo={"full_name": client.repo})
+        client.files[1][0]["filename"] = f"submissions/solutions/MATH-10171/alice-api-{key}.json"
+        with patch.object(am.intake_provenance, "verified", return_value=False):
+            self.assertIn("receipt", am.process_pr(client, pr, dry_run=True).reason)
+        with patch.object(am.intake_provenance, "verified", return_value=True):
+            self.assertIn("would rebase", am.process_pr(client, pr, dry_run=True).reason)
+            budget = am.MergeBudget(am.RunLimits(), used_today=5)
+            self.assertIn("limit reached", am.process_pr(client, pr, dry_run=False, budget=budget).reason)
+
     def test_mismatched_github_handle_is_rejected_ap3(self) -> None:
         files = [_file("submissions/solutions/MATH-10170/terencetao-fake.json")]
         spoofed = (

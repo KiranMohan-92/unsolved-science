@@ -36,6 +36,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import claim_guard  # noqa: E402
+import intake_provenance  # noqa: E402
 import submission_lib as sl  # noqa: E402
 from unsolved import VERIFIER_MAP  # noqa: E402
 
@@ -172,6 +173,9 @@ def apply_attribution_guard(results: list[sl.Result], pr_author: str | None, bas
         handle = str(r.data.get("github_handle") or "").strip()
         original = _base_handle(base, r.path)
         if original is not None and original.lower() == handle.lower():
+            continue
+        if (original is None and os.environ.get("SSH_INTAKE_VERIFIED") == "true"
+                and intake_provenance.signed_path(r.path, handle)):
             continue
         if handle.lower() != author.lower():
             r.fail(

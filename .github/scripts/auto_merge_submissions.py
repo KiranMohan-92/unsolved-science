@@ -29,6 +29,7 @@ _TOOLS_DIR = str(pathlib.Path(__file__).resolve().parents[2] / "tools")
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 import claim_guard  # noqa: E402
+import intake_provenance  # noqa: E402
 
 API_ROOT = "https://api.github.com"
 DEFAULT_REPO = os.environ.get("GITHUB_REPOSITORY", "Okidoki9903/unsolved-science")
@@ -106,6 +107,8 @@ query($owner: String!, $name: String!, $first: Int!, $after: String) {
         mergeStateStatus
         baseRefName
         headRefOid
+        headRefName
+        headRepository { nameWithOwner }
         author { login }
         files(first: 25) {
           pageInfo { hasNextPage }
@@ -267,7 +270,8 @@ def normalize_graphql_pr(node: dict[str, Any]) -> dict[str, Any]:
         "mergeable": mergeable,
         "mergeable_state": (node.get("mergeStateStatus") or "").lower(),
         "base": {"ref": node.get("baseRefName") or ""},
-        "head": {"sha": node.get("headRefOid") or ""},
+        "head": {"sha": node.get("headRefOid") or "", "ref": node.get("headRefName"),
+                 "repo": {"full_name": (node.get("headRepository") or {}).get("nameWithOwner")}},
         "user": {"login": ((node.get("author") or {}).get("login")) or ""},
     }
 
@@ -1345,6 +1349,13 @@ def process_pr(
     if not submissions:
         return _skip("no submission descriptor; requires maintainer review")
     attr = evaluate_attribution(pr, submissions)
+    head = pr.get("head") or {}
+    if (head.get("ref") or "").startswith("ssh-intake/"):
+        if not (all(intake_provenance.signed_path(path, str(data.get("github_handle") or ""))
+                    for path, data in submissions)
+                and intake_provenance.verified(client.repo, head, lambda path: client._request("GET", path))):
+            return MergeResult(number, False, "unconfirmed SSH intake receipt", sha)
+        attr = Decision(True, "verified SSH batch signers")
     if not attr:
         return _skip(attr.reason)
 

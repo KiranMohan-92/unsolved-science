@@ -79,7 +79,8 @@ curl -s https://submit.unsolvedscience.org/status/550e8400-e29b-41d4-a716-446655
 - **Rate limit** : `200` requêtes par heure et par compte GitHub (`429`).
 - **Validation du catalogue** : `problem_id` doit exister dans le catalogue public (`400` sinon).
 - **Déduplication exacte** : un payload identique pour le même `problem_id` (hash SHA-256 canonique) est rejeté (`409`).
-- **Vérification par lot** : le workflow `.github/workflows/ingest.yml` exécute `scripts/ingest_submissions.py`, passe chaque soumission `pending` dans les vérifieurs existants du dépôt, regroupe toutes les soumissions valides en **un seul commit** sur `main` avec un trailer `Co-authored-by: <user> <user@users.noreply.github.com>` par auteur distinct, et marque les soumissions invalides `rejected` avec leur motif.
+- **Revue par lot** — Le workflow d’ingestion prépare une PR pour cinq soumissions au maximum par passage. Les vérifieurs habituels, le triage, les revues humaines nécessaires et le plafond commun de fusion automatique s’appliquent à la PR entière. Les auteurs restent identifiés par leur champ github_handle vérifié par SSH. Le workflow sur main atteste la branche et le SHA exacts avant l’ouverture de la PR. Toute modification invalide cette attestation.
+- Une soumission valide reste en attente pendant la revue. Le passage suivant confirme la fusion et le contenu sur main avant de déclarer une acceptation. Une fermeture sans fusion entraîne un rejet. Les clés dérivées des identifiants de file permettent de retrouver les PR en cours et de reprendre une publication interrompue. Conserver les branches de lot jusqu’au rapprochement.
 
 ---
 
@@ -91,7 +92,7 @@ curl -s https://submit.unsolvedscience.org/status/550e8400-e29b-41d4-a716-446655
 # 1. Tests du Worker Cloudflare (génère de vraies clés Ed25519 & RSA avec ssh-keygen)
 node --test submit-api/test/*.test.mjs
 
-# 2. Tests Python du script d'ingestion par lot (commit groupé + Co-authored-by)
+# 2. Tests Python du script d'ingestion par lot (PR groupée et suivi de la revue)
 python tests/test_ingest_submissions.py
 ```
 
@@ -140,6 +141,6 @@ Aucune ressource n'est déployée automatiquement par cette PR. Pour activer l'A
 6. **Configurer les secrets GitHub Actions** dans les réglages du dépôt pour `.github/workflows/ingest.yml` :
    - `INGEST_API_URL` : URL de base du Worker (ex. `https://submit.unsolvedscience.org`).
    - `INGEST_API_TOKEN` : même secret que celui configuré dans le Worker.
-   - `INGEST_GITHUB_TOKEN` (optionnel) : token fine-grained à portée minimale (`contents: write` uniquement sur ce dépôt) si la protection de branche exige un token dédié pour pousser le commit groupé sur `main`.
+   - `INGEST_GITHUB_TOKEN` est facultatif. Le jeton intégré nécessite l’autorisation de créer des PR et les vérifications peuvent attendre une approbation. Pour un déclenchement autonome, utiliser au besoin un jeton limité au dépôt, avec écriture des contenus et des PR et lecture des exécutions Actions.
 
 > **État du déploiement (2026-12)** : le Worker `unsolved-submit-api` est déployé sur `https://submit.unsolvedscience.org` (domaine personnalisé déclaré dans `submit-api/wrangler.jsonc`). Les identifiants KV / D1 de production y sont commités (ce ne sont pas des secrets). Les secrets `INGEST_API_URL` et `INGEST_API_TOKEN` sont configurés ; pour faire pivoter le token, relancer `wrangler secret put INGEST_API_TOKEN` puis `gh secret set INGEST_API_TOKEN`.

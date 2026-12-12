@@ -1,21 +1,7 @@
 #!/usr/bin/env python3
-"""Batch verifier and grouped committer for SSH-signed API submissions.
+"""Prepare one review PR per batch and acknowledge only confirmed merges.
 
-Fetches `pending` submissions from the Cloudflare Worker (`submit-api`),
-runs each one through the existing repository submission validator and
-registered problem verifier (`tools/submission_lib.py` + `VERIFIER_MAP`),
-commits all passing submissions in ONE grouped commit with a
-`Co-authored-by:` trailer per distinct author, and marks failing items
-`rejected` with exact failure reasons.
-
-Usage:
-  # Production / GitHub Actions (.github/workflows/ingest.yml):
-  INGEST_API_URL=https://submit.unsolvedscience.org \
-  INGEST_API_TOKEN=... \
-    python scripts/ingest_submissions.py --commit --push
-
-  # Offline / local dry-run test from a JSON file:
-  python scripts/ingest_submissions.py --input-file pending.json --dry-run
+Offline: python scripts/ingest_submissions.py --input-file pending.json --dry-run
 """
 from __future__ import annotations
 
@@ -26,6 +12,7 @@ import os
 import pathlib
 import re
 import subprocess
+import tempfile
 import sys
 import urllib.error
 import urllib.request
@@ -35,17 +22,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 
+import intake_provenance as receipt  # noqa: E402
 import submission_lib as sl  # noqa: E402
 from unsolved import VERIFIER_MAP  # noqa: E402
 
-SLUG_CLEAN_RE = re.compile(r"[^a-z0-9]+")
-COMMITTER_NAME = "Unsolved Maintainer"
-COMMITTER_EMAIL = "maintainers@unsolved.science"
-
-
-def _slugify(text: str, fallback: str) -> str:
-    slug = SLUG_CLEAN_RE.sub("-", text.lower()).strip("-")[:48]
-    return slug or fallback
+USER = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?")
+PROBLEM = re.compile(r"[A-Z]{2,10}-[0-9]{1,8}")
+ITEM_ID = re.compile(r"[a-fA-F0-9-]{8,64}")
 
 
 def _default_verifier_for(pid: str) -> pathlib.Path | None:
@@ -72,14 +55,20 @@ def _http_json(
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read().decode("utf-8")
-    return json.loads(raw) if raw.strip() else {}
+    data = json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("expected a Worker response object")
+    return data
 
 
 def fetch_pending(api_url: str, token: str, limit: int = 50) -> list[dict[str, Any]]:
     base = api_url.rstrip("/")
     res = _http_json(f"{base}/internal/pending?limit={limit}", token=token, method="GET")
     items = res.get("submissions")
-    return items if isinstance(items, list) else []
+    if (not isinstance(items, list) or not all(isinstance(item, dict) for item in items)
+            or type(res.get("count")) is not int or res["count"] != len(items)):
+        raise ValueError("incomplete pending page")
+    return items
 
 
 def post_resolve(api_url: str, token: str, updates: list[dict[str, Any]]) -> dict[str, Any]:
@@ -121,7 +110,7 @@ def normalize_submission_record(item: dict[str, Any]) -> tuple[dict[str, Any] | 
     github_user = str(item.get("github_user") or "").strip()
     problem_id = str(item.get("problem_id") or "").strip().upper()
     raw_payload = item.get("payload")
-    if not github_user or not problem_id or not isinstance(raw_payload, dict):
+    if not USER.fullmatch(github_user) or not PROBLEM.fullmatch(problem_id) or not isinstance(raw_payload, dict):
         return None, None, "Malformed queued submission (missing github_user, problem_id, or payload object)"
 
     doc = dict(raw_payload)
@@ -147,6 +136,7 @@ def normalize_submission_record(item: dict[str, Any]) -> tuple[dict[str, Any] | 
     created_at = str(item.get("created_at") or "")
     default_date = created_at[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", created_at) else dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     doc.setdefault("date", default_date)
+    doc.pop("slug", None)
 
     # Disallow unbundled file path references in JSON-only API submissions
     for file_key in ("artifact_file", "proof_file"):
@@ -161,33 +151,128 @@ def normalize_submission_record(item: dict[str, Any]) -> tuple[dict[str, Any] | 
     return doc, area, None
 
 
-def build_commit_message(accepted: list[dict[str, Any]]) -> str:
-    pids = sorted({a["problem_id"] for a in accepted})
-    pid_preview = ", ".join(pids[:5]) + ("..." if len(pids) > 5 else "")
-    subject = f"Ingest {len(accepted)} SSH-signed submission(s): {pid_preview}"
-    lines = [
-        subject,
-        "",
-        "Batch-verified submissions received via the SSH-signed submissions API:",
-    ]
-    for a in accepted:
-        lines.append(f"- {a['problem_id']} ({a['github_user']}): {a['rel_path']} [id={a['submission_id']}]")
-    lines.append("")
-    authors = sorted({a["github_user"] for a in accepted}, key=str.lower)
-    for user in authors:
-        lines.append(f"Co-authored-by: {user} <{user}@users.noreply.github.com>")
-    return "\n".join(lines) + "\n"
+def review_plan(item: dict[str, Any], doc: dict[str, Any], area: str) -> dict[str, str]:
+    """Stable key and path for an authenticated queue item."""
+    sid = item["submission_id"]
+    user, pid = doc["github_handle"], doc["problem_id"]
+    if (area not in {"solutions", "graveyard"} or not ITEM_ID.fullmatch(sid)
+            or not USER.fullmatch(user) or not PROBLEM.fullmatch(pid)):
+        raise ValueError("invalid queue identity")
+    key = sl.sha256_hex(sid.encode("utf-8"))
+    return {
+        "submission_id": sid, "github_user": user, "problem_id": pid,
+        "key": key[:24], "document": doc,
+        "path": f"submissions/{area}/{pid}/{user.lower()}-api-{key[:24]}.json",
+    }
 
 
-def _git(repo_root: pathlib.Path, *args: str) -> str:
-    proc = subprocess.run(
-        ["git", *args],
-        cwd=repo_root,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    return proc.stdout.strip()
+def github(path: str, body=None):
+    """Use the runner's gh credential without putting it in URLs or arguments."""
+    repo = os.environ["GITHUB_REPOSITORY"]
+    args = ["gh", "api", f"/repos/{repo}/{path}"]
+    if body is not None:
+        args += ["--method", "POST", "--input", "-"]
+    result = subprocess.run(args, input=json.dumps(body).encode() if body is not None else None,
+                            capture_output=True, timeout=45, check=True)
+    return json.loads(result.stdout)
+
+
+def prepare(reviews, base, run_id, api=github):
+    """Create immutable Git objects only. The publish job owns branch creation."""
+    keys = "-".join(r["key"] for r in reviews)
+    branch = f"ssh-intake/{run_id}/{keys}"
+    if not receipt.BATCH.fullmatch(branch) or not receipt.SHA.fullmatch(base):
+        raise ValueError("invalid batch")
+    parent = api(f"git/commits/{base}")
+    entries = []
+    for r in reviews:
+        if (not receipt.signed_path(r["path"], r["document"]["github_handle"])
+                or not r["path"].endswith(f'-{r["key"]}.json')):
+            raise ValueError("invalid submission path")
+        entries.append({"path": r["path"], "mode": "100644", "type": "blob",
+                        "content": sl.canonical_json(r["document"]).decode("utf-8")})
+    tree = api("git/trees", {"base_tree": parent["tree"]["sha"], "tree": entries})
+    identity = {"name": "Unsolved Maintainer", "email": "maintainers@unsolved.science"}
+    commit = api("git/commits", {"tree": tree["sha"], "parents": [base],
+                                "message": "Submit SSH-verified contributions for review",
+                                "author": identity, "committer": identity})
+    if (not receipt.SHA.fullmatch(commit["sha"]) or
+            not all(commit[role][k] == v for k, v in identity.items() for role in ("author", "committer"))):
+        raise ValueError("invalid batch identity")
+    return branch, commit["sha"]
+
+
+def publish(branch, sha, api=github):
+    """Create a new ref and one ordinary PR. Never update a ref, even on retry."""
+    if not receipt.BATCH.fullmatch(branch) or not receipt.SHA.fullmatch(sha):
+        raise ValueError("invalid publication")
+    refs = api(f"git/matching-refs/heads/{branch}")
+    if not refs:
+        refs = [api("git/refs", {"ref": f"refs/heads/{branch}", "sha": sha})]
+    if (len(refs) != 1 or refs[0]["ref"] != f"refs/heads/{branch}"
+            or refs[0]["object"]["sha"] != sha):
+        raise ValueError("unexpected intake ref")
+    pulls = find_pulls(branch, api)
+    if not pulls:
+        pulls = [api("pulls", {"head": branch, "base": "main", "title": "Review SSH-signed submissions",
+                               "body": "Signed batch awaiting standard triage, validation and review."})]
+    if len(pulls) != 1 or pulls[0]["head"]["sha"] != sha:
+        raise ValueError("unexpected intake PR")
+
+
+def find_pulls(branch, api):
+    owner = os.environ["GITHUB_REPOSITORY"].split("/")[0]
+    return api(f"pulls?state=all&base=main&head={owner}:{branch}")
+
+
+def reconcile(items, repo_root, api=github):
+    """Recover partial publications and keep in-flight items out of later batches."""
+    waiting = {}
+    for item in items:
+        sid = item["submission_id"]
+        if not isinstance(sid, str) or not ITEM_ID.fullmatch(sid):
+            raise ValueError("invalid queued id")
+        waiting[sl.sha256_hex(sid.encode())[:24]] = item
+    updates = []
+    for ref in api("git/matching-refs/heads/ssh-intake/"):
+        branch = ref["ref"].removeprefix("refs/heads/")
+        match = receipt.BATCH.fullmatch(branch)
+        if not match:
+            continue
+        keys = set(match[2].split("-")) & waiting.keys()
+        if not keys:
+            continue
+        repo = os.environ["GITHUB_REPOSITORY"]
+        sha = ref["object"]["sha"]
+        head = {"ref": branch, "sha": sha, "repo": {"full_name": repo}}
+        if not receipt.verified(repo, head, lambda p: api(p.removeprefix(f"/repos/{repo}/"))):
+            raise ValueError("unconfirmed batch provenance")
+        pulls = find_pulls(branch, api)
+        if not pulls:
+            publish(branch, sha, api)
+        elif len(pulls) != 1 or pulls[0]["head"]["sha"] != sha:
+            raise ValueError("ambiguous batch")
+        for key in keys:
+            item = waiting.pop(key)
+            if not pulls or pulls[0]["state"] == "open":
+                continue
+            pr = pulls[0]
+            if pr["state"] != "closed":
+                raise ValueError("unknown PR state")
+            sid = item["submission_id"]
+            if not pr["merged_at"]:
+                updates.append({"submission_id": sid, "status": "rejected",
+                                "reason": "Review PR closed without merging."})
+                continue
+            doc, area, error = normalize_submission_record(item)
+            if error or not receipt.SHA.fullmatch(pr["merge_commit_sha"]):
+                raise ValueError("invalid merge record")
+            target = repo_root / review_plan(item, doc, area)["path"]
+            if not target.is_file() or target.read_bytes() != sl.canonical_json(doc):
+                raise ValueError("merged content not confirmed on main")
+            updates.append({"submission_id": sid, "status": "accepted", "commit_sha": pr["merge_commit_sha"]})
+    return list(waiting.values()), updates
+
 
 
 def process_batch(
@@ -195,130 +280,74 @@ def process_batch(
     *,
     repo_root: pathlib.Path = ROOT,
     verifier_for=None,
-    commit: bool = False,
-    push: bool = False,
     dry_run: bool = False,
 ) -> dict[str, Any]:
-    """Validate every pending submission, commit passing ones in ONE grouped commit, and return status updates."""
+    """Never write a contributor path into the checkout or authorize a merge."""
     vfn = verifier_for or _default_verifier_for
-    seen_payload_hashes = _existing_payload_hashes(repo_root)
-
-    accepted: list[dict[str, Any]] = []
-    rejected: list[dict[str, Any]] = []
-    created_paths: list[pathlib.Path] = []
-    created_dirs: list[pathlib.Path] = []
-
+    hashes = _existing_payload_hashes(repo_root)
+    seen: set[str] = set()
+    reviews, rejected, updates = [], [], []
     for item in items:
-        sid = str(item.get("submission_id") or "")
-        github_user = str(item.get("github_user") or "")
-        problem_id = str(item.get("problem_id") or "").upper()
-
-        doc, area, norm_err = normalize_submission_record(item)
-        if norm_err or doc is None or area is None:
-            rejected.append({"submission_id": sid, "status": "rejected", "reason": norm_err or "Normalization failed"})
+        sid = item.get("submission_id")
+        if not isinstance(sid, str) or not ITEM_ID.fullmatch(sid):
+            raise ValueError("invalid queue identifier")
+        if sid in seen:
             continue
-
-        slug_hint = str(doc.get("slug") or _slugify(str(doc.get("summary") or "api"), "api"))
-        short_id = re.sub(r"[^a-z0-9]", "", sid.lower())[:8] or "00000000"
-        slug = _slugify(f"{slug_hint}-{short_id}", f"api-{short_id}")
-        filename = f"{github_user.lower()}-{slug}.json"
-        dest_dir = repo_root / "submissions" / area / problem_id
-        dir_existed = dest_dir.exists()
-        dest_dir.mkdir(parents=True, exist_ok=True)
-        dest_path = dest_dir / filename
-
-        # Remove helper-only keys if present
-        doc_to_write = {k: v for k, v in doc.items() if k != "slug"}
-        dest_path.write_text(
-            json.dumps(doc_to_write, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-            newline="\n",
-        )
-
-        res = sl.check_submission(dest_path, vfn, run_verifiers=True)
-        if res.ok and res.payload_sha256 and res.contribution_type in sl.MACHINE_CHECKED_TYPES:
-            if res.payload_sha256 in seen_payload_hashes:
-                res.fail("payload is identical to an existing submission (duplicate claim)")
-
-        if not res.ok:
-            dest_path.unlink(missing_ok=True)
-            if not dir_existed and dest_dir.exists() and not any(dest_dir.iterdir()):
-                dest_dir.rmdir()
-            reason = "; ".join(res.errors) or "Verification failed"
-            rejected.append({"submission_id": sid, "status": "rejected", "reason": reason[:1000]})
-            continue
-
-        if res.payload_sha256:
-            seen_payload_hashes.add(res.payload_sha256)
-        created_paths.append(dest_path)
-        if not dir_existed:
-            created_dirs.append(dest_dir)
-        accepted.append(
-            {
-                "submission_id": sid,
-                "github_user": github_user,
-                "problem_id": problem_id,
-                "rel_path": dest_path.relative_to(repo_root).as_posix(),
-            }
-        )
-
-    commit_sha: str | None = None
-    if dry_run:
-        # Leave working tree untouched on dry-run
-        for p in created_paths:
-            p.unlink(missing_ok=True)
-        for d in reversed(created_dirs):
-            if d.exists() and not any(d.iterdir()):
-                d.rmdir()
-    elif commit and accepted:
-        rel_files = [a["rel_path"] for a in accepted]
-        _git(repo_root, "add", "--", *rel_files)
-        msg = build_commit_message(accepted)
-        _git(
-            repo_root,
-            "-c", f"user.name={COMMITTER_NAME}",
-            "-c", f"user.email={COMMITTER_EMAIL}",
-            "commit", "-m", msg,
-        )
-        commit_sha = _git(repo_root, "rev-parse", "HEAD")
-        if push:
-            _git(repo_root, "push", "origin", "HEAD")
-
-    updates: list[dict[str, Any]] = []
-    for a in accepted:
-        updates.append(
-            {
-                "submission_id": a["submission_id"],
-                "status": "accepted",
-                "commit_sha": commit_sha,
-                "reason": None,
-            }
-        )
-    updates.extend(rejected)
-
+        seen.add(sid)
+        doc, area, error = normalize_submission_record(item)
+        if doc and area and not error:
+            plan = review_plan(item, doc, area)
+            if (repo_root / plan["path"]).exists():
+                raise ValueError("existing path requires reconciliation")
+            with tempfile.TemporaryDirectory() as tmp:
+                root = pathlib.Path(tmp)
+                dest = root / plan["path"]
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(sl.canonical_json(doc))
+                result = sl.check_submission(dest, vfn, submission_root=root / "submissions")
+            # A verifier outage must leave the item pending for a later retry.
+            if any("timed out" in e or "exit 124" in e for e in result.errors):
+                raise RuntimeError("verifier timeout; no decisions published")
+            if result.ok and result.payload_sha256 in hashes and result.contribution_type in sl.MACHINE_CHECKED_TYPES:
+                result.fail("payload is identical to an existing submission (duplicate claim)")
+            if result.ok:
+                if result.payload_sha256:
+                    hashes.add(result.payload_sha256)
+                # An earlier held claim is not a merged result. Recheck against
+                # main at review time, including concurrent and competing claims.
+                reviews.append({**plan, "status": "needs_review", "type": result.contribution_type,
+                                "review": result.human_review, "machine_checked": result.machine_verified})
+                continue
+            error = " | ".join(result.errors)
+        rejected.append({"submission_id": sid, "status": "rejected", "reason": error or "Invalid input"})
+        # Do not publish exception details, local paths or submitted content.
+        updates.append({"submission_id": sid, "status": "rejected",
+                        "reason": "Validation failed. Check identity, schema, novelty, evidence and prior claims."})
     return {
-        "processed": len(items),
-        "accepted_count": len(accepted),
-        "rejected_count": len(rejected),
-        "commit_sha": commit_sha,
-        "accepted": accepted,
-        "rejected": rejected,
-        "updates": updates,
+        "processed": len(seen), "accepted_count": 0, "commit_sha": None,
+        "review_count": len(reviews), "reviews": reviews,
+        "rejected_count": len(rejected), "rejected": rejected,
+        "updates": [] if dry_run else updates,
     }
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Batch-verify and commit SSH-signed submissions.")
+    parser = argparse.ArgumentParser(description="Route SSH-signed submissions through PR review.")
+    parser.add_argument("--publish", action="store_true", help="Publish a recorded batch")
     parser.add_argument("--api-url", default=os.environ.get("INGEST_API_URL", ""), help="Worker base URL")
-    parser.add_argument("--api-token", default=os.environ.get("INGEST_API_TOKEN", ""), help="Internal Bearer token")
     parser.add_argument("--limit", type=int, default=50, help="Max pending items per batch (default 50)")
     parser.add_argument("--input-file", help="Offline JSON file containing pending submissions (skips HTTP fetch)")
     parser.add_argument("--report-file", help="Optional path to write JSON batch report")
-    parser.add_argument("--commit", action="store_true", help="Create one grouped git commit for accepted submissions")
-    parser.add_argument("--push", action="store_true", help="Push the grouped commit to origin HEAD")
-    parser.add_argument("--dry-run", action="store_true", help="Verify only; do not keep files, commit, or resolve")
+    parser.add_argument("--dry-run", action="store_true", help="Verify without publishing queue updates")
     args = parser.parse_args(argv)
 
+    if args.publish:
+        if args.input_file or args.dry_run:
+            parser.error("publication is incompatible with offline validation")
+        publish(os.environ["BATCH_BRANCH"], os.environ["BATCH_SHA"])
+        return 0
+
+    token = os.environ.get("INGEST_API_TOKEN", "") if not args.input_file else ""
     if args.input_file:
         raw = json.loads(pathlib.Path(args.input_file).read_text(encoding="utf-8"))
         items = raw["submissions"] if isinstance(raw, dict) and "submissions" in raw else raw
@@ -326,33 +355,37 @@ def main(argv: list[str] | None = None) -> int:
             print("ERROR: --input-file must contain a JSON array or {'submissions': [...]}", file=sys.stderr)
             return 2
     else:
-        if not args.api_url or not args.api_token:
+        if not args.api_url or not token:
             print("[SKIP] INGEST_API_URL or INGEST_API_TOKEN not set; nothing to ingest.")
             return 0
         try:
-            items = fetch_pending(args.api_url, args.api_token, limit=args.limit)
-        except (urllib.error.URLError, json.JSONDecodeError) as exc:
-            print(f"ERROR: failed to fetch pending submissions: {exc}", file=sys.stderr)
+            items = fetch_pending(args.api_url, token, limit=args.limit)
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            print("ERROR: failed to fetch pending submissions. Retry later.", file=sys.stderr)
             return 1
 
     if not items:
         print("No pending submissions to ingest.")
         return 0
 
-    summary = process_batch(
-        items,
-        repo_root=ROOT,
-        commit=args.commit,
-        push=args.push,
-        dry_run=args.dry_run,
-    )
-    print(
-        f"Ingest batch complete: processed={summary['processed']} "
-        f"accepted={summary['accepted_count']} rejected={summary['rejected_count']} "
-        f"commit={summary['commit_sha'] or 'none'}"
-    )
-    for r in summary["rejected"]:
-        print(f"  [REJECTED] {r['submission_id']}: {r['reason']}")
+    offline = args.dry_run or bool(args.input_file)
+    updates = []
+    if not offline:
+        items, updates = reconcile(items, ROOT)
+        items = items[:5]
+    # Verifier subprocesses must not inherit the workflow credentials.
+    credentials = {key: os.environ.pop(key) for key in
+                   ("GH_TOKEN", "INGEST_API_TOKEN", "GITHUB_TOKEN") if key in os.environ}
+    try:
+        summary = process_batch(items, repo_root=ROOT, dry_run=offline)
+    finally:
+        os.environ.update(credentials)
+    if summary["reviews"] and not offline:
+        branch, sha = prepare(summary["reviews"], os.environ["GITHUB_SHA"], os.environ["GITHUB_RUN_ID"])
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+            print(f"branch={branch}\nsha={sha}", file=stream)
+    summary["updates"].extend(updates)
+    print(f"Prepared {summary['review_count']} for review, reporting {len(summary['updates'])} decisions.")
 
     if args.report_file:
         pathlib.Path(args.report_file).write_text(
@@ -363,13 +396,20 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.dry_run and not args.input_file and summary["updates"]:
         try:
-            post_resolve(args.api_url, args.api_token, summary["updates"])
-        except urllib.error.URLError as exc:
-            print(f"ERROR: failed to report status updates to API: {exc}", file=sys.stderr)
+            response = post_resolve(args.api_url, token, summary["updates"])
+            if (response.get("ok") is not True or type(response.get("updated")) is not int
+                    or response["updated"] != len(summary["updates"])):
+                print("Queue changed or incompatible Worker. Re-fetch pending items.", file=sys.stderr)
+                return 1
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            print("ERROR: status update unconfirmed. Re-fetch pending items.", file=sys.stderr)
             return 1
 
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except (KeyError, ValueError, OSError, RuntimeError, subprocess.SubprocessError):
+        sys.exit("Batch not confirmed. Check workflow permissions and retry.")

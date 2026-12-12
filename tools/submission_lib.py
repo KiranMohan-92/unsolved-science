@@ -614,10 +614,10 @@ def prediction_ref_path(ref: str, base: pathlib.Path | None = None) -> pathlib.P
 
 
 
-def is_submission_file(path: pathlib.Path) -> bool:
+def is_submission_file(path: pathlib.Path, *, submission_root: pathlib.Path | None = None) -> bool:
     """True for submissions/{solutions,graveyard}/<ID>/<file>.json (artifacts/ excluded)."""
     try:
-        rel = path.resolve().relative_to(SUBMISSIONS.resolve())
+        rel = path.resolve().relative_to((submission_root or SUBMISSIONS).resolve())
     except ValueError:
         return False
     parts = rel.parts
@@ -1044,10 +1044,12 @@ def check_submission(
     path: pathlib.Path,
     verifier_for: VerifierResolver,
     run_verifiers: bool = True,
+    *,
+    submission_root: pathlib.Path | None = None,
 ) -> Result:
     """Validate one submission file end to end (layout, schema, catalog, verifier)."""
     res = Result(path=rel(path))
-    if not is_submission_file(path):
+    if not is_submission_file(path, submission_root=submission_root):
         res.fail("wrong location: expected submissions/{solutions,graveyard}/<PROBLEM-ID>/<handle>-<slug>.json")
         return res
     if path.stat().st_size > MAX_FILE_BYTES:
