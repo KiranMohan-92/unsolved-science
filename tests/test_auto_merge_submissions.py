@@ -39,6 +39,8 @@ def _check(name: str, conclusion: str = "success", status: str = "completed", id
 def _green_checks(*extra: dict) -> list[dict]:
     return [
         _check("validate-and-verify", id_=10),
+        _check("triage-and-verify", id_=11),
+        _check("scientific-clearance-v1", id_=12),
         *extra,
     ]
 
@@ -187,6 +189,14 @@ class FileListTests(unittest.TestCase):
 
 
 class CheckGuardTests(unittest.TestCase):
+    def test_scientific_clearance_must_be_explicit(self):
+        for name in ("triage-and-verify", "scientific-clearance-v1"):
+            for conclusion in ("missing", "skipped", "neutral", "failure"):
+                runs = [c for c in _green_checks() if c["name"] != name]
+                if conclusion != "missing":
+                    runs.append(_check(name, conclusion))
+                self.assertFalse(am.evaluate_checks(runs, has_lean=False, requires_chembio=False))
+
     def test_green_plain_pr_is_eligible(self) -> None:
         decision = am.evaluate_checks(_green_checks(), has_lean=False, requires_chembio=False)
         self.assertTrue(decision)
@@ -239,6 +249,7 @@ class CheckGuardTests(unittest.TestCase):
         runs = [
             _check("validate-and-verify", conclusion="failure", id_=1),
             _check("validate-and-verify", conclusion="success", id_=2),
+            _check("triage-and-verify"), _check("scientific-clearance-v1"),
         ]
         self.assertTrue(am.evaluate_checks(runs, has_lean=False, requires_chembio=False))
 
@@ -482,7 +493,8 @@ class _FakeClient:
             and self.check_calls >= self._raise_rate_limit_after_checks
         ):
             raise am.RateLimitBudgetExhausted(42, 1730000000)
-        return list(self.checks.get(sha, []))
+        return [{"head_sha": sha, "check_suite": {"id": 40}, "app": {"slug": "github-actions"}, **run}
+                for run in self.checks.get(sha, [])]
 
     def list_issue_comments(self, number: int) -> list[dict]:
         return list(self.comments.get(number, []))
@@ -885,6 +897,15 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
         self.assertFalse(result.merged)
         self.assertEqual(client.merge_methods, [])
 
+    def test_clearance_is_bound_to_actions_suite_and_head(self):
+        for change in ({"head_sha": "other"}, {"app": {"slug": "other"}}, {"check_suite": {"id": 99}}):
+            client = _FakeClient()
+            _ready_submission(client, 3, "head")
+            client.checks["head"][-1].update(change)
+            result = am.process_pr(client, client.open_list[0], dry_run=False)
+            self.assertFalse(result.merged)
+            self.assertEqual(client.merge_calls, 0)
+
     def test_graphql_prefetched_red_and_graveyard_prs_use_zero_rest_calls(self) -> None:
         client = _FakeClient()
         red_node = {
@@ -917,6 +938,8 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
             "files": {"pageInfo": {"hasNextPage": False}, "nodes": [{"path": "submissions/graveyard/PHYS-0001/alice-dead.json", "changeType": "ADDED"}]},
             "commits": {"nodes": [{"commit": {"oid": "sha-dead-gql", "statusCheckRollup": {"contexts": {"nodes": [
                 {"__typename": "CheckRun", "databaseId": 2, "name": "validate-and-verify", "status": "COMPLETED", "conclusion": "SUCCESS"},
+                {"__typename": "CheckRun", "databaseId": 3, "name": "triage-and-verify", "status": "COMPLETED", "conclusion": "SUCCESS"},
+                {"__typename": "CheckRun", "databaseId": 4, "name": "scientific-clearance-v1", "status": "COMPLETED", "conclusion": "SUCCESS"},
             ]}}}}]},
         }
         prs = [am.normalize_graphql_pr(red_node), am.normalize_graphql_pr(dead_node)]

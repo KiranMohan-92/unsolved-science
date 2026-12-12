@@ -84,7 +84,7 @@ class TestSystem1DecisionGate(unittest.TestCase):
             sub.write_text(json.dumps(payload), encoding="utf-8")
 
             from triage.decision_gate import _collect_submission_text, _payload_fingerprint
-            raw, meta = _collect_submission_text(sub)
+            raw, meta, _ = _collect_submission_text(sub)
             fp = _payload_fingerprint(meta, raw)
 
             gate = DecisionGate(backend="local", existing_fingerprints={fp})

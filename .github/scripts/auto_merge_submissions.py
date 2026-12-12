@@ -35,6 +35,8 @@ DEFAULT_REPO = os.environ.get("GITHUB_REPOSITORY", "Okidoki9903/unsolved-science
 MARKER = "<!-- unsolved-auto-merge -->"
 BOT_LOGINS = frozenset({"github-actions[bot]", "github-actions"})
 REQUIRED_CHECK = "validate-and-verify"
+TRIAGE_CHECK = "triage-and-verify"
+CLEARANCE_CHECK = "scientific-clearance-v1"
 CHEM_BIO_CHECK = "chem-bio-verify"
 LEAN_CHECK = "lean-verify"
 ALLOWED_CHECK_CONCLUSIONS = frozenset({"success", "skipped", "neutral"})
@@ -46,7 +48,9 @@ BLOCKING_CHECK_CONCLUSIONS = frozenset({
     "startup_failure",
 })
 SUBMISSION_KIND = frozenset({"solutions", "graveyard"})
-NON_AUTOMERGE_CONTRIBUTION_TYPES = frozenset({"spec_audit", "dead_end", "cell_response_prediction"})
+NON_AUTOMERGE_CONTRIBUTION_TYPES = frozenset({
+    "spec_audit", "dead_end", "cell_response_prediction", "wet_lab_prediction", "lab_confirmation",
+})
 PROBLEM_ID_RE = re.compile(r"^[A-Z]+-[0-9]+$")
 SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("github token", re.compile(r"ghp_[A-Za-z0-9]{20,}")),
@@ -112,6 +116,7 @@ query($owner: String!, $name: String!, $first: Int!, $after: String) {
               oid
               statusCheckRollup {
                 contexts(first: 25) {
+                  pageInfo { hasNextPage }
                   nodes {
                     __typename
                     ... on CheckRun {
@@ -292,7 +297,9 @@ def normalize_graphql_pr(node: dict[str, Any]) -> dict[str, Any]:
                 "status": (ctx.get("status") or "").lower(),
                 "conclusion": (ctx.get("conclusion") or "").lower(),
             })
-        pr["_prefetched_check_runs"] = runs
+        if (commit.get("oid") == pr["head"]["sha"]
+                and not (rollup.get("contexts") or {}).get("pageInfo", {}).get("hasNextPage")):
+            pr["_prefetched_check_runs"] = runs
     return pr
 
 
@@ -450,7 +457,7 @@ def evaluate_checks(
     requires_chembio: bool,
 ) -> Decision:
     latest = latest_check_runs(check_runs)
-    required = {REQUIRED_CHECK}
+    required = {REQUIRED_CHECK, TRIAGE_CHECK, CLEARANCE_CHECK}
     if has_lean:
         required.add(LEAN_CHECK)
     if requires_chembio or CHEM_BIO_CHECK in latest:
@@ -472,6 +479,20 @@ def evaluate_checks(
         if conclusion != "success":
             return Decision(False, f"required check {name!r} concluded {conclusion or 'unknown'}")
     return Decision(True, "all required checks passed")
+
+
+def verify_clearance_source(runs: list[dict[str, Any]], sha: str) -> Decision:
+    """Recheck REST metadata before merging. A green, same-named external check is insufficient."""
+    latest = latest_check_runs(runs)
+    suites = set()
+    for name in (TRIAGE_CHECK, CLEARANCE_CHECK):
+        run = latest.get(name) or {}
+        suite = (run.get("check_suite") or {}).get("id")
+        if (run.get("head_sha") != sha or not suite or (run.get("app") or {}).get("slug") != "github-actions"
+                or run.get("status") != "completed" or run.get("conclusion") != "success"):
+            return Decision(False, f"missing trusted {name} clearance for this head")
+        suites.add(suite)
+    return Decision(len(suites) == 1, "triage and clearance must be from the same Actions suite")
 
 
 def strip_lean_comments_and_strings(src: str) -> str:
@@ -645,6 +666,8 @@ def evaluate_contribution_types(files_with_content: Iterable[tuple[dict[str, Any
                     f"{path} has contribution_type={ctype!r} (not auto-merged; requires maintainer review)",
                 )
             nov = data.get("novelty") if isinstance(data.get("novelty"), dict) else {}
+            if str(nov.get("class") or "").strip() == "new_result":
+                return Decision(False, f"{path} declares new_result (requires scientific review)")
             if str(nov.get("class") or "").strip() == "record_improvement":
                 return Decision(
                     False,
@@ -1237,6 +1260,18 @@ def process_pr(
     if not checks:
         return _skip(checks.reason)
 
+    # GraphQL is only a negative filter. Fetch provenance once per
+    # potential merge and never trust an external or cross-suite check.
+    if pr.get("_prefetched_check_runs") is check_runs:
+        check_runs = client.list_check_runs(sha)
+        current = evaluate_checks(check_runs, has_lean=has_lean_files(files),
+                                  requires_chembio=requires_chem_bio_check(files))
+        if not current:
+            return _skip(current.reason)
+    trusted = verify_clearance_source(check_runs, sha)
+    if not trusted:
+        return _skip(trusted.reason)
+
     contents = load_file_contents(client, files)
     if isinstance(contents, Decision):
         return _skip(contents.reason)
@@ -1247,6 +1282,8 @@ def process_pr(
     submissions = parse_submission_blobs(contents)
     if isinstance(submissions, Decision):
         return _skip(submissions.reason)
+    if not submissions:
+        return _skip("no submission descriptor; requires maintainer review")
     attr = evaluate_attribution(pr, submissions)
     if not attr:
         return _skip(attr.reason)

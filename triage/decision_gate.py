@@ -221,29 +221,35 @@ class JevBackend:
         return None
 
 
-def _collect_submission_text(submission_dir: pathlib.Path) -> tuple[str, dict[str, Any]]:
+def _collect_submission_text(
+    submission_dir: pathlib.Path, attachments: tuple[pathlib.Path, ...] = (),
+) -> tuple[str, dict[str, Any], str]:
     """Read structured submission JSON + any attached proof/code files (bounded size)."""
     meta: dict[str, Any] = {}
     chunks: list[str] = []
+    lean: list[str] = []
     if submission_dir.is_file():
-        files = [submission_dir]
+        files = [submission_dir, *attachments]
     else:
         files = sorted(p for p in submission_dir.rglob("*") if p.is_file())
     for f in files[:25]:
-        if f.stat().st_size > 256 * 1024:
+        if f.stat().st_size > 5 * 1024 * 1024:
             continue
         if f.suffix.lower() not in {".json", ".lean", ".py", ".md", ".txt", ".csv", ".smi"}:
             continue
         raw = f.read_text(encoding="utf-8", errors="ignore")
         chunks.append(raw)
-        if f.suffix.lower() == ".json" and not meta:
+        if f.suffix.lower() == ".lean":
+            from tools.lean_check import strip_comments_and_strings
+            lean.append(strip_comments_and_strings(raw))
+        if f.suffix.lower() == ".json" and not meta and f not in attachments:
             try:
                 parsed = json.loads(raw)
                 if isinstance(parsed, dict):
                     meta = parsed
             except json.JSONDecodeError:
                 pass
-    return "\n".join(chunks), meta
+    return "\n".join(chunks), meta, "\n".join(lean)
 
 
 def _payload_fingerprint(meta: dict[str, Any], raw_text: str) -> str:
@@ -364,8 +370,9 @@ class DecisionGate:
         problem_id: str,
         submission_dir: pathlib.Path,
         record_graveyard: bool = False,
+        attachments: tuple[pathlib.Path, ...] = (),
     ) -> DecisionResult:
-        raw_text, meta = _collect_submission_text(submission_dir)
+        raw_text, meta, lean_code = _collect_submission_text(submission_dir, attachments)
         if not raw_text.strip():
             res = DecisionResult("REJECT_GAMING", 0.99, "EMPTY_SUBMISSION")
             return self._route(problem_id, res, "Empty submission", meta, record_graveyard)
@@ -377,13 +384,16 @@ class DecisionGate:
 
         # 2. Fast deterministic anti-gaming / reward-hacking check (Golden Rule)
         contrib_type = str(meta.get("contribution_type", "")).lower()
-        novelty_cls = str((meta.get("novelty") or {}).get("novelty_class", "")).lower()
+        novelty = meta.get("novelty")
+        novelty = novelty if isinstance(novelty, dict) else {}
+        novelty_cls = str(novelty.get("class") or novelty.get("novelty_class") or "").lower()
         if contrib_type == "solution" and novelty_cls in {"known_reformalization", "reproduction"}:
             res = DecisionResult("REJECT_GAMING", 0.97, "ZERO_POINT_REPRODUCTION_AS_SOLUTION")
             return self._route(problem_id, res, str(meta.get("summary") or meta.get("approach") or raw_text[:200]), meta, record_graveyard)
 
         for pat, code in GAMING_PATTERNS:
-            if pat.search(raw_text):
+            # Lean keywords in prose or comments are not proof holes.
+            if pat.search(lean_code if code.startswith("LEAN_") else raw_text):
                 res = DecisionResult("REJECT_GAMING", 0.96, code)
                 return self._route(problem_id, res, str(meta.get("summary") or meta.get("approach") or raw_text[:200]), meta, record_graveyard)
 

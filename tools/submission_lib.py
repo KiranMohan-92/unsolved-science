@@ -832,9 +832,15 @@ VerifierResolver = Callable[[str], pathlib.Path | None]
 
 
 def _resolve_inside(base: pathlib.Path, relpath: str) -> pathlib.Path | None:
-    target = (base / relpath).resolve()
+    parts = relpath.split("/")
+    if (not parts or parts[0] != "artifacts" or any(p in ("", ".", "..") for p in parts)
+            or "\\" in relpath or ":" in relpath):
+        return None
+    target = base.resolve().joinpath(*parts)
+    if target.resolve() != target or target.is_symlink():
+        return None
     try:
-        target.relative_to((base / "artifacts").resolve())
+        target.relative_to(base.resolve() / "artifacts")
     except ValueError:
         return None
     return target

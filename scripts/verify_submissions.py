@@ -48,15 +48,48 @@ def git(*args: str) -> str:
 
 
 def changed_files(base: str) -> list[str]:
+    # Include deletions and both ends of renames in the integrity guard.
+    args = ("diff", "--name-only", "-z", "--no-renames")
     try:
-        out = git("diff", "--name-only", "--diff-filter=AMR", f"{base}...HEAD")
+        out = git(*args, f"{base}...HEAD")
     except subprocess.CalledProcessError:
-        out = git("diff", "--name-only", "--diff-filter=AMR", base, "HEAD")
-    return [line.strip() for line in out.splitlines() if line.strip()]
+        out = git(*args, base, "HEAD")
+    return [path for path in out.split("\0") if path]
+
+
+def affected_submissions(changed: list[str]) -> list[pathlib.Path]:
+    """Revalidate descriptors that changed or reference a changed artifact."""
+    targets: set[pathlib.Path] = set()
+    artifacts: dict[pathlib.Path, set[str]] = {}
+    for name in changed:
+        if not name.startswith(CONTRIBUTOR_SUBMISSION_PREFIXES):
+            continue
+        parts = name.split("/")
+        if len(parts) < 4 or any(x in ("", ".", "..") for x in parts) or "\\" in name:
+            raise ValueError("invalid submission path")
+        path = ROOT / name
+        if not path.is_file() or path.resolve() != path or path.is_symlink():
+            raise ValueError(f"removed or linked submission path requires separate review: {name!r}")
+        if parts[3] == "artifacts":
+            artifacts.setdefault(ROOT.joinpath(*parts[:3]), set()).add("/".join(parts[3:]))
+        elif path.suffix == ".json":
+            targets.add(path)
+    for folder, names in artifacts.items():
+        for path in folder.glob("*.json"):
+            if path in targets or path.is_symlink() or path.stat().st_size > sl.MAX_FILE_BYTES:
+                continue
+            try:
+                doc = json.loads(path.read_text(encoding="utf-8"))
+            except (ValueError, OSError):
+                continue  # an unrelated old malformed file must not veto this change
+            if isinstance(doc, dict) and any(doc.get(k) in names for k in ("proof_file", "artifact_file")
+                                            if isinstance(doc.get(k), str)):
+                targets.add(path)
+    return sorted(targets)
 
 
 class BaseRefVerifiers:
-    """Resolve verifier scripts from the base ref (fallback: working tree, flagged)."""
+    """Resolve verifier scripts from the base ref. Never run a PR-only verifier."""
 
     def __init__(self, base: str | None):
         self.base = base
@@ -74,8 +107,7 @@ class BaseRefVerifiers:
             content = subprocess.run(["git", "show", f"{self.base}:{relpath}"], cwd=ROOT,
                                      capture_output=True, check=True).stdout
         except subprocess.CalledProcessError:
-            self.notes.append(f"{relpath} is new in this PR: ran the PR version, maintainer must review it")
-            return script
+            raise RuntimeError(f"missing trusted verifier on base: {relpath}")
         out = pathlib.Path(self.tmp.name) / relpath  # type: ignore[union-attr]
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(content)
@@ -243,16 +275,14 @@ def main() -> int:
         infra = sorted(f for f in changed if f.startswith(INFRA_PREFIXES))
         if infra:
             notes.append("PR modifies verification infrastructure (maintainer must review): " + ", ".join(infra))
-        targets = []
-        for f in changed:
-            p = (ROOT / f).resolve()
-            if f.startswith("submissions/triage/"):
-                continue
-            if f.startswith("submissions/") and f.endswith(".json"):
-                if sl.is_submission_file(p):
-                    targets.append(p)
-                elif "/artifacts/" not in f:
-                    targets.append(p)  # misplaced JSON: reported as a layout error
+        try:
+            targets = affected_submissions(changed)
+        except ValueError as exc:
+            print(f"Submission integrity check failed: {exc}", file=sys.stderr)
+            return 1
+        # Keep reporting misplaced JSON outside the two contribution trees.
+        targets.extend(ROOT / f for f in changed if f.startswith("submissions/") and f.endswith(".json")
+                       and not f.startswith((*CONTRIBUTOR_SUBMISSION_PREFIXES, "submissions/triage/")))
         layout_paths = changed
     else:
         targets = sl.all_submission_files()
