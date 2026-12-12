@@ -79,7 +79,8 @@ MAX_BLOB_BYTES = 2 * 1024 * 1024
 TRANSIENT_MERGE_RETRIES = 3
 RETRY_SLEEP_SECONDS = 3
 MERGEABILITY_RETRY_SECONDS = 2
-DEFAULT_MAX_MERGES_PER_RUN = 40
+DEFAULT_MAX_MERGES_PER_RUN = 1
+DEFAULT_MAX_MERGES_PER_DAY = 5
 DEFAULT_MAX_INSPECT_PER_RUN = 200
 DEFAULT_MAX_MERGES_PER_AUTHOR_DAY = 200
 GRAPHQL_PAGE_SIZE = 50
@@ -1011,6 +1012,64 @@ class GitHubClient:
             out.append((rel_path, data))
         return out
 
+    def count_automation_merges_since(self, since_iso: str, stop_at: int) -> int:
+        """Count bot merges to main by merge time, never by the age of the PR.
+
+        All triggers run in one non-cancelling concurrency group. Read the
+        repository directly, not Search or a runner cache. A missing actor
+        consumes a slot. Stop on incomplete or inconsistent pagination.
+        """
+        owner, name = self.repo.split("/", 1)
+        query = """
+        query($owner:String!, $name:String!, $after:String) {
+          repository(owner:$owner, name:$name) {
+            pullRequests(states:[MERGED], baseRefName:"main", first:100, after:$after,
+                         orderBy:{field:UPDATED_AT,direction:DESC}) {
+              nodes { number mergedAt updatedAt mergedBy { __typename login } }
+              pageInfo { hasNextPage endCursor }
+            }
+          }
+        }
+        """
+        start = dt.datetime.fromisoformat(since_iso)
+        seen: set[int] = set()
+        cursors: set[str] = set()
+        cursor = None
+        previous = None
+        count = 0
+        try:
+            while True:
+                data = self.graphql(query, {"owner": owner, "name": name, "after": cursor})
+                conn = data["repository"]["pullRequests"]
+                nodes, page = conn["nodes"], conn["pageInfo"]
+                if not isinstance(nodes, list) or type(page["hasNextPage"]) is not bool:
+                    raise ValueError
+                for node in nodes:
+                    number = node["number"]
+                    at = dt.datetime.fromisoformat(node["mergedAt"])
+                    updated = dt.datetime.fromisoformat(node["updatedAt"])
+                    if (type(number) is not int or number in seen or updated < at
+                            or (previous is not None and updated > previous)):
+                        raise ValueError
+                    seen.add(number)
+                    previous = updated
+                    if updated < start:
+                        return count
+                    actor = node["mergedBy"]
+                    if at >= start and (actor is None or actor["__typename"] != "User"
+                                        or actor["login"].lower() in BOT_LOGINS):
+                        count += 1
+                        if count >= stop_at:
+                            return count
+                if not page["hasNextPage"]:
+                    return count
+                cursor = page["endCursor"]
+                if not nodes or not cursor or cursor in cursors:
+                    raise ValueError
+                cursors.add(cursor)
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            raise GitHubError(200, "incomplete daily merge count") from exc
+
     def count_author_merges_since(self, author_login: str, since_iso: str) -> int:
         """Count PRs by `author_login` merged on or after `since_iso` (ISO-8601 UTC)."""
         q = urllib.parse.quote(
@@ -1188,6 +1247,7 @@ def process_pr(
     author_merges_today: dict[str, int] | None = None,
     max_per_author_day: int | None = None,
     today_utc_iso: str | None = None,
+    budget: MergeBudget | None = None,
     problem_cache: dict[str, list[tuple[str, dict[str, Any]]]] | None = None,
     status_cache: dict[str, str] | None = None,
 ) -> MergeResult:
@@ -1336,6 +1396,12 @@ def process_pr(
     if not state:
         return MergeResult(number, False, state.reason, sha)
 
+    # Reserve before writing. Lost responses still consume this run's slot.
+    # Retries of this same SHA share one reservation.
+    budget = budget or MergeBudget(RunLimits())
+    reason = budget.reserve(client)
+    if reason:
+        return MergeResult(number, False, reason, sha)
     title = display_title(pr)
     if dry_run:
         return MergeResult(number, False, f"dry-run: would rebase-merge {title!r}", sha)
@@ -1346,6 +1412,8 @@ def process_pr(
         try:
             if not callable(getattr(client, "rebase_merge", None)):
                 return MergeResult(number, False, "rebase unavailable; maintainer review required", sha)
+            if utc_day() != budget.day:
+                return MergeResult(number, False, "UTC rollover, retry in next run", sha)
             result = client.rebase_merge(number, sha=current_sha)
             if result and result.get("merged"):
                 if accepted_in_run is not None:
@@ -1437,8 +1505,46 @@ def select_prs(
 @dataclass
 class RunLimits:
     max_merges: int = DEFAULT_MAX_MERGES_PER_RUN
+    max_per_day: int = DEFAULT_MAX_MERGES_PER_DAY
     max_inspect: int = DEFAULT_MAX_INSPECT_PER_RUN
     max_per_author_day: int = DEFAULT_MAX_MERGES_PER_AUTHOR_DAY
+
+
+def utc_day() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT00:00:00Z")
+
+
+@dataclass
+class MergeBudget:
+    limits: RunLimits
+    used_today: int | None = None
+    reserved: int = 0
+
+    def __post_init__(self) -> None:
+        self.day = utc_day()
+
+    @property
+    def full(self) -> bool:
+        return (self.reserved >= self.limits.max_merges or
+                (self.used_today or 0) + self.reserved >= self.limits.max_per_day)
+
+    def reserve(self, client: GitHubClient) -> str | None:
+        if utc_day() != self.day:
+            return "UTC rollover, retry in next run"
+        if self.used_today is None:
+            try:
+                count = client.count_automation_merges_since(self.day, self.limits.max_per_day)
+                if type(count) is not int or count < 0:
+                    raise ValueError
+            except (GitHubError, ValueError, OSError):
+                self.used_today = self.limits.max_per_day
+                return "daily auto-merge count unavailable, refusing writes"
+            self.used_today = count
+            print(f"UTC day {self.day} automated merges={count} cap={self.limits.max_per_day}", flush=True)
+        if self.full:
+            return "daily or per-run auto-merge limit reached"
+        self.reserved += 1
+        return None
 
 
 def env_int(name: str, default: int) -> int:
@@ -1464,28 +1570,27 @@ def process_queue(
 
     `limits` caps how many PRs we inspect (check-run lookup) and how many we
     merge, so a 1,000+ backlog cannot exhaust the GITHUB_TOKEN rate limit.
-    Targeted workflow_run jobs pass limits=None.
+    Targeted workflow_run jobs and scheduled sweeps share the same limits.
     """
     results: list[MergeResult] = []
-    merged = 0
     inspected = 0
     accepted_in_run: list[tuple[str, dict[str, Any]]] = []
     author_merges_today: dict[str, int] = {}
     problem_cache: dict[str, list[tuple[str, dict[str, Any]]]] = {}
-    max_per_author_day = (
-        limits.max_per_author_day if limits is not None else env_int("MAX_MERGES_PER_AUTHOR_DAY", DEFAULT_MAX_MERGES_PER_AUTHOR_DAY)
-    )
-    today_utc_iso = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT00:00:00Z")
+    limits = limits or RunLimits()
+    budget = MergeBudget(limits)
+    max_per_author_day = limits.max_per_author_day
+    today_utc_iso = budget.day
     for pr in prs:
-        if limits and merged >= limits.max_merges:
+        if budget.full:
             leftover = len(prs) - prs.index(pr)
             print(
-                f"reached max-merges={limits.max_merges}; "
+                f"stopped at merge budget (reserved={budget.reserved}, run={limits.max_merges}, day={limits.max_per_day}); "
                 f"{leftover} PR(s) left for the next sweep",
                 flush=True,
             )
             break
-        if limits and inspected >= limits.max_inspect:
+        if inspected >= limits.max_inspect:
             leftover = len(prs) - prs.index(pr)
             print(
                 f"reached max-inspect={limits.max_inspect}; "
@@ -1527,6 +1632,7 @@ def process_queue(
                 author_merges_today=author_merges_today,
                 max_per_author_day=max_per_author_day,
                 today_utc_iso=today_utc_iso,
+                budget=budget,
                 problem_cache=problem_cache,
                 status_cache=status_cache,
             )
@@ -1536,13 +1642,7 @@ def process_queue(
             break
         except GitHubError as exc:
             result = MergeResult(number, False, str(exc), sha)
-            results.append(result)
-            if result.merged:
-                merged += 1
-            continue
         results.append(result)
-        if result.merged:
-            merged += 1
     return results
 
 
@@ -1559,6 +1659,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--targeted-only", action="store_true", help="never run a full sweep; only inspect --sha / --pr")
     parser.add_argument("--status-cache", default=os.environ.get("AUTOMERGE_STATUS_CACHE") or "",
                         help="JSON file caching permanent skip decisions keyed by pr_number:head_sha")
+    parser.add_argument("--max-per-day", type=int, default=None,
+                        help="Global UTC cap on automated PR merges to main")
     parser.add_argument("--dry-run", action="store_true", help="evaluate only; do not merge or comment")
     parser.add_argument("--token", default="", help="override token (default: GITHUB_TOKEN env)")
     parser.add_argument(
@@ -1580,6 +1682,17 @@ def main(argv: list[str] | None = None) -> int:
         help=f"max auto-merges per PR author per UTC day (default {DEFAULT_MAX_MERGES_PER_AUTHOR_DAY}, or MAX_MERGES_PER_AUTHOR_DAY)",
     )
     args = parser.parse_args(argv)
+    args.dry_run = args.dry_run or os.environ.get("AUTO_MERGE_DRY_RUN", "").strip().lower() not in ("", "false", "0")
+    try:
+        run_cap = args.max_merges if args.max_merges is not None else int(os.getenv("MAX_MERGES_PER_RUN", DEFAULT_MAX_MERGES_PER_RUN))
+        day_cap = args.max_per_day if args.max_per_day is not None else int(os.getenv("MAX_MERGES_PER_DAY", DEFAULT_MAX_MERGES_PER_DAY))
+        if min(run_cap, day_cap) < 0:
+            raise ValueError
+    except ValueError:
+        parser.error("merge caps must be non-negative integers")
+    if not run_cap or not day_cap:
+        print("auto-merge paused by zero cap", flush=True)
+        return 0
 
     token = args.token or os.environ.get("GITHUB_TOKEN") or os.environ.get("AUTO_MERGE_TOKEN") or ""
     if not token:
@@ -1606,18 +1719,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error listing PRs: {exc}", file=sys.stderr)
         return 1
 
-    limits = None
-    if not targeted:
-        limits = RunLimits(
-            max_merges=args.max_merges or env_int("MAX_MERGES_PER_RUN", DEFAULT_MAX_MERGES_PER_RUN),
-            max_inspect=max_inspect,
-            max_per_author_day=args.max_per_author_day or env_int("MAX_MERGES_PER_AUTHOR_DAY", DEFAULT_MAX_MERGES_PER_AUTHOR_DAY),
-        )
-        print(
-            f"sweeping {len(prs)} open PR(s) with max-merges={limits.max_merges} "
-            f"max-inspect={limits.max_inspect} cached-skips={len(status_cache)}",
-            flush=True,
-        )
+    limits = RunLimits(
+        max_merges=run_cap,
+        max_per_day=day_cap,
+        max_inspect=max_inspect,
+        max_per_author_day=args.max_per_author_day or env_int("MAX_MERGES_PER_AUTHOR_DAY", DEFAULT_MAX_MERGES_PER_AUTHOR_DAY),
+    )
+    print(f"targeted={targeted} simulation={args.dry_run} run={run_cap} day={day_cap} "
+          f"max-inspect={max_inspect} cached-skips={len(status_cache)}", flush=True)
 
     results = process_queue(
         client,
@@ -1627,7 +1736,8 @@ def main(argv: list[str] | None = None) -> int:
         update_behind=targeted and not args.dry_run,
         status_cache=status_cache,
     )
-    save_status_cache(args.status_cache, status_cache)
+    if not args.dry_run:
+        save_status_cache(args.status_cache, status_cache)
     merged = sum(1 for r in results if r.merged)
     skipped = sum(1 for r in results if not r.merged)
     for result in results:

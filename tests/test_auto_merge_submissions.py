@@ -503,6 +503,9 @@ class _FakeClient:
         self.problem_sub_calls += 1
         return list(self.problem_submissions.get(problem_id, []))
 
+    def count_automation_merges_since(self, since_iso, stop_at):
+        return 0
+
     def count_author_merges_since(self, author_login: str, since_iso: str) -> int:
         return int(self.author_merges_today.get(author_login.lower(), 0))
 
@@ -670,9 +673,98 @@ class SelectAndBudgetTests(unittest.TestCase):
         self.assertEqual(client.get_pr_calls, 0)
 
 
+class GlobalBudgetTests(unittest.TestCase):
+    @staticmethod
+    def client():
+        client = _FakeClient()
+        for n in range(1, 4):
+            _ready_submission(client, n, f"sha{n}")
+        return client
+
+    def test_targeted_numbers_and_sweep_use_same_limits(self):
+        from unittest.mock import patch
+        import os
+        for args in (["--pr", "1", "--pr", "2", "--targeted-only"], []):
+            client = self.client()
+            with patch.object(am, "GitHubClient", return_value=client), patch.dict(os.environ, {}, clear=True):
+                self.assertEqual(am.main(["--token", "unused", *args]), 0)
+            self.assertEqual(client.merge_calls, 1)
+
+    def test_shared_daily_limit_across_separate_runs_and_authors(self):
+        from unittest.mock import Mock
+        for prior, expected in [(4, 1), (5, 0), (6, 0)]:
+            client = self.client()
+            client.count_automation_merges_since = Mock(return_value=prior)
+            am.process_queue(client, client.open_list, limits=am.RunLimits(max_merges=3),
+                             dry_run=False, update_behind=True)
+            self.assertEqual(client.merge_calls, expected)
+            client.count_automation_merges_since.assert_called_once_with(am.utc_day(), 5)
+
+    def test_unavailable_or_invalid_counter_blocks_every_write(self):
+        from unittest.mock import Mock
+        for count in (None, -1, True, am.GitHubError(503, "unavailable")):
+            client = self.client()
+            client.count_automation_merges_since = Mock(side_effect=[count])
+            results = am.process_queue(client, client.open_list, limits=None, dry_run=False, update_behind=False)
+            self.assertEqual(client.merge_calls, 0)
+            self.assertIn("unavailable", results[0].reason)
+
+    def test_dry_run_and_zero_cap_never_mutate(self):
+        from unittest.mock import patch
+        import os
+        for env, flags in [({}, ["--dry-run"]), ({"AUTO_MERGE_DRY_RUN": "true"}, []),
+                           ({"MAX_MERGES_PER_DAY": "0"}, []), ({}, ["--max-merges", "0"])]:
+            client = self.client()
+            with patch.object(am, "GitHubClient", return_value=client), patch.dict(os.environ, env, clear=True), \
+                    patch.object(am, "save_status_cache") as save, patch.object(client, "post_comment") as comment:
+                self.assertEqual(am.main(["--token", "unused", "--pr", "1", *flags]), 0)
+                save.assert_not_called()
+                comment.assert_not_called()
+                self.assertEqual(client.updated, [])
+                self.assertEqual(client.merge_calls, 0)
+
+    def test_simulation_spends_only_virtual_slots(self):
+        client = self.client()
+        results = am.process_queue(client, client.open_list, limits=None, dry_run=True, update_behind=False)
+        self.assertEqual(len(results), 1)
+        self.assertIn("would rebase", results[0].reason)
+        self.assertEqual(client.merge_calls, 0)
+
+    def test_counter_pages_and_utc_cutoff(self):
+        from unittest.mock import Mock
+        client = am.GitHubClient("unused", "test/repo")
+        def row(n, actor, date="2026-12-12"):
+            return dict(number=n, mergedBy=actor, mergedAt=date+"T00:00:00Z", updatedAt=date+"T10:00:00Z")
+        def page(rows, more):
+            return {"repository": {"pullRequests": {"nodes": rows, "pageInfo": {
+                "hasNextPage": more, "endCursor": "abc"}}}}
+        bot = {"__typename": "Bot", "login": "github-actions"}
+        human = {"__typename": "User", "login": "alice"}
+        first = page([row(1, human), row(2, bot)], True)
+        last = page([row(3, None), row(4, bot, "2026-12-11")], False)
+        client.graphql = Mock(side_effect=[first, last])
+        self.assertEqual(client.count_automation_merges_since("2026-12-12T00:00:00Z", 5), 2)
+        self.assertEqual(client.graphql.call_args.args[1]["after"], "abc")
+        for bad in ({}, page([], True), page([row(1, bot), row(1, bot)], False)):
+            client.graphql = Mock(return_value=bad)
+            with self.assertRaises(am.GitHubError):
+                client.count_automation_merges_since("2026-12-12T00:00:00Z", 5)
+
+    def test_midnight_and_uncertain_write_stop_the_run(self):
+        from unittest.mock import patch
+        client = self.client()
+        budget = am.MergeBudget(am.RunLimits())
+        with patch.object(am, "utc_day", return_value="other"):
+            self.assertIn("rollover", budget.reserve(client))
+        with patch.object(client, "rebase_merge", side_effect=am.GitHubError(502, "unknown")) as write:
+            am.process_queue(client, client.open_list, limits=None, dry_run=False, update_behind=False)
+            self.assertEqual(write.call_count, 1)
+
+
 class RateLimitGuardTests(unittest.TestCase):
     def test_defaults_match_the_higher_throughput_sweep(self) -> None:
-        self.assertEqual(am.DEFAULT_MAX_MERGES_PER_RUN, 40)
+        self.assertEqual(am.DEFAULT_MAX_MERGES_PER_RUN, 1)
+        self.assertEqual(am.DEFAULT_MAX_MERGES_PER_DAY, 5)
         self.assertEqual(am.DEFAULT_MAX_INSPECT_PER_RUN, 200)
         self.assertEqual(am.RATE_LIMIT_STOP_REMAINING, 100)
 

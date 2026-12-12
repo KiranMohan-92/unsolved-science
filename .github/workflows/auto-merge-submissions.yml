@@ -13,6 +13,12 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Simulate decisions without writes
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: read
@@ -70,9 +76,7 @@ jobs:
           # owner:branch, so fork PRs (which commits/{sha}/pulls never returns) are found too.
           WORKFLOW_HEAD_REF: ${{ github.event.workflow_run && format('{0}:{1}', github.event.workflow_run.head_repository.owner.login, github.event.workflow_run.head_branch) || '' }}
           AUTOMERGE_STATUS_CACHE: ${{ runner.temp }}/automerge-status-cache.json
-          MAX_MERGES_PER_RUN: "40"
-          MAX_INSPECT_PER_RUN: "200"
-          MAX_MERGES_PER_AUTHOR_DAY: "200"
+          AUTO_MERGE_DRY_RUN: ${{ vars.AUTO_MERGE_DRY_RUN == 'true' || inputs.dry_run == true }}
         run: |
           extra=(--status-cache "$AUTOMERGE_STATUS_CACHE")
           if [ "$EVENT_NAME" = "workflow_run" ]; then
