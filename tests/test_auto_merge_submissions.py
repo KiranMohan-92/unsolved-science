@@ -410,9 +410,9 @@ class PrStateAndEligibilityTests(unittest.TestCase):
 
 
 class ThankYouAndTitleTests(unittest.TestCase):
-    def test_squash_title_includes_number(self) -> None:
-        self.assertEqual(am.squash_title(_pr()), "Add MATH-10170 proof (#42)")
-        self.assertEqual(am.squash_title(_pr(title="Add MATH-10170 proof (#42)")), "Add MATH-10170 proof (#42)")
+    def test_display_title_includes_number(self) -> None:
+        self.assertEqual(am.display_title(_pr()), "Add MATH-10170 proof (#42)")
+        self.assertEqual(am.display_title(_pr(title="Add MATH-10170 proof (#42)")), "Add MATH-10170 proof (#42)")
 
     def test_thank_you_marker_and_dedup(self) -> None:
         body = am.thank_you_body(_pr())
@@ -814,6 +814,40 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
         )
         self.assertTrue(results[0].merged, results[0].reason)
         self.assertEqual(client.merge_methods, ["rebase"])
+
+    def test_missing_rebase_never_falls_back(self):
+        client = _FakeClient()
+        _ready_submission(client, 1, "safe")
+        client.rebase_merge = None
+        result = am.process_pr(client, client.open_list[0], dry_run=False)
+        self.assertFalse(result.merged)
+        self.assertIn("rebase unavailable", result.reason)
+        self.assertEqual(client.merge_methods, [])
+        self.assertFalse(hasattr(am.GitHubClient, "squash_merge"))
+
+    def test_head_changed_between_inspection_and_merge(self):
+        client = _FakeClient()
+        _ready_submission(client, 1, "safe")
+        client.prs[1]["head"]["sha"] = "uninspected"
+        result = am.process_pr(client, client.open_list[0], dry_run=False)
+        self.assertIn("head changed", result.reason)
+        self.assertEqual(client.merge_methods, [])
+
+    def test_retry_never_uses_new_head(self):
+        from unittest.mock import patch
+        client = _FakeClient()
+        _ready_submission(client, 1, "safe")
+
+        def race(number, *, sha):
+            client.prs[number]["head"]["sha"] = "uninspected"
+            raise am.GitHubError(409, "transient")
+
+        with patch.object(client, "rebase_merge", side_effect=race) as merge, patch.object(am.time, "sleep"):
+            result = am.process_pr(client, client.open_list[0], dry_run=False)
+        merge.assert_called_once_with(1, sha="safe")
+        self.assertIn("head changed", result.reason)
+        self.assertFalse(result.merged)
+        self.assertEqual(client.merge_methods, [])
 
     def test_graphql_prefetched_red_and_graveyard_prs_use_zero_rest_calls(self) -> None:
         client = _FakeClient()

@@ -683,7 +683,7 @@ def thank_you_body(pr: dict[str, Any]) -> str:
     )
 
 
-def squash_title(pr: dict[str, Any]) -> str:
+def display_title(pr: dict[str, Any]) -> str:
     title = (pr.get("title") or f"#{pr.get('number')}").strip()
     number = pr.get("number")
     if number is not None and not title.endswith(f"(#{number})"):
@@ -1016,13 +1016,6 @@ class GitHubClient:
             body={"merge_method": "rebase", "sha": sha},
         )
 
-    def squash_merge(self, number: int, *, sha: str, title: str) -> dict[str, Any]:
-        return self._request(
-            "PUT",
-            f"/repos/{self.repo}/pulls/{number}/merge",
-            body={"merge_method": "squash", "sha": sha, "commit_title": title, "commit_message": ""},
-        )
-
     def update_branch(self, number: int, sha: str) -> None:
         try:
             self._request(
@@ -1283,8 +1276,10 @@ def process_pr(
         if not cg_decision:
             return MergeResult(number, False, cg_decision.reason, sha)
 
-    pr = refresh_mergeability(client, pr)
-    sha = ((pr.get("head") or {}).get("sha")) or sha
+    # Re-read review labels and the exact head after inspecting files and claims.
+    pr = refresh_mergeability(client, client.get_pr(number))
+    if (pr.get("head") or {}).get("sha") != sha:
+        return MergeResult(number, False, "head changed after inspection; recheck required", sha)
     state = evaluate_pr_state(pr)
     if not state and state.reason == "pr is behind main":
         if update_behind and sha and not dry_run:
@@ -1295,7 +1290,7 @@ def process_pr(
     if not state:
         return MergeResult(number, False, state.reason, sha)
 
-    title = squash_title(pr)
+    title = display_title(pr)
     if dry_run:
         return MergeResult(number, False, f"dry-run: would rebase-merge {title!r}", sha)
 
@@ -1303,10 +1298,9 @@ def process_pr(
     current_sha = sha
     for attempt in range(1, TRANSIENT_MERGE_RETRIES + 1):
         try:
-            if hasattr(client, "rebase_merge"):
-                result = client.rebase_merge(number, sha=current_sha)
-            else:
-                result = client.squash_merge(number, sha=current_sha, title=title)
+            if not callable(getattr(client, "rebase_merge", None)):
+                return MergeResult(number, False, "rebase unavailable; maintainer review required", sha)
+            result = client.rebase_merge(number, sha=current_sha)
             if result and result.get("merged"):
                 if accepted_in_run is not None:
                     accepted_in_run.extend(submissions)
@@ -1337,7 +1331,8 @@ def process_pr(
                 return MergeResult(number, False, last_error, current_sha)
             time.sleep(RETRY_SLEEP_SECONDS * attempt)
             pr = client.get_pr(number)
-            current_sha = ((pr.get("head") or {}).get("sha")) or current_sha
+            if (pr.get("head") or {}).get("sha") != current_sha:
+                return MergeResult(number, False, "head changed during retry; recheck required", current_sha)
             state = evaluate_pr_state(pr)
             if not state:
                 if state.reason == "pr is behind main" and update_behind:
