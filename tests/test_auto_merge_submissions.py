@@ -897,15 +897,6 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
         self.assertFalse(result.merged)
         self.assertEqual(client.merge_methods, [])
 
-    def test_clearance_is_bound_to_actions_suite_and_head(self):
-        for change in ({"head_sha": "other"}, {"app": {"slug": "other"}}, {"check_suite": {"id": 99}}):
-            client = _FakeClient()
-            _ready_submission(client, 3, "head")
-            client.checks["head"][-1].update(change)
-            result = am.process_pr(client, client.open_list[0], dry_run=False)
-            self.assertFalse(result.merged)
-            self.assertEqual(client.merge_calls, 0)
-
     def test_graphql_prefetched_red_and_graveyard_prs_use_zero_rest_calls(self) -> None:
         client = _FakeClient()
         red_node = {
@@ -951,6 +942,15 @@ class GraphQLCacheAndRebaseTests(unittest.TestCase):
         self.assertEqual(client.get_pr_calls, 0)
         self.assertIn("202:sha-dead-gql", cache)
         self.assertNotIn("201:sha-red-gql", cache)  # transient CI failure is not permanently cached
+
+    def test_clearance_is_bound_to_actions_suite_and_head(self):
+        for change in ({"head_sha": "other"}, {"app": {"slug": "other"}}, {"check_suite": {"id": 99}}):
+            client = _FakeClient()
+            _ready_submission(client, 3, "head")
+            client.checks["head"][-1].update(change)
+            result = am.process_pr(client, client.open_list[0], dry_run=False)
+            self.assertFalse(result.merged)
+            self.assertEqual(client.merge_calls, 0)
 
     def test_status_cache_skips_spec_audit_with_zero_rest_calls_on_second_sweep(self) -> None:
         client = _FakeClient()
