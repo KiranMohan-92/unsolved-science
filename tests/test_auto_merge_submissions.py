@@ -521,12 +521,6 @@ class _FakeClient:
         self.merged.append(number)
         return {"merged": True, "sha": sha}
 
-    def squash_merge(self, number: int, *, sha: str, title: str) -> dict:
-        self.merge_calls += 1
-        self.merge_methods.append("squash")
-        self.merged.append(number)
-        return {"merged": True, "sha": sha}
-
     def update_branch(self, number: int, sha: str) -> None:
         self.updated.append(number)
 

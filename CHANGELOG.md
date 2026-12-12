@@ -8,7 +8,7 @@ All notable platform, verification, and catalog integrity changes are documented
   with independent `leanchecker` kernel re-verification and out-of-band `Audit.lean`.
 - Static RCE/metaprogramming ban and 14 red-team `should_fail` Lean fixtures.
 - Unified opaque/vacuity/tautology/catalog-object check.
-- PR-author attribution guard, per-author daily auto-merge cap (20/day), merge-time
+- PR-author attribution guard, per-author daily auto-merge cap (200/day), merge-time
   claim guard, and GraphQL-batched 15-minute auto-merge sweep.
 - Pinned all 24 GitHub Action references to 40-char commit SHAs and eliminated
   shell `${{ ... }}` interpolations (`tests/test_workflow_security.py`).

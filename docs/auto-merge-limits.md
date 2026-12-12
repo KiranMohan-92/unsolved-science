@@ -6,8 +6,9 @@ single non-cancelling concurrency group. Keep all triggers in that group.
 The defaults live together in .github/scripts/auto_merge_submissions.py.
 DEFAULT_MAX_MERGES_PER_RUN limits each run to one PR. DEFAULT_MAX_MERGES_PER_DAY
 limits all runs to five automated PR merges per UTC calendar day. A zero cap
-pauses merging. The separate author limit still applies. Raising either
-global limit requires an owner decision.
+pauses merging. The separate limit of 200 merges per PR author per UTC
+day still applies. The global budget takes precedence whenever it is lower.
+Raising either global limit requires an owner decision.
 
 For a simulation, dispatch the workflow with dry_run checked (the default).
 Set the repository variable AUTO_MERGE_DRY_RUN to true to simulate every

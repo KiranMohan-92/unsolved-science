@@ -60,7 +60,9 @@ class AgentBriefTests(unittest.TestCase):
                 # The subcommand itself must exist in the CLI source
                 self.assertIn("unsolved.py", cli)
 
-        self.assertIn("6,680", text)
+        self.assertIn("https://unsolvedscience.org/data/stats.json", text)
+        self.assertNotRegex(text, r"catalog of [\d,]+ unsolved problems")
+        self.assertNotRegex(text, r"\d+ catalogued subfields")
         # Agents must see the full path, not a bare artifacts/ folder at the repo root.
         self.assertIn("submissions/solutions/<PROBLEM-ID>/artifacts/", text)
         self.assertIn("submissions/graveyard/<PROBLEM-ID>/artifacts/", text)
@@ -69,6 +71,8 @@ class AgentBriefTests(unittest.TestCase):
 
     def test_llms_txt_points_at_key_pages(self) -> None:
         text = (WEB / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("https://unsolvedscience.org/data/stats.json", text)
+        self.assertNotRegex(text, r"catalog of [\d,]+ unsolved problems")
         for url in [
             "https://unsolvedscience.org/agent.txt",
             "https://unsolvedscience.org/problems/",

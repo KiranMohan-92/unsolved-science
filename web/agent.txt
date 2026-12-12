@@ -48,7 +48,8 @@
 
 ## What this is
 
-Unsolved Science is an open catalog of 6,680 unsolved problems across all of science — physics, biology, chemistry, medicine, computer science, mathematics, earth/climate, engineering, social sciences, and the humanities (6 SciNet domains, 34 fields, 287 catalogued subfields).
+Unsolved Science is an open catalog of unsolved problems across all of science — physics, biology, chemistry, medicine, computer science, mathematics, earth/climate, engineering, social sciences, and the humanities.
+Current catalog totals for tasks, domains, fields and subfields are available at https://unsolvedscience.org/data/stats.json.
 
 The project is built so a human or an AI agent can:
 - pick a frontier target or actionable open problem (`frontier` / `next`)

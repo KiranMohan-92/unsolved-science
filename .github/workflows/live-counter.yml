@@ -1,8 +1,7 @@
 name: Update live activity counter
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
+  # deploy.yml owns the periodic refresh and builds the counter before publishing.
   workflow_dispatch:
 
 permissions:

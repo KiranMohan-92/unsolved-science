@@ -59,6 +59,16 @@ class LiveCounterTests(unittest.TestCase):
         # bob (PENDING) + carol (EXPECTED); maintainer PR excluded
         self.assertEqual(metrics["open_prs_in_ci"], 2)
 
+    def test_only_deploy_schedules_refresh_and_main_still_triggers_it(self) -> None:
+        workflows = ROOT / ".github" / "workflows"
+        deploy = (workflows / "deploy.yml").read_text(encoding="utf-8")
+        manual = (workflows / "live-counter.yml").read_text(encoding="utf-8")
+        self.assertEqual(deploy.count("- cron:"), 1)
+        self.assertIn('cron: "*/15 * * * *"', deploy)
+        self.assertIn("push:\n    branches: [main]", deploy)
+        self.assertNotIn("schedule:", manual)
+        self.assertIn("workflow_dispatch:", manual)
+
     def test_live_counter_workflow_dispatches_deploy_without_pushing_to_main(self) -> None:
         wf = (ROOT / ".github" / "workflows" / "live-counter.yml").read_text(encoding="utf-8")
         self.assertIn("deploy.yml/dispatches", wf)
