@@ -774,6 +774,42 @@ class AttributionRateLimitAndClaimGuardTests(unittest.TestCase):
         self.assertFalse(results[1].merged)
         self.assertIn("daily auto-merge limit", results[1].reason)
 
+    def test_existing_claim_review_stops_rebase(self):
+        for key in ("replication_of", "supersedes"):
+            client = _FakeClient()
+            _ready_submission(client, 1, "head")
+            client.problem_submissions["MATH-10171"] = [
+                ("submissions/solutions/MATH-10171/bob-first.json",
+                 {"problem_id": "MATH-10171", "contribution_type": "solution"})]
+            client.blobs["blob-1"] = (
+                '{"problem_id":"MATH-10171","contribution_type":"solution",'
+                '"github_handle":"alice","' + key + '":"MATH-10171/bob-first"}')
+            result = am.process_pr(client, client.open_list[0], dry_run=False)
+            self.assertIn("requires review", result.reason)
+            self.assertEqual(client.merge_calls, 0)
+
+    def test_unreadable_or_truncated_claim_history_cannot_look_empty(self):
+        from unittest.mock import patch
+        client = am.GitHubClient("unused", "org/project")
+        entry = {"type": "file", "name": "previous.json", "sha": "abc"}
+        with patch.object(client, "_request", return_value=[entry]):
+            for bad in (am.GitHubError(502, "offline"), "invalid", "[]"):
+                with patch.object(client, "get_blob", side_effect=[bad]):
+                    with self.assertRaises(am.GitHubError):
+                        client.list_problem_submissions("MATH-10171")
+        for items in ([entry] * 1000, {}, [dict(entry, sha="")]):
+            with patch.object(client, "_request", return_value=items), patch.object(client, "get_blob", return_value="{}"):
+                with self.assertRaises(am.GitHubError):
+                    client.list_problem_submissions("MATH-10171")
+
+    def test_partial_search_does_not_reset_author_count(self):
+        from unittest.mock import patch
+        client = am.GitHubClient("unused", "org/project")
+        for data in ({}, {"incomplete_results": True, "total_count": 0}, {"total_count": -1}):
+            with patch.object(client, "_request", return_value=data):
+                with self.assertRaises(am.GitHubError):
+                    client.count_author_merges_since("alice", "2026-01-01")
+
     def test_concurrent_solution_prs_blocked_at_merge_time_ap6(self) -> None:
         client = _FakeClient()
         for num, author in ((101, "alice"), (102, "bob")):

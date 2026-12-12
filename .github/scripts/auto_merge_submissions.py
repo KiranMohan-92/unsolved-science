@@ -611,9 +611,11 @@ def evaluate_merge_time_claim_guard(
     for path, data in sorted(submissions, key=lambda pair: pair[0]):
         if "/solutions/" not in f"/{path}":
             continue
-        errors, _review = claim_guard.check(path, data, existing + accepted)
+        errors, review = claim_guard.check(path, data, existing + accepted)
         if errors:
             return Decision(False, f"merge-time claim guard rejected {path}: {errors[0]}")
+        if review:
+            return Decision(False, f"merge-time claim guard requires review for {path}")
         accepted.append((path, data))
     return Decision(True, "merge-time claim guard passed")
 
@@ -961,11 +963,14 @@ class GitHubClient:
             if exc.status == 404:
                 return []
             raise
-        if not isinstance(entries, list):
-            return []
+        # The Contents API caps a directory at 1,000 entries.
+        if not isinstance(entries, list) or len(entries) >= 1000:
+            raise GitHubError(200, "incomplete main claim directory")
         out: list[tuple[str, dict[str, Any]]] = []
         for entry in entries:
-            if not isinstance(entry, dict) or entry.get("type") != "file":
+            if not isinstance(entry, dict) or not entry.get("name"):
+                raise GitHubError(200, "malformed main claim directory entry")
+            if entry.get("type") != "file":
                 continue
             name = str(entry.get("name") or "")
             if not name.endswith(".json"):
@@ -973,13 +978,14 @@ class GitHubClient:
             sha = str(entry.get("sha") or "")
             rel_path = str(entry.get("path") or f"{dir_path}/{name}")
             if not sha:
-                continue
+                raise GitHubError(200, "missing main claim blob ID")
             try:
                 data = json.loads(self.get_blob(sha))
-            except (GitHubError, json.JSONDecodeError):
-                continue
-            if isinstance(data, dict):
-                out.append((rel_path, data))
+            except json.JSONDecodeError as exc:
+                raise GitHubError(200, "unreadable main claim") from exc
+            if not isinstance(data, dict) or data.get("problem_id") != problem_id:
+                raise GitHubError(200, "malformed main claim")
+            out.append((rel_path, data))
         return out
 
     def count_author_merges_since(self, author_login: str, since_iso: str) -> int:
@@ -989,7 +995,10 @@ class GitHubClient:
             safe="",
         )
         data = self._request("GET", f"/search/issues?q={q}&per_page=1") or {}
-        return int(data.get("total_count") or 0)
+        count = data.get("total_count")
+        if data.get("incomplete_results") or type(count) is not int or count < 0:
+            raise GitHubError(200, "incomplete author limit search")
+        return count
 
     def get_blob(self, blob_sha: str) -> str:
         data = self._request("GET", f"/repos/{self.repo}/git/blobs/{blob_sha}")
