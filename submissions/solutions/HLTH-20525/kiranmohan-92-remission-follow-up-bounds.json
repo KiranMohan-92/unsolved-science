@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "HLTH-20525",
+  "contribution_type": "spec_audit",
+  "github_handle": "KiranMohan-92",
+  "models_or_engines": [
+    "OpenAI Codex",
+    "Python 3 (standard library)"
+  ],
+  "agent": "OpenAI Codex",
+  "summary": "Can a five-year or later remission benchmark rank procedures using only assessed participants? In a seven-year follow-up of a randomized trial, 4 of 54 bypass survivors and 15 of 54 sleeve survivors lacked endpoint data. At HbA1c below 6.0% off glucose-lowering medication, the observed raw gap was +15.2 percentage points. The possible survivor gap ranges from -7.4 to +27.8 points. At the secondary 6.5% cutoff the range stays positive. The attached script checks both intervals and the limits of inferring persistence from separate visits.",
+  "date": "2026-12-19",
+  "acknowledges": [
+    "HLTH-20525/jakeybakeypants-spec-audit-bariatric-t2d-remission-benchmark"
+  ],
+  "artifact_file": "artifacts/kiranmohan-92-remission-follow-up-bounds.py",
+  "spec_issue": {
+    "loophole": "The earlier audit requires long follow-up and a medication-free endpoint. A benchmark can meet both requirements while silently shrinking the denominator differently by arm. It can also count remission at two visits as uninterrupted remission without linking participants. In the Auckland study, the five- and seven-year assessed counts below 6.0% in the ring bypass arm are 25 and 23 of the original 56. Those marginals alone allow zero to 23 documented at both visits.",
+    "proposed_fix": "Prespecify the population, time window, medication-free interval, threshold and treatment of death. Report randomized, deceased, assessed and missing counts separately by arm. Alongside any adjusted model, bound the raw survivor contrast over all possible missing binary outcomes. Flag its direction as sensitive when the interval includes zero. Require linked observations and a rule for intervening relapse before scoring duration. The Auckland data illustrate the scoring problem in a surgery comparison. They cannot answer the proposed question about modern drug comparators. These are arithmetic bounds conditional on the published counts, without statistical or causal inference."
+  },
+  "references": [
+    "https://doi.org/10.1007/s11695-011-0471-5",
+    "https://doi.org/10.1007/s11695-023-06635-x",
+    "https://doi.org/10.2337/dc21-2498",
+    "https://github.com/Okidoki9903/unsolved-science/pull/977"
+  ]
+}
